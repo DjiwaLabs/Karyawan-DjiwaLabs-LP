@@ -1,50 +1,8 @@
 {
   "version": 1,
   "starting_cash_usd": 10000.0,
-  "cash_usd": 20159.953515369252,
+  "cash_usd": 20482.683001829373,
   "positions": {
-    "solana:3mxdjdz1gae5hzic4dj4unldxj5dbcc9jssyq55mfykg": {
-      "symbol": "DIGS",
-      "name": "AiDiglet",
-      "chain": "solana",
-      "dex": "pumpswap",
-      "pair_address": "3mxDjdZ1gAe5HziC4dj4UnLdXJ5DBcC9jsSYq55mFyKg",
-      "pair_url": "https://dexscreener.com/solana/3mxdjdz1gae5hzic4dj4unldxj5dbcc9jssyq55mfykg",
-      "invested_usd": 997.0,
-      "entry_price": 0.0002558,
-      "entry_liquidity_usd": 50582.57,
-      "entry_score": 117.7,
-      "entry_time": "2026-11-21T10:58:22+00:00",
-      "last_updated_at": "2026-11-28T10:23:25+00:00",
-      "last_price_usd": 0.0002289,
-      "last_liquidity_usd": 58239.26,
-      "estimated_fees_usd": 274.0515362351141,
-      "volume_history": [
-        675701.11,
-        668263.85,
-        664313.06,
-        670258.33,
-        730948.13,
-        810909.83,
-        890101.57,
-        922193.11,
-        746945.94,
-        707874.39,
-        655491.46,
-        603389.44,
-        738537.03,
-        891130.25,
-        971100.84,
-        892139.11,
-        888433.97,
-        736904.51,
-        454882.25,
-        262781.5,
-        226733.95
-      ],
-      "highest_price": 0.0003228,
-      "data_stale": false
-    },
     "solana:5bqcndqt4zhv4pdqvx4kxd2rznlfdb64akkd1atrvwsz": {
       "symbol": "STONK",
       "name": "STONK",
@@ -57,10 +15,10 @@
       "entry_liquidity_usd": 130274.29,
       "entry_score": 86.03,
       "entry_time": "2026-11-26T05:00:21+00:00",
-      "last_updated_at": "2026-11-28T10:23:25+00:00",
-      "last_price_usd": 0.03171,
-      "last_liquidity_usd": 133354.53,
-      "estimated_fees_usd": 11.582881861175098,
+      "last_updated_at": "2026-11-28T18:55:12+00:00",
+      "last_price_usd": 0.03103,
+      "last_liquidity_usd": 129860.22,
+      "estimated_fees_usd": 13.695532244346133,
       "volume_history": [
         151006.97,
         234960.67,
@@ -68,60 +26,10 @@
         293264.88,
         346635.33,
         319006.15,
-        270809.05
+        270809.05,
+        198700.19
       ],
       "highest_price": 0.03389,
-      "data_stale": false
-    },
-    "solana:cqqm1kxwaelt6t21duqfdeeczrqz6dga7dk2ptk9oj5g": {
-      "symbol": "FIONA",
-      "name": "Fiona the Hippo",
-      "chain": "solana",
-      "dex": "meteora",
-      "pair_address": "Cqqm1KxwAELT6t21dUQfDEecZrqZ6dgA7dK2ptK9oj5g",
-      "pair_url": "https://dexscreener.com/solana/cqqm1kxwaelt6t21duqfdeeczrqz6dga7dk2ptk9oj5g",
-      "invested_usd": 997.0,
-      "entry_price": 0.001285,
-      "entry_liquidity_usd": 121766.25,
-      "entry_score": 117.49,
-      "entry_time": "2026-11-26T23:50:33+00:00",
-      "last_updated_at": "2026-11-28T10:23:25+00:00",
-      "last_price_usd": 0.001699,
-      "last_liquidity_usd": 93217.35,
-      "estimated_fees_usd": 11.09121582388836,
-      "volume_history": [
-        257681.46,
-        250496.14,
-        246540.87,
-        261423.67,
-        215301.58
-      ],
-      "highest_price": 0.001699,
-      "data_stale": false
-    },
-    "solana:hauvbmnthcfmg9srxmvz1gaxnpu955hkpdsasc2cx4c8": {
-      "symbol": "JOB",
-      "name": "DogWifJob",
-      "chain": "solana",
-      "dex": "pumpswap",
-      "pair_address": "HAUVBmNthCFmG9SRXMvZ1GAXNpU955hkPdSAsC2cx4C8",
-      "pair_url": "https://dexscreener.com/solana/hauvbmnthcfmg9srxmvz1gaxnpu955hkpdsasc2cx4c8",
-      "invested_usd": 997.0,
-      "entry_price": 0.001717,
-      "entry_liquidity_usd": 141900.0,
-      "entry_score": 118.05,
-      "entry_time": "2026-11-27T08:26:14+00:00",
-      "last_updated_at": "2026-11-28T10:23:25+00:00",
-      "last_price_usd": 0.003133,
-      "last_liquidity_usd": 190721.28,
-      "estimated_fees_usd": 8.228256427822178,
-      "volume_history": [
-        402118.7,
-        341497.13,
-        549845.67,
-        754889.09
-      ],
-      "highest_price": 0.003133,
       "data_stale": false
     },
     "solana:b4cp45pgifvm5faxfh6aev8qz3eunqnqgbw7kuc7mhnb": {
@@ -136,16 +44,80 @@
       "entry_liquidity_usd": 285812.72,
       "entry_score": 84.37,
       "entry_time": "2026-11-28T01:57:48+00:00",
-      "last_updated_at": "2026-11-28T10:23:25+00:00",
-      "last_price_usd": 0.00673,
-      "last_liquidity_usd": 293453.76,
-      "estimated_fees_usd": 0.9671839570323287,
+      "last_updated_at": "2026-11-28T18:55:12+00:00",
+      "last_price_usd": 0.007446,
+      "last_liquidity_usd": 308929.71,
+      "estimated_fees_usd": 1.7420679039107023,
       "volume_history": [
         332498.03,
-        207997.78
+        207997.78,
+        135076.45
       ],
-      "highest_price": 0.00673,
+      "highest_price": 0.007446,
       "data_stale": false
+    },
+    "solana:hauvbmnthcfmg9srxmvz1gaxnpu955hkpdsasc2cx4c8": {
+      "symbol": "JOB",
+      "name": "DogWifJob",
+      "chain": "solana",
+      "dex": "pumpswap",
+      "pair_address": "HAUVBmNthCFmG9SRXMvZ1GAXNpU955hkPdSAsC2cx4C8",
+      "pair_url": "https://dexscreener.com/solana/hauvbmnthcfmg9srxmvz1gaxnpu955hkpdsasc2cx4c8",
+      "invested_usd": 997.0,
+      "entry_price": 0.002683,
+      "entry_liquidity_usd": 176723.53,
+      "entry_score": 119.51,
+      "entry_time": "2026-11-28T18:55:12+00:00",
+      "last_updated_at": "2026-11-28T18:55:12+00:00",
+      "last_price_usd": 0.002683,
+      "last_liquidity_usd": 176723.53,
+      "estimated_fees_usd": 0.0,
+      "volume_history": [
+        1155665.23
+      ],
+      "highest_price": 0.002683
+    },
+    "solana:3mxdjdz1gae5hzic4dj4unldxj5dbcc9jssyq55mfykg": {
+      "symbol": "DIGS",
+      "name": "AiDiglet",
+      "chain": "solana",
+      "dex": "pumpswap",
+      "pair_address": "3mxDjdZ1gAe5HziC4dj4UnLdXJ5DBcC9jsSYq55mFyKg",
+      "pair_url": "https://dexscreener.com/solana/3mxdjdz1gae5hzic4dj4unldxj5dbcc9jssyq55mfykg",
+      "invested_usd": 997.0,
+      "entry_price": 0.0002324,
+      "entry_liquidity_usd": 58628.91,
+      "entry_score": 118.43,
+      "entry_time": "2026-11-28T18:55:12+00:00",
+      "last_updated_at": "2026-11-28T18:55:12+00:00",
+      "last_price_usd": 0.0002324,
+      "last_liquidity_usd": 58628.91,
+      "estimated_fees_usd": 0.0,
+      "volume_history": [
+        195461.36
+      ],
+      "highest_price": 0.0002324
+    },
+    "solana:cqqm1kxwaelt6t21duqfdeeczrqz6dga7dk2ptk9oj5g": {
+      "symbol": "FIONA",
+      "name": "Fiona the Hippo",
+      "chain": "solana",
+      "dex": "meteora",
+      "pair_address": "Cqqm1KxwAELT6t21dUQfDEecZrqZ6dgA7dK2ptK9oj5g",
+      "pair_url": "https://dexscreener.com/solana/cqqm1kxwaelt6t21duqfdeeczrqz6dga7dk2ptk9oj5g",
+      "invested_usd": 997.0,
+      "entry_price": 0.0009111,
+      "entry_liquidity_usd": 95583.43,
+      "entry_score": 118.4,
+      "entry_time": "2026-11-28T18:55:12+00:00",
+      "last_updated_at": "2026-11-28T18:55:12+00:00",
+      "last_price_usd": 0.0009111,
+      "last_liquidity_usd": 95583.43,
+      "estimated_fees_usd": 0.0,
+      "volume_history": [
+        263133.26
+      ],
+      "highest_price": 0.0009111
     }
   },
   "closed_trades": [
@@ -1178,75 +1150,45 @@
       "net_proceeds_usd": 1110.7668,
       "pnl_usd": 113.7668,
       "reason": "TRAILING STOP: Turun 10.5% dari puncak"
+    },
+    {
+      "closed_at": "2026-11-28T18:55:12+00:00",
+      "symbol": "DIGS",
+      "chain": "solana",
+      "pair_address": "3mxDjdZ1gAe5HziC4dj4UnLdXJ5DBcC9jsSYq55mFyKg",
+      "invested_usd": 997.0,
+      "lp_value_usd": 950.3049,
+      "estimated_fees_usd": 286.4176,
+      "net_proceeds_usd": 1227.5389,
+      "pnl_usd": 230.5389,
+      "reason": "TIME EXIT: Ditahan >7 hari"
+    },
+    {
+      "closed_at": "2026-11-28T18:55:12+00:00",
+      "symbol": "FIONA",
+      "chain": "solana",
+      "pair_address": "Cqqm1KxwAELT6t21dUQfDEecZrqZ6dgA7dK2ptK9oj5g",
+      "invested_usd": 997.0,
+      "lp_value_usd": 839.5114,
+      "estimated_fees_usd": 13.8615,
+      "net_proceeds_usd": 846.1061,
+      "pnl_usd": -150.8939,
+      "reason": "TRAILING STOP: Turun 46.4% dari puncak"
+    },
+    {
+      "closed_at": "2026-11-28T18:55:12+00:00",
+      "symbol": "JOB",
+      "chain": "solana",
+      "pair_address": "HAUVBmNthCFmG9SRXMvZ1GAXNpU955hkPdSAsC2cx4C8",
+      "invested_usd": 997.0,
+      "lp_value_usd": 1246.2935,
+      "estimated_fees_usd": 12.0828,
+      "net_proceeds_usd": 1249.0845,
+      "pnl_usd": 252.0845,
+      "reason": "TRAILING STOP: Turun 14.4% dari puncak"
     }
   ],
   "events": [
-    {
-      "time": "2026-11-04T15:59:52+00:00",
-      "type": "LP_CLOSE",
-      "message": "Closed DESSA: TAKE PROFIT: Harga naik >50.0%",
-      "closed_at": "2026-11-04T15:59:52+00:00",
-      "symbol": "DESSA",
-      "chain": "solana",
-      "pair_address": "DEXTCER4k9dwbxTMU8zNVVwGevVmvHMB183pF2xxZwvH",
-      "invested_usd": 997.0,
-      "lp_value_usd": 1241.8604,
-      "estimated_fees_usd": 13.1442,
-      "net_proceeds_usd": 1245.7296,
-      "pnl_usd": 248.7296,
-      "reason": "TAKE PROFIT: Harga naik >50.0%"
-    },
-    {
-      "time": "2026-11-04T15:59:52+00:00",
-      "type": "LP_OPEN",
-      "message": "Opened LP DESSA on solana",
-      "invested_usd": 997.0,
-      "score": 110.21
-    },
-    {
-      "time": "2026-11-06T02:23:32+00:00",
-      "type": "LP_CLOSE",
-      "message": "Closed DESSA: TAKE PROFIT: Harga naik >50.0%",
-      "closed_at": "2026-11-06T02:23:32+00:00",
-      "symbol": "DESSA",
-      "chain": "solana",
-      "pair_address": "DEXTCER4k9dwbxTMU8zNVVwGevVmvHMB183pF2xxZwvH",
-      "invested_usd": 997.0,
-      "lp_value_usd": 1616.7075,
-      "estimated_fees_usd": 10.4151,
-      "net_proceeds_usd": 1615.987,
-      "pnl_usd": 618.987,
-      "reason": "TAKE PROFIT: Harga naik >50.0%"
-    },
-    {
-      "time": "2026-11-06T02:23:32+00:00",
-      "type": "LP_OPEN",
-      "message": "Opened LP DESSA on solana",
-      "invested_usd": 997.0,
-      "score": 119.74
-    },
-    {
-      "time": "2026-11-06T19:56:16+00:00",
-      "type": "LP_CLOSE",
-      "message": "Closed DESSA: STOP LOSS: Harga turun >35.0%",
-      "closed_at": "2026-11-06T19:56:16+00:00",
-      "symbol": "DESSA",
-      "chain": "solana",
-      "pair_address": "DEXTCER4k9dwbxTMU8zNVVwGevVmvHMB183pF2xxZwvH",
-      "invested_usd": 997.0,
-      "lp_value_usd": 789.1675,
-      "estimated_fees_usd": 20.3789,
-      "net_proceeds_usd": 802.4987,
-      "pnl_usd": -194.5013,
-      "reason": "STOP LOSS: Harga turun >35.0%"
-    },
-    {
-      "time": "2026-11-06T19:56:16+00:00",
-      "type": "LP_OPEN",
-      "message": "Opened LP DESSA on solana",
-      "invested_usd": 997.0,
-      "score": 119.32
-    },
     {
       "time": "2026-11-06T21:47:23+00:00",
       "type": "LP_CLOSE",
@@ -2280,7 +2222,73 @@
       "message": "Opened LP CBUCKS on solana",
       "invested_usd": 997.0,
       "score": 84.37
+    },
+    {
+      "time": "2026-11-28T18:55:12+00:00",
+      "type": "LP_CLOSE",
+      "message": "Closed DIGS: TIME EXIT: Ditahan >7 hari",
+      "closed_at": "2026-11-28T18:55:12+00:00",
+      "symbol": "DIGS",
+      "chain": "solana",
+      "pair_address": "3mxDjdZ1gAe5HziC4dj4UnLdXJ5DBcC9jsSYq55mFyKg",
+      "invested_usd": 997.0,
+      "lp_value_usd": 950.3049,
+      "estimated_fees_usd": 286.4176,
+      "net_proceeds_usd": 1227.5389,
+      "pnl_usd": 230.5389,
+      "reason": "TIME EXIT: Ditahan >7 hari"
+    },
+    {
+      "time": "2026-11-28T18:55:12+00:00",
+      "type": "LP_CLOSE",
+      "message": "Closed FIONA: TRAILING STOP: Turun 46.4% dari puncak",
+      "closed_at": "2026-11-28T18:55:12+00:00",
+      "symbol": "FIONA",
+      "chain": "solana",
+      "pair_address": "Cqqm1KxwAELT6t21dUQfDEecZrqZ6dgA7dK2ptK9oj5g",
+      "invested_usd": 997.0,
+      "lp_value_usd": 839.5114,
+      "estimated_fees_usd": 13.8615,
+      "net_proceeds_usd": 846.1061,
+      "pnl_usd": -150.8939,
+      "reason": "TRAILING STOP: Turun 46.4% dari puncak"
+    },
+    {
+      "time": "2026-11-28T18:55:12+00:00",
+      "type": "LP_CLOSE",
+      "message": "Closed JOB: TRAILING STOP: Turun 14.4% dari puncak",
+      "closed_at": "2026-11-28T18:55:12+00:00",
+      "symbol": "JOB",
+      "chain": "solana",
+      "pair_address": "HAUVBmNthCFmG9SRXMvZ1GAXNpU955hkPdSAsC2cx4C8",
+      "invested_usd": 997.0,
+      "lp_value_usd": 1246.2935,
+      "estimated_fees_usd": 12.0828,
+      "net_proceeds_usd": 1249.0845,
+      "pnl_usd": 252.0845,
+      "reason": "TRAILING STOP: Turun 14.4% dari puncak"
+    },
+    {
+      "time": "2026-11-28T18:55:12+00:00",
+      "type": "LP_OPEN",
+      "message": "Opened LP JOB on solana",
+      "invested_usd": 997.0,
+      "score": 119.51
+    },
+    {
+      "time": "2026-11-28T18:55:12+00:00",
+      "type": "LP_OPEN",
+      "message": "Opened LP DIGS on solana",
+      "invested_usd": 997.0,
+      "score": 118.43
+    },
+    {
+      "time": "2026-11-28T18:55:12+00:00",
+      "type": "LP_OPEN",
+      "message": "Opened LP FIONA on solana",
+      "invested_usd": 997.0,
+      "score": 118.4
     }
   ],
-  "last_run_at": "2026-11-28T10:23:25+00:00"
+  "last_run_at": "2026-11-28T18:55:12+00:00"
 }
