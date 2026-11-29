@@ -15,10 +15,10 @@
       "entry_liquidity_usd": 130274.29,
       "entry_score": 86.03,
       "entry_time": "2026-11-26T05:00:21+00:00",
-      "last_updated_at": "2026-11-28T18:55:12+00:00",
-      "last_price_usd": 0.03103,
-      "last_liquidity_usd": 129860.22,
-      "estimated_fees_usd": 13.695532244346133,
+      "last_updated_at": "2026-11-29T00:36:01+00:00",
+      "last_price_usd": 0.0313,
+      "last_liquidity_usd": 130991.96,
+      "estimated_fees_usd": 15.039213902357712,
       "volume_history": [
         151006.97,
         234960.67,
@@ -27,7 +27,8 @@
         346635.33,
         319006.15,
         270809.05,
-        198700.19
+        198700.19,
+        173010.61
       ],
       "highest_price": 0.03389,
       "data_stale": false
@@ -44,14 +45,15 @@
       "entry_liquidity_usd": 285812.72,
       "entry_score": 84.37,
       "entry_time": "2026-11-28T01:57:48+00:00",
-      "last_updated_at": "2026-11-28T18:55:12+00:00",
-      "last_price_usd": 0.007446,
-      "last_liquidity_usd": 308929.71,
-      "estimated_fees_usd": 1.7420679039107023,
+      "last_updated_at": "2026-11-29T00:36:01+00:00",
+      "last_price_usd": 0.007347,
+      "last_liquidity_usd": 306918.5,
+      "estimated_fees_usd": 2.198425633045438,
       "volume_history": [
         332498.03,
         207997.78,
-        135076.45
+        135076.45,
+        115835.96
       ],
       "highest_price": 0.007446,
       "data_stale": false
@@ -68,14 +70,16 @@
       "entry_liquidity_usd": 176723.53,
       "entry_score": 119.51,
       "entry_time": "2026-11-28T18:55:12+00:00",
-      "last_updated_at": "2026-11-28T18:55:12+00:00",
-      "last_price_usd": 0.002683,
-      "last_liquidity_usd": 176723.53,
-      "estimated_fees_usd": 0.0,
+      "last_updated_at": "2026-11-29T00:36:01+00:00",
+      "last_price_usd": 0.00285,
+      "last_liquidity_usd": 181985.39,
+      "estimated_fees_usd": 4.15010637232982,
       "volume_history": [
-        1155665.23
+        1155665.23,
+        978056.77
       ],
-      "highest_price": 0.002683
+      "highest_price": 0.00285,
+      "data_stale": false
     },
     "solana:3mxdjdz1gae5hzic4dj4unldxj5dbcc9jssyq55mfykg": {
       "symbol": "DIGS",
@@ -89,14 +93,16 @@
       "entry_liquidity_usd": 58628.91,
       "entry_score": 118.43,
       "entry_time": "2026-11-28T18:55:12+00:00",
-      "last_updated_at": "2026-11-28T18:55:12+00:00",
-      "last_price_usd": 0.0002324,
-      "last_liquidity_usd": 58628.91,
-      "estimated_fees_usd": 0.0,
+      "last_updated_at": "2026-11-29T00:36:01+00:00",
+      "last_price_usd": 0.000215,
+      "last_liquidity_usd": 56269.85,
+      "estimated_fees_usd": 2.3392453776217144,
       "volume_history": [
-        195461.36
+        195461.36,
+        176410.76
       ],
-      "highest_price": 0.0002324
+      "highest_price": 0.0002324,
+      "data_stale": false
     },
     "solana:cqqm1kxwaelt6t21duqfdeeczrqz6dga7dk2ptk9oj5g": {
       "symbol": "FIONA",
@@ -110,14 +116,16 @@
       "entry_liquidity_usd": 95583.43,
       "entry_score": 118.4,
       "entry_time": "2026-11-28T18:55:12+00:00",
-      "last_updated_at": "2026-11-28T18:55:12+00:00",
-      "last_price_usd": 0.0009111,
-      "last_liquidity_usd": 95583.43,
-      "estimated_fees_usd": 0.0,
+      "last_updated_at": "2026-11-29T00:36:01+00:00",
+      "last_price_usd": 0.0008925,
+      "last_liquidity_usd": 85069.45,
+      "estimated_fees_usd": 2.255251218102815,
       "volume_history": [
-        263133.26
+        263133.26,
+        278880.9
       ],
-      "highest_price": 0.0009111
+      "highest_price": 0.0009111,
+      "data_stale": false
     }
   },
   "closed_trades": [
@@ -2290,5 +2298,5 @@
       "score": 118.4
     }
   ],
-  "last_run_at": "2026-11-28T18:55:12+00:00"
+  "last_run_at": "2026-11-29T00:36:01+00:00"
 }
