@@ -1,7 +1,7 @@
 {
   "version": 1,
   "starting_cash_usd": 10000.0,
-  "cash_usd": 20260.34240694005,
+  "cash_usd": 20101.895352798503,
   "positions": {
     "solana:5bqcndqt4zhv4pdqvx4kxd2rznlfdb64akkd1atrvwsz": {
       "symbol": "STONK",
@@ -15,10 +15,10 @@
       "entry_liquidity_usd": 130274.29,
       "entry_score": 86.03,
       "entry_time": "2026-11-26T05:00:21+00:00",
-      "last_updated_at": "2026-11-30T08:15:21+00:00",
-      "last_price_usd": 0.0326,
-      "last_liquidity_usd": 135341.9,
-      "estimated_fees_usd": 22.03561423420128,
+      "last_updated_at": "2026-11-30T21:27:11+00:00",
+      "last_price_usd": 0.0309,
+      "last_liquidity_usd": 127934.23,
+      "estimated_fees_usd": 25.064338134381703,
       "volume_history": [
         151006.97,
         234960.67,
@@ -32,7 +32,8 @@
         155870.49,
         186625.32,
         224682.16,
-        268104.01
+        268104.01,
+        225284.84
       ],
       "highest_price": 0.03389,
       "data_stale": false
@@ -49,10 +50,10 @@
       "entry_liquidity_usd": 285812.72,
       "entry_score": 84.37,
       "entry_time": "2026-11-28T01:57:48+00:00",
-      "last_updated_at": "2026-11-30T08:15:21+00:00",
-      "last_price_usd": 0.006535,
-      "last_liquidity_usd": 289633.09,
-      "estimated_fees_usd": 4.486443447922057,
+      "last_updated_at": "2026-11-30T21:27:11+00:00",
+      "last_price_usd": 0.006534,
+      "last_liquidity_usd": 289884.51,
+      "estimated_fees_usd": 5.42416994894098,
       "volume_history": [
         332498.03,
         207997.78,
@@ -61,7 +62,8 @@
         124878.02,
         133506.17,
         114665.7,
-        132764.25
+        132764.25,
+        190256.44
       ],
       "highest_price": 0.007446,
       "data_stale": false
@@ -78,17 +80,18 @@
       "entry_liquidity_usd": 176723.53,
       "entry_score": 119.51,
       "entry_time": "2026-11-28T18:55:12+00:00",
-      "last_updated_at": "2026-11-30T08:15:21+00:00",
-      "last_price_usd": 0.002326,
-      "last_liquidity_usd": 168254.19,
-      "estimated_fees_usd": 26.133361216200445,
+      "last_updated_at": "2026-11-30T21:27:11+00:00",
+      "last_price_usd": 0.001966,
+      "last_liquidity_usd": 154681.63,
+      "estimated_fees_usd": 35.94571900507426,
       "volume_history": [
         1155665.23,
         978056.77,
         960551.51,
         800301.45,
         889688.18,
-        863517.28
+        863517.28,
+        811992.2
       ],
       "highest_price": 0.002892,
       "data_stale": false
@@ -105,43 +108,42 @@
       "entry_liquidity_usd": 58628.91,
       "entry_score": 118.43,
       "entry_time": "2026-11-28T18:55:12+00:00",
-      "last_updated_at": "2026-11-30T08:15:21+00:00",
-      "last_price_usd": 0.000286,
-      "last_liquidity_usd": 66780.66,
-      "estimated_fees_usd": 15.33301279373564,
+      "last_updated_at": "2026-11-30T21:27:11+00:00",
+      "last_price_usd": 0.0003227,
+      "last_liquidity_usd": 71572.27,
+      "estimated_fees_usd": 22.317974634386484,
       "volume_history": [
         195461.36,
         176410.76,
         162830.93,
         243252.41,
         307641.27,
-        394203.3
+        394203.3,
+        647917.37
       ],
-      "highest_price": 0.000286,
+      "highest_price": 0.0003227,
       "data_stale": false
     },
-    "solana:cqqm1kxwaelt6t21duqfdeeczrqz6dga7dk2ptk9oj5g": {
-      "symbol": "FIONA",
-      "name": "Fiona the Hippo",
+    "solana:fnhwfv49ywctgcdtyf34avn8bixxcgxukqlctkrkp1gq": {
+      "symbol": "JIMMY",
+      "name": "Jimmy Rustles",
       "chain": "solana",
-      "dex": "meteora",
-      "pair_address": "Cqqm1KxwAELT6t21dUQfDEecZrqZ6dgA7dK2ptK9oj5g",
-      "pair_url": "https://dexscreener.com/solana/cqqm1kxwaelt6t21duqfdeeczrqz6dga7dk2ptk9oj5g",
+      "dex": "pumpswap",
+      "pair_address": "FnHWfV49ywCtGCDTyf34AVN8BiXxcgXUKqLctkrkP1gQ",
+      "pair_url": "https://dexscreener.com/solana/fnhwfv49ywctgcdtyf34avn8bixxcgxukqlctkrkp1gq",
       "invested_usd": 997.0,
-      "entry_price": 0.0005442,
-      "entry_liquidity_usd": 72487.39,
-      "entry_score": 119.02,
-      "entry_time": "2026-11-30T00:09:45+00:00",
-      "last_updated_at": "2026-11-30T08:15:21+00:00",
-      "last_price_usd": 0.0004716,
-      "last_liquidity_usd": 50951.01,
-      "estimated_fees_usd": 3.9693434594752657,
+      "entry_price": 0.0005006,
+      "entry_liquidity_usd": 67554.84,
+      "entry_score": 119.11,
+      "entry_time": "2026-11-30T21:27:11+00:00",
+      "last_updated_at": "2026-11-30T21:27:11+00:00",
+      "last_price_usd": 0.0005006,
+      "last_liquidity_usd": 67554.84,
+      "estimated_fees_usd": 0.0,
       "volume_history": [
-        208841.81,
-        192172.28
+        327168.23
       ],
-      "highest_price": 0.0005442,
-      "data_stale": false
+      "highest_price": 0.0005006
     }
   },
   "closed_trades": [
@@ -1222,31 +1224,21 @@
       "net_proceeds_usd": 777.6594,
       "pnl_usd": -219.3406,
       "reason": "STOP LOSS: Harga turun >35.0%"
+    },
+    {
+      "closed_at": "2026-11-30T21:27:11+00:00",
+      "symbol": "FIONA",
+      "chain": "solana",
+      "pair_address": "Cqqm1KxwAELT6t21dUQfDEecZrqZ6dgA7dK2ptK9oj5g",
+      "invested_usd": 997.0,
+      "lp_value_usd": 837.1664,
+      "estimated_fees_usd": 11.6305,
+      "net_proceeds_usd": 841.5529,
+      "pnl_usd": -155.4471,
+      "reason": "GUARD: Likuiditas turun >40.0%"
     }
   ],
   "events": [
-    {
-      "time": "2026-11-07T03:56:12+00:00",
-      "type": "LP_CLOSE",
-      "message": "Closed CBUCKS: TAKE PROFIT: Harga naik >50.0%",
-      "closed_at": "2026-11-07T03:56:12+00:00",
-      "symbol": "CBUCKS",
-      "chain": "solana",
-      "pair_address": "B4Cp45PGifVM5FAXfh6AeV8QZ3eUNQnqGBw7KuC7MHnB",
-      "invested_usd": 997.0,
-      "lp_value_usd": 1236.404,
-      "estimated_fees_usd": 14.9081,
-      "net_proceeds_usd": 1242.0556,
-      "pnl_usd": 245.0556,
-      "reason": "TAKE PROFIT: Harga naik >50.0%"
-    },
-    {
-      "time": "2026-11-07T03:56:12+00:00",
-      "type": "LP_OPEN",
-      "message": "Opened LP jeff on solana",
-      "invested_usd": 997.0,
-      "score": 96.39
-    },
     {
       "time": "2026-11-07T23:42:45+00:00",
       "type": "LP_CLOSE",
@@ -2324,7 +2316,29 @@
       "message": "Opened LP FIONA on solana",
       "invested_usd": 997.0,
       "score": 119.02
+    },
+    {
+      "time": "2026-11-30T21:27:11+00:00",
+      "type": "LP_CLOSE",
+      "message": "Closed FIONA: GUARD: Likuiditas turun >40.0%",
+      "closed_at": "2026-11-30T21:27:11+00:00",
+      "symbol": "FIONA",
+      "chain": "solana",
+      "pair_address": "Cqqm1KxwAELT6t21dUQfDEecZrqZ6dgA7dK2ptK9oj5g",
+      "invested_usd": 997.0,
+      "lp_value_usd": 837.1664,
+      "estimated_fees_usd": 11.6305,
+      "net_proceeds_usd": 841.5529,
+      "pnl_usd": -155.4471,
+      "reason": "GUARD: Likuiditas turun >40.0%"
+    },
+    {
+      "time": "2026-11-30T21:27:11+00:00",
+      "type": "LP_OPEN",
+      "message": "Opened LP JIMMY on solana",
+      "invested_usd": 997.0,
+      "score": 119.11
     }
   ],
-  "last_run_at": "2026-11-30T08:15:21+00:00"
+  "last_run_at": "2026-11-30T21:27:11+00:00"
 }
