@@ -1,7 +1,7 @@
 {
   "version": 1,
   "starting_cash_usd": 10000.0,
-  "cash_usd": 20284.817674413633,
+  "cash_usd": 19829.467016737424,
   "positions": {
     "solana:hauvbmnthcfmg9srxmvz1gaxnpu955hkpdsasc2cx4c8": {
       "symbol": "JOB",
@@ -15,40 +15,18 @@
       "entry_liquidity_usd": 235067.54,
       "entry_score": 119.3,
       "entry_time": "2026-12-01T10:53:36+00:00",
-      "last_updated_at": "2026-12-04T07:53:54+00:00",
-      "last_price_usd": 0.00587,
-      "last_liquidity_usd": 272953.67,
-      "estimated_fees_usd": 51.42156402758466,
+      "last_updated_at": "2026-12-04T16:58:53+00:00",
+      "last_price_usd": 0.005438,
+      "last_liquidity_usd": 258450.73,
+      "estimated_fees_usd": 57.80015763884261,
       "volume_history": [
         1095284.79,
         1864628.22,
         1487705.1,
-        1605266.21
+        1605266.21,
+        1228825.25
       ],
       "highest_price": 0.00587,
-      "data_stale": false
-    },
-    "solana:ehpzesdxtymvwz1iy5nt3lrnjy1xbc1kgqspl1kqnyiv": {
-      "symbol": "BRUH",
-      "name": "The Bruhvengers",
-      "chain": "solana",
-      "dex": "pumpswap",
-      "pair_address": "EhPzeSdXTyMvWZ1iy5NT3LrNjY1xbC1KGqSpL1kqNYiv",
-      "pair_url": "https://dexscreener.com/solana/ehpzesdxtymvwz1iy5nt3lrnjy1xbc1kgqspl1kqnyiv",
-      "invested_usd": 997.0,
-      "entry_price": 0.009851,
-      "entry_liquidity_usd": 248927.18,
-      "entry_score": 119.7,
-      "entry_time": "2026-12-03T11:31:55+00:00",
-      "last_updated_at": "2026-12-04T07:53:54+00:00",
-      "last_price_usd": 0.007019,
-      "last_liquidity_usd": 215070.71,
-      "estimated_fees_usd": 11.322394892964816,
-      "volume_history": [
-        1441769.2,
-        477020.79
-      ],
-      "highest_price": 0.009851,
       "data_stale": false
     },
     "solana:b4cp45pgifvm5faxfh6aev8qz3eunqnqgbw7kuc7mhnb": {
@@ -63,13 +41,14 @@
       "entry_liquidity_usd": 195905.61,
       "entry_score": 116.6,
       "entry_time": "2026-12-03T11:31:55+00:00",
-      "last_updated_at": "2026-12-04T07:53:54+00:00",
-      "last_price_usd": 0.003775,
-      "last_liquidity_usd": 221471.07,
-      "estimated_fees_usd": 3.9688169359011405,
+      "last_updated_at": "2026-12-04T16:58:53+00:00",
+      "last_price_usd": 0.00335,
+      "last_liquidity_usd": 208540.9,
+      "estimated_fees_usd": 5.439036746373936,
       "volume_history": [
         446555.99,
-        246049.53
+        246049.53,
+        119954.44
       ],
       "highest_price": 0.003775,
       "data_stale": false
@@ -86,14 +65,16 @@
       "entry_liquidity_usd": 64499.35,
       "entry_score": 119.6,
       "entry_time": "2026-12-04T07:53:54+00:00",
-      "last_updated_at": "2026-12-04T07:53:54+00:00",
-      "last_price_usd": 0.05234,
-      "last_liquidity_usd": 64499.35,
-      "estimated_fees_usd": 0.0,
+      "last_updated_at": "2026-12-04T16:58:53+00:00",
+      "last_price_usd": 0.04712,
+      "last_liquidity_usd": 74912.63,
+      "estimated_fees_usd": 25.84688334055736,
       "volume_history": [
-        2192491.74
+        2192491.74,
+        1228514.54
       ],
-      "highest_price": 0.05234
+      "highest_price": 0.05234,
+      "data_stale": false
     },
     "solana:3mxdjdz1gae5hzic4dj4unldxj5dbcc9jssyq55mfykg": {
       "symbol": "DIGS",
@@ -107,14 +88,37 @@
       "entry_liquidity_usd": 70199.38,
       "entry_score": 119.06,
       "entry_time": "2026-12-04T07:53:54+00:00",
-      "last_updated_at": "2026-12-04T07:53:54+00:00",
-      "last_price_usd": 0.0002991,
-      "last_liquidity_usd": 70199.38,
+      "last_updated_at": "2026-12-04T16:58:53+00:00",
+      "last_price_usd": 0.0002847,
+      "last_liquidity_usd": 66929.38,
+      "estimated_fees_usd": 2.1629521516644177,
+      "volume_history": [
+        148581.58,
+        107191.22
+      ],
+      "highest_price": 0.0002991,
+      "data_stale": false
+    },
+    "solana:ghdzwoggfverbwbjtawbnj3n4bptxi3gafyuqz5bx3uc": {
+      "symbol": "VIDA",
+      "name": "PROJECT VIDA",
+      "chain": "solana",
+      "dex": "pumpswap",
+      "pair_address": "GhDZwoGGFveRbwbJtAWBNj3n4bPtXi3gAFyUqz5bx3Uc",
+      "pair_url": "https://dexscreener.com/solana/ghdzwoggfverbwbjtawbnj3n4bptxi3gafyuqz5bx3uc",
+      "invested_usd": 997.0,
+      "entry_price": 0.6315,
+      "entry_liquidity_usd": 1697104.57,
+      "entry_score": 78.0,
+      "entry_time": "2026-12-04T16:58:53+00:00",
+      "last_updated_at": "2026-12-04T16:58:53+00:00",
+      "last_price_usd": 0.6315,
+      "last_liquidity_usd": 1697104.57,
       "estimated_fees_usd": 0.0,
       "volume_history": [
-        148581.58
+        2603092.68
       ],
-      "highest_price": 0.0002991
+      "highest_price": 0.6315
     }
   },
   "closed_trades": [
@@ -1303,39 +1307,21 @@
       "net_proceeds_usd": 1157.5929,
       "pnl_usd": 160.5929,
       "reason": "GUARD: Likuiditas turun >40.0%"
+    },
+    {
+      "closed_at": "2026-12-04T16:58:53+00:00",
+      "symbol": "BRUH",
+      "chain": "solana",
+      "pair_address": "EhPzeSdXTyMvWZ1iy5NT3LrNjY1xbC1KGqSpL1kqNYiv",
+      "invested_usd": 997.0,
+      "lp_value_usd": 531.8223,
+      "estimated_fees_usd": 18.579,
+      "net_proceeds_usd": 544.6493,
+      "pnl_usd": -452.3507,
+      "reason": "GUARD: Likuiditas turun >40.0%"
     }
   ],
   "events": [
-    {
-      "time": "2026-11-10T23:43:26+00:00",
-      "type": "LP_CLOSE",
-      "message": "Closed NIO: STOP LOSS: Harga turun >35.0%",
-      "closed_at": "2026-11-10T23:43:26+00:00",
-      "symbol": "NIO",
-      "chain": "solana",
-      "pair_address": "B4Wmjc6PvjCtU3qSVS3eTT9Mr4M5V5jBkRQctWANTc71",
-      "invested_usd": 997.0,
-      "lp_value_usd": 789.8003,
-      "estimated_fees_usd": 4.5315,
-      "net_proceeds_usd": 787.3601,
-      "pnl_usd": -209.6399,
-      "reason": "STOP LOSS: Harga turun >35.0%"
-    },
-    {
-      "time": "2026-11-10T23:43:26+00:00",
-      "type": "LP_CLOSE",
-      "message": "Closed NIO: STOP LOSS: Harga turun >35.0%",
-      "closed_at": "2026-11-10T23:43:26+00:00",
-      "symbol": "NIO",
-      "chain": "solana",
-      "pair_address": "AsTbb4jVBh1SUEPRHqZ87aM39sdy8DDUZBvCvwBmMyYV",
-      "invested_usd": 997.0,
-      "lp_value_usd": 793.3496,
-      "estimated_fees_usd": 1.9711,
-      "net_proceeds_usd": 788.344,
-      "pnl_usd": -208.656,
-      "reason": "STOP LOSS: Harga turun >35.0%"
-    },
     {
       "time": "2026-11-10T23:43:26+00:00",
       "type": "LP_OPEN",
@@ -2405,7 +2391,29 @@
       "message": "Opened LP DIGS on solana",
       "invested_usd": 997.0,
       "score": 119.06
+    },
+    {
+      "time": "2026-12-04T16:58:53+00:00",
+      "type": "LP_CLOSE",
+      "message": "Closed BRUH: GUARD: Likuiditas turun >40.0%",
+      "closed_at": "2026-12-04T16:58:53+00:00",
+      "symbol": "BRUH",
+      "chain": "solana",
+      "pair_address": "EhPzeSdXTyMvWZ1iy5NT3LrNjY1xbC1KGqSpL1kqNYiv",
+      "invested_usd": 997.0,
+      "lp_value_usd": 531.8223,
+      "estimated_fees_usd": 18.579,
+      "net_proceeds_usd": 544.6493,
+      "pnl_usd": -452.3507,
+      "reason": "GUARD: Likuiditas turun >40.0%"
+    },
+    {
+      "time": "2026-12-04T16:58:53+00:00",
+      "type": "LP_OPEN",
+      "message": "Opened LP VIDA on solana",
+      "invested_usd": 997.0,
+      "score": 78.0
     }
   ],
-  "last_run_at": "2026-12-04T07:53:54+00:00"
+  "last_run_at": "2026-12-04T16:58:53+00:00"
 }
