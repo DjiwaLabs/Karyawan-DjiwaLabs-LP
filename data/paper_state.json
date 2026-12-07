@@ -1,7 +1,7 @@
 {
   "version": 1,
   "starting_cash_usd": 10000.0,
-  "cash_usd": 21382.619177260836,
+  "cash_usd": 20382.619177260836,
   "positions": {
     "solana:b4cp45pgifvm5faxfh6aev8qz3eunqnqgbw7kuc7mhnb": {
       "symbol": "CBUCKS",
@@ -15,10 +15,10 @@
       "entry_liquidity_usd": 195905.61,
       "entry_score": 116.6,
       "entry_time": "2026-12-03T11:31:55+00:00",
-      "last_updated_at": "2026-12-07T03:28:41+00:00",
-      "last_price_usd": 0.00418,
-      "last_liquidity_usd": 234116.44,
-      "estimated_fees_usd": 13.074957643900706,
+      "last_updated_at": "2026-12-07T15:15:38+00:00",
+      "last_price_usd": 0.004036,
+      "last_liquidity_usd": 230060.04,
+      "estimated_fees_usd": 14.201853423992945,
       "volume_history": [
         446555.99,
         246049.53,
@@ -30,7 +30,8 @@
         108755.94,
         101745.93,
         129682.9,
-        138960.11
+        138960.11,
+        119784.67
       ],
       "highest_price": 0.00418,
       "data_stale": false
@@ -47,10 +48,10 @@
       "entry_liquidity_usd": 70199.38,
       "entry_score": 119.06,
       "entry_time": "2026-12-04T07:53:54+00:00",
-      "last_updated_at": "2026-12-07T03:28:41+00:00",
-      "last_price_usd": 0.0002204,
-      "last_liquidity_usd": 57678.04,
-      "estimated_fees_usd": 12.006949187197325,
+      "last_updated_at": "2026-12-07T15:15:38+00:00",
+      "last_price_usd": 0.0002338,
+      "last_liquidity_usd": 59628.93,
+      "estimated_fees_usd": 13.521095685837786,
       "volume_history": [
         148581.58,
         107191.22,
@@ -61,7 +62,8 @@
         31828.59,
         33308.96,
         34054.33,
-        40469.05
+        40469.05,
+        86524.08
       ],
       "highest_price": 0.0002991,
       "data_stale": false
@@ -78,18 +80,40 @@
       "entry_liquidity_usd": 251643.14,
       "entry_score": 119.17,
       "entry_time": "2026-12-06T03:57:43+00:00",
-      "last_updated_at": "2026-12-07T03:28:41+00:00",
-      "last_price_usd": 0.004326,
-      "last_liquidity_usd": 231111.44,
-      "estimated_fees_usd": 15.861663992738848,
+      "last_updated_at": "2026-12-07T15:15:38+00:00",
+      "last_price_usd": 0.004385,
+      "last_liquidity_usd": 233935.19,
+      "estimated_fees_usd": 23.590263660811836,
       "volume_history": [
         1361869.04,
         1242286.59,
         1313255.16,
-        1123729.61
+        1123729.61,
+        1115167.32
       ],
       "highest_price": 0.00543,
       "data_stale": false
+    },
+    "solana:8j8pni7n269rfdxzywzkdqgdt24tfrz38lbu38oktwwq": {
+      "symbol": "Suzy",
+      "name": "\u0e2b\u0e21\u0e39\u0e0a\u0e32\u0e0b\u0e39",
+      "chain": "solana",
+      "dex": "pumpswap",
+      "pair_address": "8J8PNi7n269rFdxzyWzKDqgdT24tfrz38LBU38okTwWQ",
+      "pair_url": "https://dexscreener.com/solana/8j8pni7n269rfdxzywzkdqgdt24tfrz38lbu38oktwwq",
+      "invested_usd": 997.0,
+      "entry_price": 0.000449,
+      "entry_liquidity_usd": 50082.48,
+      "entry_score": 108.56,
+      "entry_time": "2026-12-07T15:15:38+00:00",
+      "last_updated_at": "2026-12-07T15:15:38+00:00",
+      "last_price_usd": 0.000449,
+      "last_liquidity_usd": 50082.48,
+      "estimated_fees_usd": 0.0,
+      "volume_history": [
+        235548.74
+      ],
+      "highest_price": 0.000449
     }
   },
   "closed_trades": [
@@ -1303,21 +1327,6 @@
   ],
   "events": [
     {
-      "time": "2026-11-12T10:10:38+00:00",
-      "type": "LP_CLOSE",
-      "message": "Closed GATO: STOP LOSS: Harga turun >35.0%",
-      "closed_at": "2026-11-12T10:10:38+00:00",
-      "symbol": "GATO",
-      "chain": "solana",
-      "pair_address": "DnmL7vYnNTACb8e6a4EpbeeeNDW8hwp1EvQZ4BWKCgjK",
-      "invested_usd": 997.0,
-      "lp_value_usd": 24.2645,
-      "estimated_fees_usd": 0.5744,
-      "net_proceeds_usd": 21.7146,
-      "pnl_usd": -975.2854,
-      "reason": "STOP LOSS: Harga turun >35.0%"
-    },
-    {
       "time": "2026-11-12T15:02:38+00:00",
       "type": "LP_OPEN",
       "message": "Opened LP RAMBO on solana",
@@ -2409,7 +2418,14 @@
       "message": "Opened LP JOB on solana",
       "invested_usd": 997.0,
       "score": 119.17
+    },
+    {
+      "time": "2026-12-07T15:15:38+00:00",
+      "type": "LP_OPEN",
+      "message": "Opened LP Suzy on solana",
+      "invested_usd": 997.0,
+      "score": 108.56
     }
   ],
-  "last_run_at": "2026-12-07T03:28:41+00:00"
+  "last_run_at": "2026-12-07T15:15:38+00:00"
 }
