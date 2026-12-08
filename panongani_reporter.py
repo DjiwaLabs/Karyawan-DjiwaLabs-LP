@@ -51,7 +51,13 @@ def send_discord_notification(state, summary):
     def usd(val): return f"${val:,.2f}"
     pnl = summary["total_pnl_usd"]
     saldo_devnet = summary.get("saldo_devnet", 0.0)
+    macro_status = summary.get("macro_status", "Status makro tidak diketahui.")
     
+    # Tentukan warna embed: Hijau jika profit, Merah jika rugi atau pasar bahaya
+    embed_color = 3447003
+    if pnl < 0 or "BAHAYA" in macro_status:
+        embed_color = 15158332
+
     # --- BAGIAN 1: PAPER SIMULATION ---
     desc = (
         f"**📝 SIMULASI KERTAS (PAPER)**\n"
@@ -67,7 +73,13 @@ def send_discord_notification(state, summary):
         f"Saldo Web3: {saldo_devnet:.4f} SOL\n\n"
     )
     
-    # --- BAGIAN 3: AKSI TERAKHIR ---
+    # --- BAGIAN 3: MACRO GUARD (Parhulubalang) ---
+    desc += (
+        f"**🛡️ STATUS PASAR (MACRO)**\n"
+        f"{macro_status}\n\n"
+    )
+
+    # --- BAGIAN 4: AKSI TERAKHIR ---
     recent_events = state.get("events", [])[-3:]
     if recent_events:
         desc += "**⚔️ Aksi Terakhir Raja:**\n"
@@ -77,9 +89,11 @@ def send_discord_notification(state, summary):
             elif ev["type"] == "LP_CLOSE":
                 pnl_trade = ev.get("pnl_usd", 0)
                 desc += f"🔴 {ev['message']} (PnL: {'+' if pnl_trade >= 0 else ''}{usd(pnl_trade)})\n"
+            elif ev["type"] == "MACRO_GUARD":
+                desc += f"⚠️ {ev['message']}\n"
         desc += "\n"
     
-    # --- BAGIAN 4: DETAIL POSISI ---
+    # --- BAGIAN 5: DETAIL POSISI ---
     if state["positions"]:
         desc += "**📊 Detail Posisi (Simulasi):**\n"
         for pos in state["positions"].values():
@@ -93,7 +107,7 @@ def send_discord_notification(state, summary):
         "embeds": [{
             "title": "📊 Laporan Karyawan Digital",
             "description": desc[:4000],
-            "color": 3447003 if pnl >= 0 else 15158332,
+            "color": embed_color,
             "footer": {"text": "DexScreener • Paper & Web3 Tracker • Bukan Saran Investasi"}
         }]
     }
