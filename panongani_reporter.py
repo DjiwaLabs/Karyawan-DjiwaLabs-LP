@@ -52,28 +52,36 @@ def send_discord_notification(state, summary):
     pnl = summary["total_pnl_usd"]
     saldo_devnet = summary.get("saldo_devnet", 0.0)
     
+    # --- BAGIAN 1: PAPER SIMULATION ---
     desc = (
-        f"**Status:** PAPER SIMULATION 🟢\n"
-        f"**Waktu:** {summary['generated_at']} UTC\n"
-        f"**Total Ekuitas:** {usd(summary['equity_usd'])}\n"
-        f"**P/L Total:** {'+' if pnl >= 0 else ''}{usd(pnl)}\n"
-        f"**Saldo Kas:** {usd(summary['cash_usd'])}\n"
-        f"**Posisi Terbuka:** {summary['open_positions']} / 5\n"
-        f"**Saldo Devnet (Web3):** {saldo_devnet:.2f} SOL\n" # FITUR BARU: Saldo Web3
+        f"**📝 SIMULASI KERTAS (PAPER)**\n"
+        f"Total Ekuitas: {usd(summary['equity_usd'])}\n"
+        f"P/L Total: {'+' if pnl >= 0 else ''}{usd(pnl)}\n"
+        f"Saldo Kas: {usd(summary['cash_usd'])}\n"
+        f"Posisi Terbuka: {summary['open_positions']} / 5\n\n"
     )
     
+    # --- BAGIAN 2: WEB3 DEVNET ---
+    desc += (
+        f"**🌐 DOMPET WEB3 (DEVNET)**\n"
+        f"Saldo Web3: {saldo_devnet:.4f} SOL\n\n"
+    )
+    
+    # --- BAGIAN 3: AKSI TERAKHIR ---
     recent_events = state.get("events", [])[-3:]
     if recent_events:
-        desc += "\n**Aksi Terakhir Raja:**\n"
+        desc += "**⚔️ Aksi Terakhir Raja:**\n"
         for ev in reversed(recent_events):
             if ev["type"] == "LP_OPEN":
                 desc += f"🟢 {ev['message']}\n"
             elif ev["type"] == "LP_CLOSE":
                 pnl_trade = ev.get("pnl_usd", 0)
                 desc += f"🔴 {ev['message']} (PnL: {'+' if pnl_trade >= 0 else ''}{usd(pnl_trade)})\n"
+        desc += "\n"
     
+    # --- BAGIAN 4: DETAIL POSISI ---
     if state["positions"]:
-        desc += "\n**Detail Posisi:**\n"
+        desc += "**📊 Detail Posisi (Simulasi):**\n"
         for pos in state["positions"].values():
             val = position_value(pos, number(pos.get("last_price_usd"), 0)) + number(pos.get("estimated_fees_usd"), 0)
             roi = ((val / number(pos.get("invested_usd"), 1)) - 1) * 100
@@ -86,7 +94,7 @@ def send_discord_notification(state, summary):
             "title": "📊 Laporan Karyawan Digital",
             "description": desc[:4000],
             "color": 3447003 if pnl >= 0 else 15158332,
-            "footer": {"text": "DexScreener • Paper Simulator • Bukan Saran Investasi"}
+            "footer": {"text": "DexScreener • Paper & Web3 Tracker • Bukan Saran Investasi"}
         }]
     }
     
