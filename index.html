@@ -38,7 +38,7 @@
     </div>
 
     <canvas id="officeCanvas"></canvas>
-    <div class="instructions"><span></span> Klik robot untuk interaksi / merubah percakapan. Robot dapat berjalan & ngobrol otomatis!</div>
+    <div class="instructions"><span></span> Klik karyawan untuk interaksi / merubah status. Karyawan dapat berjalan & mengobrol otomatis!</div>
 
     <script>
         const canvas = document.getElementById('officeCanvas');
@@ -92,119 +92,119 @@
             ctx.beginPath(); ctx.arc(x + 5, y - 10, 6, 0, Math.PI * 2); ctx.fillStyle = "#34d399"; ctx.fill();
         }
 
-        // --- UPDATE: MEJA BERWARNA SESUAI KARAKTER ---
-        function drawDesk(x, y, isOccupied, labelText, monitorState, empColor) {
-            ctx.beginPath(); ctx.ellipse(x, y + 26, 38, 18, 0, 0, Math.PI * 2); ctx.fillStyle = "rgba(5, 4, 12, 0.55)"; ctx.fill();
+        function drawDesk(x, y, labelText, empColor) {
+            // Meja dasar putih dengan aksen warna
+            ctx.beginPath(); ctx.ellipse(x, y + 26, 38, 18, 0, 0, Math.PI * 2); ctx.fillStyle = "rgba(0, 0, 0, 0.15)"; ctx.fill();
+            const deskW = 34;
+            drawIsoBox(x, y, deskW, 12, deskW, "#f8fafc", "#e2e8f0", "#cbd5e1");
             
-            // Kaki meja diberi warna karakter
+            // Kaki meja warna karyawan
             ctx.fillStyle = empColor; 
             ctx.fillRect(x - 28, y + 15, 4, 18); 
             ctx.fillRect(x + 24, y + 15, 4, 18);
 
-            const deskW = 34;
-            // Permukaan meja tetap putih/terang, tapi bagian samping diberi aksen warna
-            drawIsoBox(x, y, deskW, 12, deskW, "#f1f5f9", "#94a3b8", empColor);
-
+            // Monitor di atas meja
             const mx = x - 6; const my = y - 14;
             ctx.fillStyle = "#475569"; ctx.fillRect(mx + 4, my + 8, 5, 8);
             ctx.beginPath(); ctx.roundRect(mx - 10, my - 12, 32, 18, 3); ctx.fillStyle = "#0f172a"; ctx.fill(); ctx.strokeStyle = "#334155"; ctx.lineWidth = 1.5; ctx.stroke();
 
-            ctx.beginPath(); ctx.roundRect(mx - 8, my - 10, 28, 14, 2);
-            if (monitorState === 0) {
-                ctx.fillStyle = "#090d16"; ctx.fill();
-                ctx.fillStyle = "#10b981"; ctx.fillRect(mx - 4, my - 6, 3, 9); ctx.fillRect(mx + 4, my - 8, 3, 11);
-                ctx.fillStyle = "#ef4444"; ctx.fillRect(mx, my - 2, 3, 7);
-            } else if (monitorState === 1) {
-                ctx.fillStyle = "#022c22"; ctx.fill();
-                ctx.fillStyle = "#34d399"; ctx.fillRect(mx - 6, my - 7, 14, 2); ctx.fillRect(mx - 6, my - 3, 18, 2);
-            } else {
-                ctx.fillStyle = "#2e1065"; ctx.fill();
-                ctx.beginPath(); ctx.arc(mx + 6, my - 3, 4, 0, Math.PI * 2); ctx.strokeStyle = "#c084fc"; ctx.lineWidth = 1.5; ctx.stroke();
-            }
+            // Layar Monitor
+            ctx.beginPath(); ctx.roundRect(mx - 8, my - 10, 28, 14, 2); ctx.fillStyle = "#1e293b"; ctx.fill();
+            ctx.fillStyle = "#10b981"; ctx.fillRect(mx - 4, my - 6, 3, 9); ctx.fillRect(mx + 4, my - 8, 3, 11);
 
+            // Keyboard & Mouse
             ctx.fillStyle = "#1e293b"; ctx.fillRect(x - 10, y + 6, 14, 6);
-            ctx.fillStyle = empColor; ctx.fillRect(x + 7, y + 8, 4, 4); // Mousepad warna karakter
+            ctx.fillStyle = empColor; ctx.fillRect(x + 7, y + 8, 4, 4);
 
-            ctx.font = "800 10px 'Plus Jakarta Sans', sans-serif"; ctx.fillStyle = "#cbd5e1"; ctx.textAlign = "center"; ctx.shadowColor = "rgba(0, 0, 0, 0.8)"; ctx.shadowBlur = 4; ctx.fillText(labelText, x, y + 38); ctx.shadowBlur = 0;
+            // Label Nama Meja
+            ctx.font = "800 10px 'Plus Jakarta Sans', sans-serif"; ctx.fillStyle = "#64748b"; ctx.textAlign = "center"; ctx.fillText(labelText, x, y + 38); 
         }
 
-        // --- UPDATE: ROBOT PUNYA TANGAN YANG BERGOYANG ---
-        function drawCyborgRobot(x, y, color, isHovered, isWalking, facingRight, state) {
-            const floatY = y - (state === "WORKING" ? 24 : 32);
-            
+        // --- FUNGSI KARAKTER MANUSIA (Sesuai Referensi) ---
+        function drawHumanoidAgent(x, y, color, hairColor, isHovered, isWalking, facingRight) {
             // Bayangan
-            ctx.beginPath(); ctx.ellipse(x, y + 5, 12, 6, 0, 0, Math.PI * 2); ctx.fillStyle = "rgba(0, 0, 0, 0.45)"; ctx.fill();
-
-            if (isHovered) { ctx.shadowColor = color; ctx.shadowBlur = 18; }
-
-            // --- TANGAN ROBOT ---
-            const armSwing = isWalking ? Math.sin(Date.now() * 0.015) * 6 : 0;
-            const armY = floatY + 12;
+            ctx.beginPath(); ctx.ellipse(x, y + 5, 12, 6, 0, 0, Math.PI * 2); ctx.fillStyle = "rgba(0, 0, 0, 0.2)"; ctx.fill();
             
-            // Tangan Kiri
-            ctx.beginPath(); 
-            ctx.arc(x - 12, armY + armSwing, 4, 0, Math.PI*2); 
-            ctx.fillStyle = color; ctx.fill();
-            ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1; ctx.stroke();
+            if (isHovered) { ctx.shadowColor = color; ctx.shadowBlur = 15; }
 
-            // Tangan Kanan
-            ctx.beginPath(); 
-            ctx.arc(x + 12, armY - armSwing, 4, 0, Math.PI*2); 
-            ctx.fillStyle = color; ctx.fill();
-            ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1; ctx.stroke();
-
-            // Badan
-            ctx.beginPath(); ctx.arc(x, floatY + 12, 12, 0, Math.PI * 2); ctx.fillStyle = color; ctx.fill(); ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.5; ctx.stroke();
+            const floatY = y - 30; // Posisi tubuh
             
-            // Core
-            ctx.beginPath(); ctx.arc(x, floatY + 14, 4, 0, Math.PI * 2); ctx.fillStyle = "#ffffff"; ctx.fill(); ctx.shadowColor = "#ffffff"; ctx.shadowBlur = 6; ctx.fill(); ctx.shadowBlur = 0;
-
-            // Kepala
-            ctx.beginPath(); ctx.arc(x, floatY - 2, 10, 0, Math.PI * 2); ctx.fillStyle = "#1e1b4b"; ctx.fill(); ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.stroke();
-
-            // Visor
-            const visorOffset = facingRight ? 3 : -3;
-            ctx.beginPath(); ctx.roundRect(x + visorOffset - 6, floatY - 6, 12, 6, 3); ctx.fillStyle = isHovered ? "#38bdf8" : "#34d399"; ctx.fill();
-
-            // Antena
-            ctx.beginPath(); ctx.moveTo(x, floatY - 12); ctx.lineTo(x, floatY - 20); ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.stroke();
-            ctx.beginPath(); ctx.arc(x, floatY - 20, 3, 0, Math.PI * 2); ctx.fillStyle = state === "CHATTING" ? "#f43f5e" : (state === "WALKING" ? "#38bdf8" : "#10b981"); ctx.fill();
-
-            // Kaki saat berjalan
+            // Kaki (Animasi berjalan)
+            ctx.strokeStyle = "#334155"; ctx.lineWidth = 4;
             if (isWalking) {
-                const step = Math.sin(Date.now() * 0.015) * 6;
-                ctx.strokeStyle = color; ctx.lineWidth = 3;
-                ctx.beginPath(); ctx.moveTo(x - 4, floatY + 22); ctx.lineTo(x - 4 - step, floatY + 28); ctx.moveTo(x + 4, floatY + 22); ctx.lineTo(x + 4 + step, floatY + 28); ctx.stroke();
+                const step = Math.sin(Date.now() * 0.01) * 6;
+                ctx.beginPath(); ctx.moveTo(x - 4, floatY + 20); ctx.lineTo(x - 4 - step, floatY + 30); ctx.moveTo(x + 4, floatY + 20); ctx.lineTo(x + 4 + step, floatY + 30); ctx.stroke();
+            } else {
+                ctx.beginPath(); ctx.moveTo(x - 4, floatY + 20); ctx.lineTo(x - 6, floatY + 30); ctx.moveTo(x + 4, floatY + 20); ctx.lineTo(x + 6, floatY + 30); ctx.stroke();
             }
+
+            // Badan (Baju)
+            ctx.beginPath(); ctx.roundRect(x - 10, floatY + 5, 20, 18, 4); ctx.fillStyle = color; ctx.fill();
+            
+            // Tangan (Animasi berjalan)
+            const armSwing = isWalking ? Math.sin(Date.now() * 0.01) * 8 : 0;
+            ctx.strokeStyle = color; ctx.lineWidth = 4; ctx.lineCap = "round";
+            ctx.beginPath(); ctx.moveTo(x - 10, floatY + 8); ctx.lineTo(x - 14, floatY + 16 + armSwing); 
+            ctx.moveTo(x + 10, floatY + 8); ctx.lineTo(x + 14, floatY + 16 - armSwing); ctx.stroke();
+
+            // Kepala (Kulit)
+            ctx.beginPath(); ctx.arc(x, floatY - 5, 9, 0, Math.PI * 2); ctx.fillStyle = "#fcd7b6"; ctx.fill();
+
+            // Rambut (Berdasarkan warna hairColor)
+            ctx.beginPath(); ctx.arc(x, floatY - 7, 9, Math.PI, 0); ctx.fillStyle = hairColor; ctx.fill();
+            if (facingRight) {
+                ctx.beginPath(); ctx.arc(x + 6, floatY - 5, 4, Math.PI, Math.PI * 1.5); ctx.fill();
+            } else {
+                ctx.beginPath(); ctx.arc(x - 6, floatY - 5, 4, Math.PI * 1.5, 0); ctx.fill();
+            }
+
+            // Mata
+            ctx.fillStyle = "#1e293b";
+            if (facingRight) { ctx.fillRect(x + 3, floatY - 5, 2, 2); } 
+            else { ctx.fillRect(x - 5, floatY - 5, 2, 2); }
+
             ctx.shadowBlur = 0;
         }
 
-        function drawBubble(x, y, text, isHovered, dotColor, isChatting, empId) {
-            ctx.font = "700 9px 'Plus Jakarta Sans', sans-serif";
+        // --- FUNGSI NAME TAG (Sesuai Referensi) ---
+        function drawNameTag(x, y, name, status, color, empId) {
+            const text = `${name}  ${status}`;
+            ctx.font = "600 10px 'Plus Jakarta Sans', sans-serif";
             const textWidth = ctx.measureText(text).width;
-            const bw = textWidth + 24;
-            const bh = 24;
+            
+            const bw = textWidth + 20;
+            const bh = 22;
             const bx = x - bw / 2;
             
-            const staggerOffset = (empId % 2 === 0) ? 12 : 0; 
-            const by = y - 70 - staggerOffset; 
+            // Posisi melayang di atas kepala
+            const staggerOffset = (empId * 4); // Sedikit tangga
+            const by = y - 75 - staggerOffset;
 
-            if (isHovered || isChatting) { ctx.shadowColor = dotColor; ctx.shadowBlur = 10; }
+            // Latar Belakang Tag
+            ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 11); 
+            ctx.fillStyle = "#1e293b"; // Biru gelap
+            ctx.fill(); 
+            ctx.strokeStyle = color; 
+            ctx.lineWidth = 1.5; 
+            ctx.stroke();
 
-            ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 12); ctx.fillStyle = isChatting ? "rgba(30, 20, 55, 0.95)" : "rgba(15, 12, 29, 0.92)"; ctx.fill(); ctx.strokeStyle = isChatting ? "#38bdf8" : (isHovered ? dotColor : "rgba(167, 139, 250, 0.35)"); ctx.lineWidth = 1.5; ctx.stroke(); ctx.shadowBlur = 0;
-
-            ctx.beginPath(); ctx.arc(bx + 12, by + 12, 3.5, 0, Math.PI * 2); ctx.fillStyle = dotColor; ctx.shadowColor = dotColor; ctx.shadowBlur = 6; ctx.fill(); ctx.shadowBlur = 0;
-
-            ctx.fillStyle = "#ffffff"; ctx.textAlign = "left"; ctx.fillText(text, bx + 20, by + 15); 
+            // Nama
+            ctx.fillStyle = "#ffffff"; 
+            ctx.textAlign = "left"; 
+            ctx.fillText(name, bx + 8, by + 15);
+            
+            // Status (Warna agak beda)
+            ctx.fillStyle = color; 
+            ctx.fillText(status, bx + 8 + ctx.measureText(name + "  ").width, by + 15);
         }
 
         const employees = [
-            { id: 1, name: "Siboru", label: "Siboru - Scanner", color: "#f59e0b", dotColor: "#f59e0b", texts: ["Radar temukan 40 token baru!", "Scanning DexScreener...", "Ada token volume tinggi nih."], deskGx: 1, deskGy: 7, gx: 1, gy: 7, targetGx: 1, targetGy: 7, state: "WORKING", textIdx: 0, monitorState: 0, waitTimer: 0, facingRight: true, chatPartner: null },
-            { id: 2, name: "Raja", label: "Raja - Eksekutor", color: "#ef4444", dotColor: "#f43f5e", texts: ["Eksekusi beli token!", "Take profit +50% tercapai!", "Cut loss, amankan modal."], deskGx: 1, deskGy: 4, gx: 1, gy: 4, targetGx: 1, targetGy: 4, state: "WORKING", textIdx: 0, monitorState: 2, waitTimer: 0, facingRight: true, chatPartner: null },
-            { id: 3, name: "Parhata", label: "Parhata - Validator", color: "#8b5cf6", dotColor: "#a78bfa", texts: ["Lolos 2 pool aman.", "Hati-hati, ini honeypot!", "Cek likuiditas & umur pool."], deskGx: 1, deskGy: 1, gx: 1, gy: 1, targetGx: 1, targetGy: 1, state: "WORKING", textIdx: 0, monitorState: 1, waitTimer: 0, facingRight: true, chatPartner: null },
-            { id: 4, name: "Panongani", label: "Panongani - Reporter", color: "#3b82f6", dotColor: "#60a5fa", texts: ["Laporan PnL terkirim ke Bos.", "Update Discord sukses!", "Sync data ke website..."], deskGx: 7, deskGy: 7, gx: 7, gy: 7, targetGx: 7, targetGy: 7, state: "WORKING", textIdx: 0, monitorState: 0, waitTimer: 0, facingRight: false, chatPartner: null },
-            { id: 5, name: "Pande", label: "Pande - Web3", color: "#10b981", dotColor: "#34d399", texts: ["Saldo Devnet 19.99 SOL aman.", "Cek saldo dompet Phantom...", "Butuh gas fee untuk swap."], deskGx: 7, deskGy: 4, gx: 7, gy: 4, targetGx: 7, targetGy: 4, state: "WORKING", textIdx: 0, monitorState: 1, waitTimer: 0, facingRight: false, chatPartner: null },
-            { id: 6, name: "Ompu", label: "Ompu - Keamanan", color: "#f97316", dotColor: "#fb923c", texts: ["Validasi transaksi aman.", "Sanitasi error selesai.", "Batas maksimal 0.1 SOL."], deskGx: 7, deskGy: 1, gx: 7, gy: 1, targetGx: 7, targetGy: 1, state: "WORKING", textIdx: 0, monitorState: 2, waitTimer: 0, facingRight: false, chatPartner: null }
+            { id: 1, name: "Siboru", label: "Scanner", color: "#f59e0b", hairColor: "#ef4444", texts: ["Radar...", "Scanning...", "Volume naik!"], deskGx: 1, deskGy: 7, gx: 1, gy: 7, targetGx: 1, targetGy: 7, state: "WORKING", textIdx: 0, waitTimer: 0, facingRight: true },
+            { id: 2, name: "Raja", label: "Eksekutor", color: "#ef4444", hairColor: "#1e293b", texts: ["Beli!", "Take Profit!", "Cut loss."], deskGx: 1, deskGy: 4, gx: 1, gy: 4, targetGx: 1, targetGy: 4, state: "WORKING", textIdx: 0, waitTimer: 0, facingRight: true },
+            { id: 3, name: "Parhata", label: "Validator", color: "#8b5cf6", hairColor: "#b45309", texts: ["Lolos 2 pool.", "Honeypot!", "Cek likuiditas."], deskGx: 1, deskGy: 1, gx: 1, gy: 1, targetGx: 1, targetGy: 1, state: "WORKING", textIdx: 0, waitTimer: 0, facingRight: true },
+            { id: 4, name: "Panongani", label: "Reporter", color: "#3b82f6", hairColor: "#0f172a", texts: ["Laporan PnL...", "Update Discord...", "Sync data..."], deskGx: 7, deskGy: 7, gx: 7, gy: 7, targetGx: 7, targetGy: 7, state: "WORKING", textIdx: 0, waitTimer: 0, facingRight: false },
+            { id: 5, name: "Pande", label: "Web3", color: "#10b981", hairColor: "#fbbf24", texts: ["Saldo 19.99 SOL", "Cek Phantom...", "Butuh gas fee."], deskGx: 7, deskGy: 4, gx: 7, gy: 4, targetGx: 7, targetGy: 4, state: "WORKING", textIdx: 0, waitTimer: 0, facingRight: false },
+            { id: 6, name: "Ompu", label: "Keamanan", color: "#f97316", hairColor: "#78350f", texts: ["Validasi aman.", "Sanitasi error.", "Batas 0.1 SOL."], deskGx: 7, deskGy: 1, gx: 7, gy: 1, targetGx: 7, targetGy: 1, state: "WORKING", textIdx: 0, waitTimer: 0, facingRight: false }
         ];
 
         const waypoints = [
@@ -231,7 +231,7 @@
                         if (other.id !== emp.id && (other.state === "WALKING" || other.state === "PAUSED")) {
                             const botDist = Math.hypot(other.gx - emp.gx, other.gy - emp.gy);
                             if (botDist < 0.8) {
-                                emp.state = "CHATTING"; other.state = "CHATTING"; emp.chatPartner = other; other.chatPartner = emp;
+                                emp.state = "CHATTING"; other.state = "CHATTING";
                                 emp.waitTimer = 0; other.waitTimer = 0; emp.textIdx = (emp.textIdx + 1) % emp.texts.length; other.textIdx = (other.textIdx + 1) % other.texts.length;
                             }
                         }
@@ -250,7 +250,7 @@
                 }
             } else if (emp.state === "CHATTING") {
                 emp.waitTimer++;
-                if (emp.waitTimer > 240) { emp.state = "RETURNING"; emp.targetGx = emp.deskGx; emp.targetGy = emp.deskGy; emp.waitTimer = 0; emp.chatPartner = null; }
+                if (emp.waitTimer > 240) { emp.state = "RETURNING"; emp.targetGx = emp.deskGx; emp.targetGy = emp.deskGy; emp.waitTimer = 0; }
             }
         }
 
@@ -260,48 +260,44 @@
             const pTop = gridToScreen(0, 0, originX, originY); const pLeft = gridToScreen(0, GRID_ROWS, originX, originY); const pRight = gridToScreen(GRID_COLS, 0, originX, originY);
             const wallHeight = 240;
 
-            // Dinding
-            ctx.beginPath(); ctx.moveTo(pTop.x, pTop.y); ctx.lineTo(pLeft.x, pLeft.y); ctx.lineTo(pLeft.x, pLeft.y - wallHeight); ctx.lineTo(pTop.x, pTop.y - wallHeight); ctx.closePath(); ctx.fillStyle = "#16122c"; ctx.fill(); ctx.strokeStyle = "rgba(167, 139, 250, 0.15)"; ctx.lineWidth = 1.5; ctx.stroke();
-            ctx.beginPath(); ctx.moveTo(pTop.x, pTop.y); ctx.lineTo(pRight.x, pRight.y); ctx.lineTo(pRight.x, pRight.y - wallHeight); ctx.lineTo(pTop.x, pTop.y - wallHeight); ctx.closePath(); ctx.fillStyle = "#1d1738"; ctx.fill(); ctx.strokeStyle = "rgba(167, 139, 250, 0.15)"; ctx.stroke();
+            // --- UPDATE: DINDING LEBIH TERANG ---
+            // Dinding Kiri (Biru Abu-abu Cerah)
+            ctx.beginPath(); ctx.moveTo(pTop.x, pTop.y); ctx.lineTo(pLeft.x, pLeft.y); ctx.lineTo(pLeft.x, pLeft.y - wallHeight); ctx.lineTo(pTop.x, pTop.y - wallHeight); ctx.closePath(); 
+            ctx.fillStyle = "#3a506b"; ctx.fill(); ctx.strokeStyle = "#4b6584"; ctx.lineWidth = 1.5; ctx.stroke();
+            
+            // Dinding Kanan (Biru Lebih Terang)
+            ctx.beginPath(); ctx.moveTo(pTop.x, pTop.y); ctx.lineTo(pRight.x, pRight.y); ctx.lineTo(pRight.x, pRight.y - wallHeight); ctx.lineTo(pTop.x, pTop.y - wallHeight); ctx.closePath(); 
+            ctx.fillStyle = "#4b6584"; ctx.fill(); ctx.strokeStyle = "#5c7b9e"; ctx.stroke();
 
-            // --- UPDATE: JENDELA DENGAN SILUET KOTA ---
-            // Bingkai Jendela
-            ctx.fillStyle = "#0f172a"; 
-            ctx.fillRect(pTop.x - 160, pTop.y - 170, 100, 100); 
-            ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2; ctx.strokeRect(pTop.x - 160, pTop.y - 170, 100, 100);
-            
-            // Gambar Siluet Gedung (Cityscape)
-            ctx.fillStyle = "#1e293b";
-            ctx.fillRect(pTop.x - 150, pTop.y - 100, 20, 30);
-            ctx.fillRect(pTop.x - 120, pTop.y - 120, 15, 50);
-            ctx.fillRect(pTop.x - 95, pTop.y - 90, 25, 20);
-            
-            // Lampu Jendela Gedung
-            ctx.fillStyle = "#fbbf24";
-            ctx.fillRect(pTop.x - 145, pTop.y - 95, 3, 3);
-            ctx.fillRect(pTop.x - 135, pTop.y - 90, 3, 3);
-            ctx.fillRect(pTop.x - 115, pTop.y - 110, 3, 3);
-            ctx.fillRect(pTop.x - 105, pTop.y - 105, 3, 3);
-            ctx.fillRect(pTop.x - 85, pTop.y - 85, 3, 3);
-            
-            // Pantulan Kaca Jendela
-            ctx.fillStyle = "rgba(56, 189, 248, 0.1)"; 
-            ctx.fillRect(pTop.x - 160, pTop.y - 170, 100, 100); 
-            ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2; ctx.strokeRect(pTop.x - 160, pTop.y - 170, 100, 100);
+            // --- UPDATE: JENDELA ISOMETRIK YANG PAS DI DINDING KIRI ---
+            const w1 = gridToScreen(0, 2, originX, originY);
+            const w2 = gridToScreen(0, 4.5, originX, originY);
+            ctx.beginPath();
+            ctx.moveTo(w1.x, w1.y - 50);
+            ctx.lineTo(w2.x, w2.y - 50);
+            ctx.lineTo(w2.x, w2.y - 180);
+            ctx.lineTo(w1.x, w1.y - 180);
+            ctx.closePath();
+            ctx.fillStyle = "#a4c2f4"; // Kaca biru muda
+            ctx.fill();
+            ctx.strokeStyle = "#ffffff"; // Bingkai putih
+            ctx.lineWidth = 4;
+            ctx.stroke();
 
-            // Logo Dinding
-            ctx.fillStyle = "rgba(30, 27, 75, 0.85)"; ctx.fillRect(pTop.x + 40, pTop.y - 180, 150, 48); ctx.strokeStyle = "#a78bfa"; ctx.strokeRect(pTop.x + 40, pTop.y - 180, 150, 48);
+            // Logo Dinding Kanan
+            ctx.fillStyle = "rgba(30, 27, 75, 0.9)"; ctx.fillRect(pTop.x + 40, pTop.y - 180, 150, 48); ctx.strokeStyle = "#a78bfa"; ctx.strokeRect(pTop.x + 40, pTop.y - 180, 150, 48);
             ctx.font = "800 15px 'Plus Jakarta Sans', sans-serif"; ctx.fillStyle = "#38bdf8"; ctx.textAlign = "left"; ctx.fillText("DJIWA LABS ⚡", pTop.x + 55, pTop.y - 150);
 
             // Lantai
             for (let r = 0; r < GRID_ROWS; r++) {
                 for (let c = 0; c < GRID_COLS; c++) {
                     const pos = gridToScreen(r, c, originX, originY); const isEven = (r + c) % 2 === 0;
-                    drawIsoBox(pos.x, pos.y, TILE_WIDTH, 8, TILE_WIDTH, isEven ? "#241d3d" : "#1e1834", isEven ? "#19142c" : "#140f24", isEven ? "#140f24" : "#0f0b1c");
+                    drawIsoBox(pos.x, pos.y, TILE_WIDTH, 8, TILE_WIDTH, isEven ? "#e2e8f0" : "#cbd5e1", isEven ? "#cbd5e1" : "#94a3b8", isEven ? "#94a3b8" : "#64748b");
                 }
             }
 
-            for (let r = 1; r < 8; r++) { const carpetPos = gridToScreen(r, 4, originX, originY); drawIsoBox(carpetPos.x, carpetPos.y, TILE_WIDTH, 1, TILE_WIDTH * 0.4, "rgba(56, 189, 248, 0.14)", "transparent", "transparent"); }
+            // Karpet Tengah
+            for (let r = 1; r < 8; r++) { const carpetPos = gridToScreen(r, 4, originX, originY); drawIsoBox(carpetPos.x, carpetPos.y, TILE_WIDTH, 1, TILE_WIDTH * 0.4, "rgba(56, 189, 248, 0.3)", "transparent", "transparent"); }
 
             // Props
             drawServerRack(gridToScreen(0.5, 0.5, originX, originY).x, gridToScreen(0.5, 0.5, originX, originY).y);
@@ -309,13 +305,13 @@
             drawPlant(gridToScreen(8.2, 0.5, originX, originY).x, gridToScreen(8.2, 0.5, originX, originY).y);
             drawPlant(gridToScreen(8.2, 8.2, originX, originY).x, gridToScreen(8.2, 8.2, originX, originY).y);
 
-            // Render Meja (Kirim warna karyawan)
+            // Render Meja
             employees.forEach(emp => {
                 const deskPos = gridToScreen(emp.deskGx, emp.deskGy, originX, originY);
-                drawDesk(deskPos.x, deskPos.y, emp.state === "WORKING", emp.label, emp.monitorState, emp.color);
+                drawDesk(deskPos.x, deskPos.y, `${emp.name} - ${emp.label}`, emp.color);
             });
 
-            // Render Karakter
+            // Render Manusia (Karakter)
             const sortedEmployees = [...employees].sort((a, b) => (a.gx + a.gy) - (b.gx + b.gy));
 
             sortedEmployees.forEach(emp => {
@@ -324,10 +320,18 @@
                 const isHovered = (hoveredEmp === emp);
                 const isWalking = (emp.state === "WALKING" || emp.state === "RETURNING");
 
-                drawCyborgRobot(pos.x, pos.y, emp.color, isHovered, isWalking, emp.facingRight, emp.state);
-                drawBubble(pos.x, pos.y, emp.texts[emp.textIdx], isHovered, emp.dotColor, emp.state === "CHATTING", emp.id);
+                // Posisi duduk/berdiri
+                const drawY = emp.state === "WORKING" ? pos.y - 15 : pos.y;
 
-                emp.renderX = pos.x; emp.renderY = pos.y;
+                drawHumanoidAgent(pos.x, drawY, emp.color, emp.hairColor, isHovered, isWalking, emp.facingRight);
+                
+                // Status Text
+                let statusText = emp.state === "WORKING" ? "Bekerja" : (emp.state === "CHATTING" ? "Diskusi" : "Jalan");
+                if (isHovered) statusText = emp.texts[emp.textIdx]; // Tampilkan chat jika di-hover
+                
+                drawNameTag(pos.x, drawY, emp.name, statusText, emp.color, emp.id);
+
+                emp.renderX = pos.x; emp.renderY = drawY;
             });
 
             requestAnimationFrame(animate);
@@ -343,7 +347,6 @@
         canvas.addEventListener('click', () => {
             if (hoveredEmp) {
                 hoveredEmp.textIdx = (hoveredEmp.textIdx + 1) % hoveredEmp.texts.length;
-                hoveredEmp.monitorState = (hoveredEmp.monitorState + 1) % 3;
                 if (hoveredEmp.state === "WORKING") {
                     const dest = waypoints[Math.floor(Math.random() * waypoints.length)];
                     hoveredEmp.targetGx = dest.gx; hoveredEmp.targetGy = dest.gy; hoveredEmp.state = "WALKING";
