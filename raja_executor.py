@@ -5,7 +5,7 @@ from config import (
     STARTING_CASH_USD, ALLOCATION_PER_POOL_USD, MAX_OPEN_POSITIONS,
     SIMULATED_POOL_FEE_RATE, SIMULATED_GAS_USD, SIMULATED_SLIPPAGE,
     TAKE_PROFIT_PCT, STOP_LOSS_PRICE_PCT, STOP_LOSS_LIQ_PCT, MAX_HOLD_DAYS,
-    USE_TRAILING_STOP, TRAILING_TRIGGER_PCT, TRAILING_DROP_PCT # Import aturan baru
+    USE_TRAILING_STOP, TRAILING_TRIGGER_PCT, TRAILING_DROP_PCT
 )
 
 def now_utc(): return datetime.now(timezone.utc)
@@ -25,7 +25,8 @@ def event(state, kind, message, extra=None):
     state["events"].append(item)
     state["events"] = state["events"][-100:]
 
-def execute_trades(pairs, state):
+# --- PARAMETER BARU: pasar_aman ---
+def execute_trades(pairs, state, pasar_aman=True):
     # 1. CEK POSISI TERBUKA (Cari alasan untuk CLOSE)
     for key, pos in list(state["positions"].items()):
         m = next((p for p in pairs if p["chain"].lower() == pos["chain"].lower() and p["pair_address"].lower() == pos["pair_address"].lower()), None)
@@ -62,11 +63,9 @@ def execute_trades(pairs, state):
         if entry_liq <= 0: entry_liq = m["liquidity_usd"]
         liquidity_ratio = m["liquidity_usd"] / entry_liq
         
-        # --- LOGIKA TRAILING STOP ---
+        # Logika Trailing Stop
         if "highest_price" not in pos:
             pos["highest_price"] = pos["entry_price"]
-            
-        # Update harga tertinggi
         if m["price_usd"] > pos["highest_price"]:
             pos["highest_price"] = m["price_usd"]
             
@@ -78,7 +77,6 @@ def execute_trades(pairs, state):
             close_reason = f"GUARD: Likuiditas turun >{STOP_LOSS_LIQ_PCT*100}%"
         elif price_ratio < (1 - STOP_LOSS_PRICE_PCT): 
             close_reason = f"STOP LOSS: Harga turun >{STOP_LOSS_PRICE_PCT*100}%"
-        # Cek Trailing Stop
         elif USE_TRAILING_STOP and highest_ratio > (1 + TRAILING_TRIGGER_PCT) and drop_from_high > TRAILING_DROP_PCT:
             close_reason = f"TRAILING STOP: Turun {drop_from_high*100:.1f}% dari puncak"
         elif price_ratio > (1 + TAKE_PROFIT_PCT) and pos["estimated_fees_usd"] > 10: 
@@ -109,7 +107,13 @@ def execute_trades(pairs, state):
             event(state, "LP_CLOSE", f"Closed {pos.get('symbol')}: {close_reason}", trade)
             del state["positions"][key]
 
-    # 2. BUKA POSISI BARU (Dengan Filter Volume Anjlok)
+    # 2. BUKA POSISI BARU (Cek Rem Darurat)
+    if not pasar_aman:
+        log_msg = "⚠️ Pasar tidak aman (Macro). Pembukaan posisi baru dibatalkan."
+        print(log_msg)
+        event(state, "MACRO_GUARD", log_msg)
+        return # Berhenti di sini, jangan buka posisi baru
+
     eligible = [m for m in pairs if m.get("eligible") and f'{m["chain"].lower()}:{m["pair_address"].lower()}' not in state["positions"]]
     eligible.sort(key=lambda m: (m["score"], m["liquidity_usd"]), reverse=True)
     
@@ -130,7 +134,7 @@ def execute_trades(pairs, state):
             "entry_time": iso_now(), "last_updated_at": iso_now(),
             "last_price_usd": m["price_usd"], "last_liquidity_usd": m["liquidity_usd"],
             "estimated_fees_usd": 0.0, "volume_history": [m["volume_24h_usd"]],
-            "highest_price": m["price_usd"] # Fitur baru: Simpan harga tertinggi saat masuk
+            "highest_price": m["price_usd"]
         }
         
         event(state, "LP_OPEN", f'Opened LP {m["symbol"]} on {m["chain"]}', {"invested_usd": net_allocation, "score": m["score"]})
