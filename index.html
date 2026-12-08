@@ -70,8 +70,7 @@
             drawIsoBox(x, y, 26, 75, 26, "#1e1b4b", "#111827", "#1f2937");
             for (let i = 0; i < 6; i++) {
                 const ly = y + 18 + i * 9;
-                ctx.fillStyle = i % 2 === 0 ? "#10b981" : "#38bdf8";
-                ctx.fillRect(x - 14, ly, 4, 3);
+                ctx.fillStyle = i % 2 === 0 ? "#10b981" : "#38bdf8"; ctx.fillRect(x - 14, ly, 4, 3);
                 ctx.fillStyle = "#ef4444"; ctx.fillRect(x - 8, ly, 4, 3);
                 ctx.strokeStyle = "rgba(167, 139, 250, 0.4)"; ctx.beginPath(); ctx.moveTo(x - 2, ly + 1); ctx.lineTo(x + 16, ly - 8); ctx.stroke();
             }
@@ -90,59 +89,50 @@
             ctx.beginPath(); ctx.arc(x + 5, y - 10, 6, 0, Math.PI * 2); ctx.fillStyle = "#34d399"; ctx.fill();
         }
 
-        // --- PERBAIKAN 1: MEJA LEBIH REALISTIS ---
         function drawDesk(x, y, labelText, empColor) {
-            // Bayangan
             ctx.beginPath(); ctx.ellipse(x, y + 26, 38, 18, 0, 0, Math.PI * 2); ctx.fillStyle = "rgba(0, 0, 0, 0.15)"; ctx.fill();
             
-            // Kaki Meja
+            // Kaki meja
             ctx.fillStyle = "#475569";
-            ctx.fillRect(x - 25, y + 10, 4, 15);
-            ctx.fillRect(x + 21, y + 10, 4, 15);
-            ctx.fillRect(x - 10, y + 20, 4, 15);
-            ctx.fillRect(x + 6, y + 20, 4, 15);
+            ctx.fillRect(x - 25, y + 10, 4, 15); ctx.fillRect(x + 21, y + 10, 4, 15);
+            ctx.fillRect(x - 10, y + 20, 4, 15); ctx.fillRect(x + 6, y + 20, 4, 15);
 
-            // Permukaan Meja (Putih bersih)
             const deskW = 32;
             drawIsoBox(x, y, deskW, 8, deskW, "#f8fafc", "#e2e8f0", "#cbd5e1");
             
-            // Aksen Warna di Pinggir Meja
+            // Aksen warna
             ctx.fillStyle = empColor; ctx.fillRect(x - 32, y + 16, 64, 2);
 
-            // Monitor di atas meja
+            // Monitor
             const mx = x - 6; const my = y - 18;
-            ctx.fillStyle = "#334155"; ctx.fillRect(mx + 4, my + 8, 5, 10); // Stand
+            ctx.fillStyle = "#334155"; ctx.fillRect(mx + 4, my + 8, 5, 10);
             ctx.beginPath(); ctx.roundRect(mx - 10, my - 12, 32, 20, 3); ctx.fillStyle = "#0f172a"; ctx.fill(); ctx.strokeStyle = "#475569"; ctx.lineWidth = 1.5; ctx.stroke();
-            
-            // Layar Monitor
             ctx.beginPath(); ctx.roundRect(mx - 7, my - 9, 26, 14, 2); ctx.fillStyle = "#1e293b"; ctx.fill();
-            ctx.fillStyle = "#10b981"; ctx.fillRect(mx - 3, my - 5, 3, 8); ctx.fillRect(mx + 5, my - 7, 3, 10); // Grafik
+            ctx.fillStyle = "#10b981"; ctx.fillRect(mx - 3, my - 5, 3, 8); ctx.fillRect(mx + 5, my - 7, 3, 10);
 
-            // Keyboard & Mouse
+            // Keyboard
             ctx.fillStyle = "#cbd5e1"; ctx.fillRect(x - 12, y + 2, 16, 6);
             ctx.fillStyle = empColor; ctx.beginPath(); ctx.arc(x + 8, y + 5, 3, 0, Math.PI*2); ctx.fill();
 
-            // Label Nama Meja
             ctx.font = "800 10px 'Plus Jakarta Sans', sans-serif"; ctx.fillStyle = "#94a3b8"; ctx.textAlign = "center"; ctx.fillText(labelText, x, y + 42); 
         }
 
         function drawChair(x, y) {
             ctx.fillStyle = "#1e293b";
-            ctx.beginPath(); ctx.roundRect(x - 9, y - 22, 18, 14, 3); ctx.fill(); // Sandaran
-            ctx.beginPath(); ctx.roundRect(x - 11, y - 8, 22, 8, 3); ctx.fill(); // Dudukan
+            ctx.beginPath(); ctx.roundRect(x - 9, y - 22, 18, 14, 3); ctx.fill();
+            ctx.beginPath(); ctx.roundRect(x - 11, y - 8, 22, 8, 3); ctx.fill();
             ctx.strokeStyle = "#475569"; ctx.lineWidth = 2;
             ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + 10); ctx.moveTo(x - 8, y + 10); ctx.lineTo(x + 8, y + 10); ctx.stroke();
         }
 
-        // --- PERBAIKAN 2: KARAKTER BISA DUDUK & BERDIRI DENGAN BENAR ---
+        // --- FIX: KARAKTER DUDUK & BERDIRI ---
         function drawHumanoidAgent(x, y, color, hairColor, isHovered, isWalking, facingRight, isWorking) {
-            ctx.beginPath(); ctx.ellipse(x, y + 5, 12, 6, 0, 0, Math.PI * 2); ctx.fillStyle = "rgba(0, 0, 0, 0.2)"; ctx.fill();
+            ctx.beginPath(); ctx.ellipse(x, y + 5, 12, 6, 0, 0, Math.PI * 2); ctx.fillStyle = "rgba(0, 0, 0, 0.15)"; ctx.fill();
             if (isHovered) { ctx.shadowColor = color; ctx.shadowBlur = 15; }
 
-            // Jika duduk, Y dinaikkan agar masuk ke kursi
-            const floatY = isWorking ? y - 18 : y - 32; 
+            // Posisi Y disesuaikan: Duduk = lebih dekat ke meja, Berdiri/Jalan = lebih tinggi
+            const floatY = isWorking ? y - 15 : y - 32; 
             
-            // Kaki
             if (!isWorking) {
                 ctx.strokeStyle = "#334155"; ctx.lineWidth = 4;
                 if (isWalking) {
@@ -152,53 +142,43 @@
                     ctx.beginPath(); ctx.moveTo(x - 4, floatY + 20); ctx.lineTo(x - 6, floatY + 30); ctx.moveTo(x + 4, floatY + 20); ctx.lineTo(x + 6, floatY + 30); ctx.stroke();
                 }
             } else {
-                 // Kaki terlipat saat duduk (hanya terlihat sedikit)
                  ctx.strokeStyle = "#334155"; ctx.lineWidth = 4;
                  ctx.beginPath(); ctx.moveTo(x - 6, floatY + 20); ctx.lineTo(x - 8, floatY + 24); ctx.moveTo(x + 6, floatY + 20); ctx.lineTo(x + 8, floatY + 24); ctx.stroke();
             }
 
-            // Badan (Baju)
             ctx.beginPath(); ctx.roundRect(x - 10, floatY + 5, 20, 18, 4); ctx.fillStyle = color; ctx.fill();
             
-            // Tangan
             const armSwing = isWalking ? Math.sin(Date.now() * 0.01) * 8 : 0;
             ctx.strokeStyle = color; ctx.lineWidth = 4; ctx.lineCap = "round";
             if (isWorking) {
-                // Tangan ke depan (mengetik)
-                ctx.beginPath(); ctx.moveTo(x - 10, floatY + 8); ctx.lineTo(x - 6, floatY + 18); 
-                ctx.moveTo(x + 10, floatY + 8); ctx.lineTo(x + 6, floatY + 18); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(x - 10, floatY + 8); ctx.lineTo(x - 6, floatY + 18); ctx.moveTo(x + 10, floatY + 8); ctx.lineTo(x + 6, floatY + 18); ctx.stroke();
             } else {
-                ctx.beginPath(); ctx.moveTo(x - 10, floatY + 8); ctx.lineTo(x - 14, floatY + 16 + armSwing); 
-                ctx.moveTo(x + 10, floatY + 8); ctx.lineTo(x + 14, floatY + 16 - armSwing); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(x - 10, floatY + 8); ctx.lineTo(x - 14, floatY + 16 + armSwing); ctx.moveTo(x + 10, floatY + 8); ctx.lineTo(x + 14, floatY + 16 - armSwing); ctx.stroke();
             }
 
-            // Kepala & Rambut
             ctx.beginPath(); ctx.arc(x, floatY - 5, 9, 0, Math.PI * 2); ctx.fillStyle = "#fcd7b6"; ctx.fill();
             ctx.beginPath(); ctx.arc(x, floatY - 7, 9, Math.PI, 0); ctx.fillStyle = hairColor; ctx.fill();
             if (facingRight) { ctx.beginPath(); ctx.arc(x + 6, floatY - 5, 4, Math.PI, Math.PI * 1.5); ctx.fill(); } 
             else { ctx.beginPath(); ctx.arc(x - 6, floatY - 5, 4, Math.PI * 1.5, 0); ctx.fill(); }
 
-            // Mata
             ctx.fillStyle = "#1e293b";
-            if (facingRight) { ctx.fillRect(x + 3, floatY - 5, 2, 2); } 
-            else { ctx.fillRect(x - 5, floatY - 5, 2, 2); }
+            if (facingRight) { ctx.fillRect(x + 3, floatY - 5, 2, 2); } else { ctx.fillRect(x - 5, floatY - 5, 2, 2); }
             ctx.shadowBlur = 0;
         }
 
-        // --- PERBAIKAN 3: NAME TAG TIDAK BERTUMPUK (EFEK TANGGA) ---
+        // --- FIX: NAME TAG (Efek Tangga Lebih Tinggi) ---
         function drawNameTag(x, y, text, color, empId, isWorking) {
             ctx.font = "600 10px 'Plus Jakarta Sans', sans-serif";
             const textWidth = ctx.measureText(text).width;
             const bw = textWidth + 20; const bh = 22;
             const bx = x - bw / 2;
             
-            // Semakin besar ID, semakin tinggi posisinya (mencegah tumpang tindih)
-            const staggerOffset = (empId * 8); 
-            // Tag lebih rendah saat duduk
+            // Selisih ketinggian antar karyawan diperbesar (12px)
+            const staggerOffset = (empId * 12); 
             const baseY = isWorking ? y - 55 : y - 75; 
             const by = baseY - staggerOffset;
 
-            ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 11); ctx.fillStyle = "#1e293b"; ctx.fill(); ctx.strokeStyle = color; ctx.lineWidth = 1.5; ctx.stroke();
+            ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 11); ctx.fillStyle = "rgba(30, 41, 59, 0.95)"; ctx.fill(); ctx.strokeStyle = color; ctx.lineWidth = 1.5; ctx.stroke();
             ctx.fillStyle = "#ffffff"; ctx.textAlign = "left"; ctx.fillText(text, bx + 10, by + 15);
         }
 
@@ -211,10 +191,11 @@
             { id: 6, name: "Ompu", label: "Keamanan", color: "#f97316", hairColor: "#78350f", texts: ["Validasi aman.", "Sanitasi error.", "Batas 0.1 SOL."], deskGx: 7, deskGy: 1, gx: 7, gy: 1, targetGx: 7, targetGy: 1, state: "WORKING", textIdx: 0, waitTimer: 0, facingRight: false }
         ];
 
-        // Posisi ngobrol yang diberi jarak agar tidak menumpuk
+        // FIX: Waypoints disebar agar tidak berkerumun di tengah
         const waypoints = [
-            { gx: 3.5, gy: 4.5 }, { gx: 4.5, gy: 3.5 }, 
-            { gx: 4.5, gy: 6.5 }, { gx: 3.5, gy: 5.5 }
+            { gx: 3, gy: 3 }, { gx: 6, gy: 3 },
+            { gx: 3, gy: 6 }, { gx: 6, gy: 6 },
+            { gx: 4.5, gy: 4.5 }
         ];
 
         let hoveredEmp = null;
@@ -234,11 +215,11 @@
                 } else {
                     emp.gx += (dx / dist) * 0.025; emp.gy += (dy / dist) * 0.025;
                     
-                    // Deteksi tabrakan untuk diskusi
                     employees.forEach(other => {
                         if (other.id !== emp.id && (other.state === "WALKING" || other.state === "PAUSED")) {
                             const botDist = Math.hypot(other.gx - emp.gx, other.gy - emp.gy);
-                            if (botDist < 0.9) { // Jarak deteksi
+                            // Jarak deteksi dikurangi agar tidak menumpuk parah
+                            if (botDist < 0.6) { 
                                 emp.state = "CHATTING"; other.state = "CHATTING";
                                 emp.waitTimer = 0; other.waitTimer = 0; 
                             }
@@ -276,7 +257,6 @@
             ctx.beginPath(); ctx.moveTo(w1.x, w1.y - 50); ctx.lineTo(w2.x, w2.y - 50); ctx.lineTo(w2.x, w2.y - 180); ctx.lineTo(w1.x, w1.y - 180); ctx.closePath();
             ctx.fillStyle = "#a4c2f4"; ctx.fill(); ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 4; ctx.stroke();
 
-            // Logo
             ctx.fillStyle = "rgba(30, 27, 75, 0.9)"; ctx.fillRect(pTop.x + 40, pTop.y - 180, 150, 48); ctx.strokeStyle = "#a78bfa"; ctx.strokeRect(pTop.x + 40, pTop.y - 180, 150, 48);
             ctx.font = "800 15px 'Plus Jakarta Sans', sans-serif"; ctx.fillStyle = "#38bdf8"; ctx.textAlign = "left"; ctx.fillText("DJIWA LABS ⚡", pTop.x + 55, pTop.y - 150);
 
@@ -288,35 +268,30 @@
                 }
             }
 
-            // Karpet
             for (let r = 1; r < 8; r++) { const carpetPos = gridToScreen(r, 4, originX, originY); drawIsoBox(carpetPos.x, carpetPos.y, TILE_WIDTH, 1, TILE_WIDTH * 0.4, "rgba(56, 189, 248, 0.3)", "transparent", "transparent"); }
 
-            // Props
             drawServerRack(gridToScreen(0.5, 0.5, originX, originY).x, gridToScreen(0.5, 0.5, originX, originY).y);
             drawCoffeeStation(gridToScreen(0.5, 8.2, originX, originY).x, gridToScreen(0.5, 8.2, originX, originY).y);
             drawPlant(gridToScreen(8.2, 0.5, originX, originY).x, gridToScreen(8.2, 0.5, originX, originY).y);
             drawPlant(gridToScreen(8.2, 8.2, originX, originY).x, gridToScreen(8.2, 8.2, originX, originY).y);
 
-            // --- RENDER SORTING (Kunci agar tidak tumpang tindih) ---
+            // --- FIX: SORTING SANGAT PENTING AGAR KARAKTER TIDAK TENGGELAM DI MEJA ---
+            // Semua objek dikumpulkan dulu, diurutkan berdasarkan sumbu Y, lalu digambar.
             const renderList = [];
             
-            // Masukkan Meja & Kursi ke list
             employees.forEach(emp => {
                 const deskPos = gridToScreen(emp.deskGx, emp.deskGy, originX, originY);
                 renderList.push({ type: 'desk', y: deskPos.y, x: deskPos.x, data: emp });
             });
 
-            // Masukkan Karakter ke list
             employees.forEach(emp => {
                 updateRobotAI(emp);
                 const pos = gridToScreen(emp.gx, emp.gy, originX, originY);
                 renderList.push({ type: 'character', y: pos.y, x: pos.x, data: emp });
             });
 
-            // Urutkan berdasarkan Y (semakin bawah, semakin akhir digambar)
             renderList.sort((a, b) => a.y - b.y);
 
-            // Gambar semuanya
             renderList.forEach(item => {
                 if (item.type === 'desk') {
                     drawChair(item.x, item.y - 15);
