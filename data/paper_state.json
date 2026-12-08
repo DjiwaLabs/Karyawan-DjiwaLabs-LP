@@ -1,36 +1,8 @@
 {
   "version": 1,
   "starting_cash_usd": 10000.0,
-  "cash_usd": 21855.655047928787,
+  "cash_usd": 21689.696962504742,
   "positions": {
-    "solana:hauvbmnthcfmg9srxmvz1gaxnpu955hkpdsasc2cx4c8": {
-      "symbol": "JOB",
-      "name": "DogWifJob",
-      "chain": "solana",
-      "dex": "pumpswap",
-      "pair_address": "HAUVBmNthCFmG9SRXMvZ1GAXNpU955hkPdSAsC2cx4C8",
-      "pair_url": "https://dexscreener.com/solana/hauvbmnthcfmg9srxmvz1gaxnpu955hkpdsasc2cx4c8",
-      "invested_usd": 997.0,
-      "entry_price": 0.00543,
-      "entry_liquidity_usd": 251643.14,
-      "entry_score": 119.17,
-      "entry_time": "2026-12-06T03:57:43+00:00",
-      "last_updated_at": "2026-12-08T15:57:42+00:00",
-      "last_price_usd": 0.003766,
-      "last_liquidity_usd": 214345.1,
-      "estimated_fees_usd": 40.646519255808144,
-      "volume_history": [
-        1361869.04,
-        1242286.59,
-        1313255.16,
-        1123729.61,
-        1115167.32,
-        1077569.07,
-        996257.12
-      ],
-      "highest_price": 0.00543,
-      "data_stale": false
-    },
     "solana:b4cp45pgifvm5faxfh6aev8qz3eunqnqgbw7kuc7mhnb": {
       "symbol": "CBUCKS",
       "name": "Cartoon Money",
@@ -43,32 +15,41 @@
       "entry_liquidity_usd": 210344.76,
       "entry_score": 52.16,
       "entry_time": "2026-12-08T04:25:41+00:00",
-      "last_updated_at": "2026-12-08T15:57:42+00:00",
-      "last_price_usd": 0.003348,
-      "last_liquidity_usd": 209472.31,
-      "estimated_fees_usd": 0.5503258284079939,
+      "last_updated_at": "2026-12-08T16:41:07+00:00",
+      "last_price_usd": 0.003422,
+      "last_liquidity_usd": 211826.22,
+      "estimated_fees_usd": 0.5852595859545883,
       "volume_history": [
         72607.21,
-        87793.08
+        87793.08,
+        85691.71
       ],
-      "highest_price": 0.003378,
+      "highest_price": 0.003422,
       "data_stale": false
+    },
+    "solana:hauvbmnthcfmg9srxmvz1gaxnpu955hkpdsasc2cx4c8": {
+      "symbol": "JOB",
+      "name": "DogWifJob",
+      "chain": "solana",
+      "dex": "pumpswap",
+      "pair_address": "HAUVBmNthCFmG9SRXMvZ1GAXNpU955hkPdSAsC2cx4C8",
+      "pair_url": "https://dexscreener.com/solana/hauvbmnthcfmg9srxmvz1gaxnpu955hkpdsasc2cx4c8",
+      "invested_usd": 997.0,
+      "entry_price": 0.003497,
+      "entry_liquidity_usd": 206598.52,
+      "entry_score": 118.96,
+      "entry_time": "2026-12-08T16:41:07+00:00",
+      "last_updated_at": "2026-12-08T16:41:07+00:00",
+      "last_price_usd": 0.003497,
+      "last_liquidity_usd": 206598.52,
+      "estimated_fees_usd": 0.0,
+      "volume_history": [
+        1001616.04
+      ],
+      "highest_price": 0.003497
     }
   },
   "closed_trades": [
-    {
-      "closed_at": "2026-10-21T16:41:18+00:00",
-      "symbol": "DOT",
-      "chain": "solana",
-      "pair_address": "AZJDbhjEUQLmKUKYfmsNrPguHEEXKPWEdBvV8hCNTa1E",
-      "invested_usd": 500.0,
-      "lp_value_usd": 375.6351,
-      "estimated_fees_usd": 0.509,
-      "proceeds_usd": 376.1441,
-      "pnl_usd": -123.8559,
-      "reason": "GUARD: token price fell more than 35% from entry",
-      "pair_url": "https://dexscreener.com/solana/azjdbhjeuqlmkukyfmsnrpguheexkpwedbvv8hcnta1e"
-    },
     {
       "closed_at": "2026-10-21T16:41:18+00:00",
       "symbol": "USFD",
@@ -1259,31 +1240,21 @@
       "net_proceeds_usd": 751.8553,
       "pnl_usd": -245.1447,
       "reason": "STOP LOSS: Harga turun >35.0%"
+    },
+    {
+      "closed_at": "2026-12-08T16:41:07+00:00",
+      "symbol": "JOB",
+      "chain": "solana",
+      "pair_address": "HAUVBmNthCFmG9SRXMvZ1GAXNpU955hkPdSAsC2cx4C8",
+      "invested_usd": 997.0,
+      "lp_value_usd": 800.0978,
+      "estimated_fees_usd": 41.1504,
+      "net_proceeds_usd": 834.0419,
+      "pnl_usd": -162.9581,
+      "reason": "STOP LOSS: Harga turun >35.0%"
     }
   ],
   "events": [
-    {
-      "time": "2026-11-13T07:25:14+00:00",
-      "type": "LP_OPEN",
-      "message": "Opened LP GLITCH on solana",
-      "invested_usd": 997.0,
-      "score": 107.27
-    },
-    {
-      "time": "2026-11-13T09:06:05+00:00",
-      "type": "LP_CLOSE",
-      "message": "Closed RAMBO: TAKE PROFIT: Harga naik >50.0%",
-      "closed_at": "2026-11-13T09:06:05+00:00",
-      "symbol": "RAMBO",
-      "chain": "solana",
-      "pair_address": "Gz15vwSPY9KFYNkrMPkoKp2h9yygVBovoXJsGwSJcvFk",
-      "invested_usd": 997.0,
-      "lp_value_usd": 1235.7107,
-      "estimated_fees_usd": 21.6385,
-      "net_proceeds_usd": 1248.0624,
-      "pnl_usd": 251.0624,
-      "reason": "TAKE PROFIT: Harga naik >50.0%"
-    },
     {
       "time": "2026-11-13T09:06:05+00:00",
       "type": "LP_OPEN",
@@ -2369,7 +2340,29 @@
       "net_proceeds_usd": 751.8553,
       "pnl_usd": -245.1447,
       "reason": "STOP LOSS: Harga turun >35.0%"
+    },
+    {
+      "time": "2026-12-08T16:41:07+00:00",
+      "type": "LP_CLOSE",
+      "message": "Closed JOB: STOP LOSS: Harga turun >35.0%",
+      "closed_at": "2026-12-08T16:41:07+00:00",
+      "symbol": "JOB",
+      "chain": "solana",
+      "pair_address": "HAUVBmNthCFmG9SRXMvZ1GAXNpU955hkPdSAsC2cx4C8",
+      "invested_usd": 997.0,
+      "lp_value_usd": 800.0978,
+      "estimated_fees_usd": 41.1504,
+      "net_proceeds_usd": 834.0419,
+      "pnl_usd": -162.9581,
+      "reason": "STOP LOSS: Harga turun >35.0%"
+    },
+    {
+      "time": "2026-12-08T16:41:07+00:00",
+      "type": "LP_OPEN",
+      "message": "Opened LP JOB on solana",
+      "invested_usd": 997.0,
+      "score": 118.96
     }
   ],
-  "last_run_at": "2026-12-08T15:57:42+00:00"
+  "last_run_at": "2026-12-08T16:41:07+00:00"
 }
