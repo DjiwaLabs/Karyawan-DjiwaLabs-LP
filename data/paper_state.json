@@ -1,7 +1,7 @@
 {
   "version": 1,
   "starting_cash_usd": 10000.0,
-  "cash_usd": 21103.799783758725,
+  "cash_usd": 21855.655047928787,
   "positions": {
     "solana:hauvbmnthcfmg9srxmvz1gaxnpu955hkpdsasc2cx4c8": {
       "symbol": "JOB",
@@ -15,42 +15,20 @@
       "entry_liquidity_usd": 251643.14,
       "entry_score": 119.17,
       "entry_time": "2026-12-06T03:57:43+00:00",
-      "last_updated_at": "2026-12-08T04:25:41+00:00",
-      "last_price_usd": 0.003821,
-      "last_liquidity_usd": 215712.86,
-      "estimated_fees_usd": 32.76215528130716,
+      "last_updated_at": "2026-12-08T15:57:42+00:00",
+      "last_price_usd": 0.003766,
+      "last_liquidity_usd": 214345.1,
+      "estimated_fees_usd": 40.646519255808144,
       "volume_history": [
         1361869.04,
         1242286.59,
         1313255.16,
         1123729.61,
         1115167.32,
-        1077569.07
+        1077569.07,
+        996257.12
       ],
       "highest_price": 0.00543,
-      "data_stale": false
-    },
-    "solana:8j8pni7n269rfdxzywzkdqgdt24tfrz38lbu38oktwwq": {
-      "symbol": "Suzy",
-      "name": "\u0e2b\u0e21\u0e39\u0e0a\u0e32\u0e0b\u0e39",
-      "chain": "solana",
-      "dex": "pumpswap",
-      "pair_address": "8J8PNi7n269rFdxzyWzKDqgdT24tfrz38LBU38okTwWQ",
-      "pair_url": "https://dexscreener.com/solana/8j8pni7n269rfdxzywzkdqgdt24tfrz38lbu38oktwwq",
-      "invested_usd": 997.0,
-      "entry_price": 0.000449,
-      "entry_liquidity_usd": 50082.48,
-      "entry_score": 108.56,
-      "entry_time": "2026-12-07T15:15:38+00:00",
-      "last_updated_at": "2026-12-08T04:25:41+00:00",
-      "last_price_usd": 0.0003867,
-      "last_liquidity_usd": 45944.86,
-      "estimated_fees_usd": 7.726983209377386,
-      "volume_history": [
-        235548.74,
-        197126.26
-      ],
-      "highest_price": 0.000449,
       "data_stale": false
     },
     "solana:b4cp45pgifvm5faxfh6aev8qz3eunqnqgbw7kuc7mhnb": {
@@ -65,30 +43,19 @@
       "entry_liquidity_usd": 210344.76,
       "entry_score": 52.16,
       "entry_time": "2026-12-08T04:25:41+00:00",
-      "last_updated_at": "2026-12-08T04:25:41+00:00",
-      "last_price_usd": 0.003378,
-      "last_liquidity_usd": 210344.76,
-      "estimated_fees_usd": 0.0,
+      "last_updated_at": "2026-12-08T15:57:42+00:00",
+      "last_price_usd": 0.003348,
+      "last_liquidity_usd": 209472.31,
+      "estimated_fees_usd": 0.5503258284079939,
       "volume_history": [
-        72607.21
+        72607.21,
+        87793.08
       ],
-      "highest_price": 0.003378
+      "highest_price": 0.003378,
+      "data_stale": false
     }
   },
   "closed_trades": [
-    {
-      "closed_at": "2026-10-21T14:43:06+00:00",
-      "symbol": "microduck",
-      "chain": "robinhood",
-      "pair_address": "0xb56232B0764299cfDf7b15A06FB64f55df88b708",
-      "invested_usd": 500.0,
-      "lp_value_usd": 1.8257,
-      "estimated_fees_usd": 19905.2489,
-      "proceeds_usd": 19907.0747,
-      "pnl_usd": 19407.0747,
-      "reason": "GUARD: pool liquidity fell more than 40% from entry",
-      "pair_url": "https://dexscreener.com/robinhood/0xb56232b0764299cfdf7b15a06fb64f55df88b708"
-    },
     {
       "closed_at": "2026-10-21T16:41:18+00:00",
       "symbol": "DOT",
@@ -1280,24 +1247,21 @@
       "net_proceeds_usd": 651.1359,
       "pnl_usd": -345.8641,
       "reason": "STOP LOSS: Harga turun >35.0%"
+    },
+    {
+      "closed_at": "2026-12-08T15:57:42+00:00",
+      "symbol": "Suzy",
+      "chain": "solana",
+      "pair_address": "8J8PNi7n269rFdxzyWzKDqgdT24tfrz38LBU38okTwWQ",
+      "invested_usd": 997.0,
+      "lp_value_usd": 743.0537,
+      "estimated_fees_usd": 15.5948,
+      "net_proceeds_usd": 751.8553,
+      "pnl_usd": -245.1447,
+      "reason": "STOP LOSS: Harga turun >35.0%"
     }
   ],
   "events": [
-    {
-      "time": "2026-11-13T07:25:14+00:00",
-      "type": "LP_CLOSE",
-      "message": "Closed GLITCH: STOP LOSS: Harga turun >35.0%",
-      "closed_at": "2026-11-13T07:25:14+00:00",
-      "symbol": "GLITCH",
-      "chain": "solana",
-      "pair_address": "Em6RvzGXhd35pZ7CVUjCTPEnv4jAztScaVHaXBXCBcG7",
-      "invested_usd": 997.0,
-      "lp_value_usd": 800.9448,
-      "estimated_fees_usd": 35.1961,
-      "net_proceeds_usd": 828.9602,
-      "pnl_usd": -168.0398,
-      "reason": "STOP LOSS: Harga turun >35.0%"
-    },
     {
       "time": "2026-11-13T07:25:14+00:00",
       "type": "LP_OPEN",
@@ -2390,7 +2354,22 @@
       "message": "Opened LP CBUCKS on solana",
       "invested_usd": 997.0,
       "score": 52.16
+    },
+    {
+      "time": "2026-12-08T15:57:42+00:00",
+      "type": "LP_CLOSE",
+      "message": "Closed Suzy: STOP LOSS: Harga turun >35.0%",
+      "closed_at": "2026-12-08T15:57:42+00:00",
+      "symbol": "Suzy",
+      "chain": "solana",
+      "pair_address": "8J8PNi7n269rFdxzyWzKDqgdT24tfrz38LBU38okTwWQ",
+      "invested_usd": 997.0,
+      "lp_value_usd": 743.0537,
+      "estimated_fees_usd": 15.5948,
+      "net_proceeds_usd": 751.8553,
+      "pnl_usd": -245.1447,
+      "reason": "STOP LOSS: Harga turun >35.0%"
     }
   ],
-  "last_run_at": "2026-12-08T04:25:41+00:00"
+  "last_run_at": "2026-12-08T15:57:42+00:00"
 }
