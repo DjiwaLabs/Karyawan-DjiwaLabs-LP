@@ -1,7 +1,7 @@
 {
   "version": 1,
   "starting_cash_usd": 10000.0,
-  "cash_usd": 20525.73367367776,
+  "cash_usd": 19525.73367367776,
   "positions": {
     "solana:b4cp45pgifvm5faxfh6aev8qz3eunqnqgbw7kuc7mhnb": {
       "symbol": "CBUCKS",
@@ -15,10 +15,10 @@
       "entry_liquidity_usd": 210344.76,
       "entry_score": 52.16,
       "entry_time": "2026-12-08T04:25:41+00:00",
-      "last_updated_at": "2026-12-13T13:25:20+00:00",
-      "last_price_usd": 0.002512,
-      "last_liquidity_usd": 181991.7,
-      "estimated_fees_usd": 7.436933649344604,
+      "last_updated_at": "2026-12-14T05:03:52+00:00",
+      "last_price_usd": 0.002522,
+      "last_liquidity_usd": 182418.61,
+      "estimated_fees_usd": 8.330181537572079,
       "volume_history": [
         72607.21,
         87793.08,
@@ -31,7 +31,8 @@
         80235.23,
         121590.27,
         84318.09,
-        55138.97
+        55138.97,
+        40899.87
       ],
       "highest_price": 0.003448,
       "data_stale": false
@@ -48,13 +49,14 @@
       "entry_liquidity_usd": 165306.08,
       "entry_score": 117.02,
       "entry_time": "2026-12-13T00:04:53+00:00",
-      "last_updated_at": "2026-12-13T13:25:20+00:00",
-      "last_price_usd": 0.001857,
-      "last_liquidity_usd": 155501.22,
-      "estimated_fees_usd": 11.623041527930907,
+      "last_updated_at": "2026-12-14T05:03:52+00:00",
+      "last_price_usd": 0.001856,
+      "last_liquidity_usd": 157915.83,
+      "estimated_fees_usd": 25.24933735591372,
       "volume_history": [
         1107981.6,
-        1066175.82
+        1066175.82,
+        1137258.1
       ],
       "highest_price": 0.002135,
       "data_stale": false
@@ -71,14 +73,37 @@
       "entry_liquidity_usd": 59987.81,
       "entry_score": 81.36,
       "entry_time": "2026-12-13T13:25:20+00:00",
-      "last_updated_at": "2026-12-13T13:25:20+00:00",
-      "last_price_usd": 0.0003072,
-      "last_liquidity_usd": 59987.81,
+      "last_updated_at": "2026-12-14T05:03:52+00:00",
+      "last_price_usd": 0.0002566,
+      "last_liquidity_usd": 55085.65,
+      "estimated_fees_usd": 1.9479286984853625,
+      "volume_history": [
+        63876.96,
+        46208.63
+      ],
+      "highest_price": 0.0003072,
+      "data_stale": false
+    },
+    "solana:aefg3vyw2jpc4bazvaaevvicevwmzr3vkehqqxhjwg52": {
+      "symbol": "UGR",
+      "name": "UNITED GOLD RESERVE",
+      "chain": "solana",
+      "dex": "pumpswap",
+      "pair_address": "AEFG3Vyw2Jpc4BAzvAaevViCevWMzr3VKeHQqxhJWG52",
+      "pair_url": "https://dexscreener.com/solana/aefg3vyw2jpc4bazvaaevvicevwmzr3vkehqqxhjwg52",
+      "invested_usd": 997.0,
+      "entry_price": 0.00183,
+      "entry_liquidity_usd": 133591.65,
+      "entry_score": 51.26,
+      "entry_time": "2026-12-14T05:03:52+00:00",
+      "last_updated_at": "2026-12-14T05:03:52+00:00",
+      "last_price_usd": 0.00183,
+      "last_liquidity_usd": 133591.65,
       "estimated_fees_usd": 0.0,
       "volume_history": [
-        63876.96
+        109891.47
       ],
-      "highest_price": 0.0003072
+      "highest_price": 0.00183
     }
   },
   "closed_trades": [
@@ -1288,21 +1313,6 @@
   "events": [
     {
       "time": "2026-11-14T03:58:21+00:00",
-      "type": "LP_CLOSE",
-      "message": "Closed WASTED: TAKE PROFIT: Harga naik >50.0%",
-      "closed_at": "2026-11-14T03:58:21+00:00",
-      "symbol": "WASTED",
-      "chain": "solana",
-      "pair_address": "TT7DKs9YjJZj1fwMGoPmKBmDreZzyMAMrHoDCGdfwqN",
-      "invested_usd": 997.0,
-      "lp_value_usd": 1241.18,
-      "estimated_fees_usd": 24.3701,
-      "net_proceeds_usd": 1256.2224,
-      "pnl_usd": 259.2224,
-      "reason": "TAKE PROFIT: Harga naik >50.0%"
-    },
-    {
-      "time": "2026-11-14T03:58:21+00:00",
       "type": "LP_OPEN",
       "message": "Opened LP WASTED on solana",
       "invested_usd": 997.0,
@@ -2393,7 +2403,14 @@
       "message": "Opened LP QI on solana",
       "invested_usd": 997.0,
       "score": 81.36
+    },
+    {
+      "time": "2026-12-14T05:03:52+00:00",
+      "type": "LP_OPEN",
+      "message": "Opened LP UGR on solana",
+      "invested_usd": 997.0,
+      "score": 51.26
     }
   ],
-  "last_run_at": "2026-12-13T13:25:20+00:00"
+  "last_run_at": "2026-12-14T05:03:52+00:00"
 }
