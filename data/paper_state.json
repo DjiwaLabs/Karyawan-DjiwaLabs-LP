@@ -1,7 +1,7 @@
 {
   "version": 1,
   "starting_cash_usd": 10000.0,
-  "cash_usd": 19263.76547079482,
+  "cash_usd": 19585.58158406784,
   "positions": {
     "solana:cb4gfrgeitfu5qtxfrmiqzsavpwgbd3heor4cs2jfpn": {
       "symbol": "QI",
@@ -15,39 +15,19 @@
       "entry_liquidity_usd": 59987.81,
       "entry_score": 81.36,
       "entry_time": "2026-12-13T13:25:20+00:00",
-      "last_updated_at": "2026-12-15T16:47:15+00:00",
-      "last_price_usd": 0.0002475,
-      "last_liquidity_usd": 52889.91,
-      "estimated_fees_usd": 5.9392401398482315,
+      "last_updated_at": "2026-12-16T08:03:18+00:00",
+      "last_price_usd": 0.0002804,
+      "last_liquidity_usd": 56646.26,
+      "estimated_fees_usd": 7.491203582157064,
       "volume_history": [
         63876.96,
         46208.63,
         29850.81,
-        48172.27
+        48172.27,
+        42910.69
       ],
       "highest_price": 0.0003072,
       "data_stale": false
-    },
-    "solana:hauvbmnthcfmg9srxmvz1gaxnpu955hkpdsasc2cx4c8": {
-      "symbol": "JOB",
-      "name": "DogWifJob",
-      "chain": "solana",
-      "dex": "pumpswap",
-      "pair_address": "HAUVBmNthCFmG9SRXMvZ1GAXNpU955hkPdSAsC2cx4C8",
-      "pair_url": "https://dexscreener.com/solana/hauvbmnthcfmg9srxmvz1gaxnpu955hkpdsasc2cx4c8",
-      "invested_usd": 997.0,
-      "entry_price": 0.001326,
-      "entry_liquidity_usd": 132896.46,
-      "entry_score": 118.67,
-      "entry_time": "2026-12-15T16:47:15+00:00",
-      "last_updated_at": "2026-12-15T16:47:15+00:00",
-      "last_price_usd": 0.001326,
-      "last_liquidity_usd": 132896.46,
-      "estimated_fees_usd": 0.0,
-      "volume_history": [
-        998822.18
-      ],
-      "highest_price": 0.001326
     },
     "solana:b4cp45pgifvm5faxfh6aev8qz3eunqnqgbw7kuc7mhnb": {
       "symbol": "CBUCKS",
@@ -61,29 +41,40 @@
       "entry_liquidity_usd": 167102.6,
       "entry_score": 59.06,
       "entry_time": "2026-12-15T16:47:15+00:00",
-      "last_updated_at": "2026-12-15T16:47:15+00:00",
-      "last_price_usd": 0.002116,
-      "last_liquidity_usd": 167102.6,
+      "last_updated_at": "2026-12-16T08:03:18+00:00",
+      "last_price_usd": 0.002259,
+      "last_liquidity_usd": 172883.75,
+      "estimated_fees_usd": 1.0598412846037921,
+      "volume_history": [
+        95065.19,
+        97532.31
+      ],
+      "highest_price": 0.002259,
+      "data_stale": false
+    },
+    "solana:hauvbmnthcfmg9srxmvz1gaxnpu955hkpdsasc2cx4c8": {
+      "symbol": "JOB",
+      "name": "DogWifJob",
+      "chain": "solana",
+      "dex": "pumpswap",
+      "pair_address": "HAUVBmNthCFmG9SRXMvZ1GAXNpU955hkPdSAsC2cx4C8",
+      "pair_url": "https://dexscreener.com/solana/hauvbmnthcfmg9srxmvz1gaxnpu955hkpdsasc2cx4c8",
+      "invested_usd": 997.0,
+      "entry_price": 0.002318,
+      "entry_liquidity_usd": 178877.86,
+      "entry_score": 119.87,
+      "entry_time": "2026-12-16T08:03:18+00:00",
+      "last_updated_at": "2026-12-16T08:03:18+00:00",
+      "last_price_usd": 0.002318,
+      "last_liquidity_usd": 178877.86,
       "estimated_fees_usd": 0.0,
       "volume_history": [
-        95065.19
+        1497586.78
       ],
-      "highest_price": 0.002116
+      "highest_price": 0.002318
     }
   },
   "closed_trades": [
-    {
-      "closed_at": "2026-10-23T08:57:36+00:00",
-      "symbol": "PANGEA",
-      "chain": "solana",
-      "pair_address": "6YkNBt32e2M9SF9JpbgWETD5QqGpvEdNdGNN87A9ADDr",
-      "invested_usd": 500.0,
-      "lp_value_usd": 883.9334,
-      "estimated_fees_usd": 71.145,
-      "net_proceeds_usd": 947.303,
-      "pnl_usd": 447.303,
-      "reason": "TAKE PROFIT: Price up >50% + Fees collected"
-    },
     {
       "closed_at": "2026-10-23T15:45:46+00:00",
       "symbol": "1SHARE",
@@ -1271,31 +1262,21 @@
       "net_proceeds_usd": 106.8494,
       "pnl_usd": -890.1506,
       "reason": "GUARD: Likuiditas turun >40.0%"
+    },
+    {
+      "closed_at": "2026-12-16T08:03:18+00:00",
+      "symbol": "JOB",
+      "chain": "solana",
+      "pair_address": "HAUVBmNthCFmG9SRXMvZ1GAXNpU955hkPdSAsC2cx4C8",
+      "invested_usd": 997.0,
+      "lp_value_usd": 1318.1964,
+      "estimated_fees_usd": 13.2771,
+      "net_proceeds_usd": 1321.8161,
+      "pnl_usd": 324.8161,
+      "reason": "TAKE PROFIT: Harga naik >50.0%"
     }
   ],
   "events": [
-    {
-      "time": "2026-11-15T09:54:27+00:00",
-      "type": "LP_CLOSE",
-      "message": "Closed NIO: STOP LOSS: Harga turun >35.0%",
-      "closed_at": "2026-11-15T09:54:27+00:00",
-      "symbol": "NIO",
-      "chain": "solana",
-      "pair_address": "B4Wmjc6PvjCtU3qSVS3eTT9Mr4M5V5jBkRQctWANTc71",
-      "invested_usd": 997.0,
-      "lp_value_usd": 793.4691,
-      "estimated_fees_usd": 63.2057,
-      "net_proceeds_usd": 849.3914,
-      "pnl_usd": -147.6086,
-      "reason": "STOP LOSS: Harga turun >35.0%"
-    },
-    {
-      "time": "2026-11-15T09:54:27+00:00",
-      "type": "LP_OPEN",
-      "message": "Opened LP NIO on solana",
-      "invested_usd": 997.0,
-      "score": 119.94
-    },
     {
       "time": "2026-11-16T03:03:31+00:00",
       "type": "LP_CLOSE",
@@ -2381,7 +2362,29 @@
       "message": "Opened LP CBUCKS on solana",
       "invested_usd": 997.0,
       "score": 59.06
+    },
+    {
+      "time": "2026-12-16T08:03:18+00:00",
+      "type": "LP_CLOSE",
+      "message": "Closed JOB: TAKE PROFIT: Harga naik >50.0%",
+      "closed_at": "2026-12-16T08:03:18+00:00",
+      "symbol": "JOB",
+      "chain": "solana",
+      "pair_address": "HAUVBmNthCFmG9SRXMvZ1GAXNpU955hkPdSAsC2cx4C8",
+      "invested_usd": 997.0,
+      "lp_value_usd": 1318.1964,
+      "estimated_fees_usd": 13.2771,
+      "net_proceeds_usd": 1321.8161,
+      "pnl_usd": 324.8161,
+      "reason": "TAKE PROFIT: Harga naik >50.0%"
+    },
+    {
+      "time": "2026-12-16T08:03:18+00:00",
+      "type": "LP_OPEN",
+      "message": "Opened LP JOB on solana",
+      "invested_usd": 997.0,
+      "score": 119.87
     }
   ],
-  "last_run_at": "2026-12-15T16:47:15+00:00"
+  "last_run_at": "2026-12-16T08:03:18+00:00"
 }
