@@ -15,16 +15,17 @@
       "entry_liquidity_usd": 59987.81,
       "entry_score": 81.36,
       "entry_time": "2026-12-13T13:25:20+00:00",
-      "last_updated_at": "2026-12-16T08:03:18+00:00",
-      "last_price_usd": 0.0002804,
-      "last_liquidity_usd": 56646.26,
-      "estimated_fees_usd": 7.491203582157064,
+      "last_updated_at": "2026-12-16T18:55:58+00:00",
+      "last_price_usd": 0.0002342,
+      "last_liquidity_usd": 50815.56,
+      "estimated_fees_usd": 8.655163424285123,
       "volume_history": [
         63876.96,
         46208.63,
         29850.81,
         48172.27,
-        42910.69
+        42910.69,
+        30759.49
       ],
       "highest_price": 0.0003072,
       "data_stale": false
@@ -41,13 +42,14 @@
       "entry_liquidity_usd": 167102.6,
       "entry_score": 59.06,
       "entry_time": "2026-12-15T16:47:15+00:00",
-      "last_updated_at": "2026-12-16T08:03:18+00:00",
-      "last_price_usd": 0.002259,
-      "last_liquidity_usd": 172883.75,
-      "estimated_fees_usd": 1.0598412846037921,
+      "last_updated_at": "2026-12-16T18:55:58+00:00",
+      "last_price_usd": 0.002144,
+      "last_liquidity_usd": 168419.25,
+      "estimated_fees_usd": 1.7853231500109468,
       "volume_history": [
         95065.19,
-        97532.31
+        97532.31,
+        77790.95
       ],
       "highest_price": 0.002259,
       "data_stale": false
@@ -64,14 +66,16 @@
       "entry_liquidity_usd": 178877.86,
       "entry_score": 119.87,
       "entry_time": "2026-12-16T08:03:18+00:00",
-      "last_updated_at": "2026-12-16T08:03:18+00:00",
-      "last_price_usd": 0.002318,
-      "last_liquidity_usd": 178877.86,
-      "estimated_fees_usd": 0.0,
+      "last_updated_at": "2026-12-16T18:55:58+00:00",
+      "last_price_usd": 0.002911,
+      "last_liquidity_usd": 198677.27,
+      "estimated_fees_usd": 10.689795585764845,
       "volume_history": [
-        1497586.78
+        1497586.78,
+        1635671.32
       ],
-      "highest_price": 0.002318
+      "highest_price": 0.002911,
+      "data_stale": false
     }
   },
   "closed_trades": [
@@ -2386,5 +2390,5 @@
       "score": 119.87
     }
   ],
-  "last_run_at": "2026-12-16T08:03:18+00:00"
+  "last_run_at": "2026-12-16T18:55:58+00:00"
 }
