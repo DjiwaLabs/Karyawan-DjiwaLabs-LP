@@ -1,7 +1,7 @@
 {
   "version": 1,
   "starting_cash_usd": 10000.0,
-  "cash_usd": 19585.58158406784,
+  "cash_usd": 17585.58158406784,
   "positions": {
     "solana:cb4gfrgeitfu5qtxfrmiqzsavpwgbd3heor4cs2jfpn": {
       "symbol": "QI",
@@ -15,10 +15,10 @@
       "entry_liquidity_usd": 59987.81,
       "entry_score": 81.36,
       "entry_time": "2026-12-13T13:25:20+00:00",
-      "last_updated_at": "2026-12-17T00:56:13+00:00",
-      "last_price_usd": 0.0002644,
-      "last_liquidity_usd": 54384.43,
-      "estimated_fees_usd": 9.211499318686773,
+      "last_updated_at": "2026-12-17T07:16:30+00:00",
+      "last_price_usd": 0.0002224,
+      "last_liquidity_usd": 50511.94,
+      "estimated_fees_usd": 9.818866221009795,
       "volume_history": [
         63876.96,
         46208.63,
@@ -26,7 +26,8 @@
         48172.27,
         42910.69,
         30759.49,
-        21259.21
+        21259.21,
+        27675.8
       ],
       "highest_price": 0.0003072,
       "data_stale": false
@@ -43,17 +44,18 @@
       "entry_liquidity_usd": 167102.6,
       "entry_score": 59.06,
       "entry_time": "2026-12-15T16:47:15+00:00",
-      "last_updated_at": "2026-12-17T00:56:13+00:00",
-      "last_price_usd": 0.002397,
-      "last_liquidity_usd": 178233.51,
-      "estimated_fees_usd": 2.1457246912060213,
+      "last_updated_at": "2026-12-17T07:16:30+00:00",
+      "last_price_usd": 0.002524,
+      "last_liquidity_usd": 182978.99,
+      "estimated_fees_usd": 2.4858957340734995,
       "volume_history": [
         95065.19,
         97532.31,
         77790.95,
-        72988.49
+        72988.49,
+        50621.08
       ],
-      "highest_price": 0.002397,
+      "highest_price": 0.002524,
       "data_stale": false
     },
     "solana:hauvbmnthcfmg9srxmvz1gaxnpu955hkpdsasc2cx4c8": {
@@ -68,17 +70,60 @@
       "entry_liquidity_usd": 178877.86,
       "entry_score": 119.87,
       "entry_time": "2026-12-16T08:03:18+00:00",
-      "last_updated_at": "2026-12-17T00:56:13+00:00",
-      "last_price_usd": 0.002558,
-      "last_liquidity_usd": 187701.51,
-      "estimated_fees_usd": 16.85451656906217,
+      "last_updated_at": "2026-12-17T07:16:30+00:00",
+      "last_price_usd": 0.002145,
+      "last_liquidity_usd": 174873.5,
+      "estimated_fees_usd": 23.661611643279215,
       "volume_history": [
         1497586.78,
         1635671.32,
-        1505882.99
+        1505882.99,
+        1388831.61
       ],
       "highest_price": 0.002911,
       "data_stale": false
+    },
+    "robinhood:0xbb28952f37eadec7459374413558666b5688a789": {
+      "symbol": "NANA",
+      "name": "Banana Cat",
+      "chain": "robinhood",
+      "dex": "uniswap",
+      "pair_address": "0xbB28952f37EADeC7459374413558666B5688A789",
+      "pair_url": "https://dexscreener.com/robinhood/0xbb28952f37eadec7459374413558666b5688a789",
+      "invested_usd": 997.0,
+      "entry_price": 1.828e-06,
+      "entry_liquidity_usd": 133229.0,
+      "entry_score": 104.47,
+      "entry_time": "2026-12-17T07:16:30+00:00",
+      "last_updated_at": "2026-12-17T07:16:30+00:00",
+      "last_price_usd": 1.828e-06,
+      "last_liquidity_usd": 133229.0,
+      "estimated_fees_usd": 0.0,
+      "volume_history": [
+        392106.89
+      ],
+      "highest_price": 1.828e-06
+    },
+    "solana:6qfgjr1fappucd8zq5oazwm5fn4v1vdjjukjnogtfaqq": {
+      "symbol": "MCU",
+      "name": "MARVEL ENTERTAINMENT",
+      "chain": "solana",
+      "dex": "pumpswap",
+      "pair_address": "6QFgJR1fApPUCD8zq5oAzwM5FN4V1VDJJUKjnoGTFaqQ",
+      "pair_url": "https://dexscreener.com/solana/6qfgjr1fappucd8zq5oazwm5fn4v1vdjjukjnogtfaqq",
+      "invested_usd": 997.0,
+      "entry_price": 0.002817,
+      "entry_liquidity_usd": 173665.46,
+      "entry_score": 53.37,
+      "entry_time": "2026-12-17T07:16:30+00:00",
+      "last_updated_at": "2026-12-17T07:16:30+00:00",
+      "last_price_usd": 0.002817,
+      "last_liquidity_usd": 173665.46,
+      "estimated_fees_usd": 0.0,
+      "volume_history": [
+        126423.25
+      ],
+      "highest_price": 0.002817
     }
   },
   "closed_trades": [
@@ -1285,28 +1330,6 @@
   ],
   "events": [
     {
-      "time": "2026-11-16T03:03:31+00:00",
-      "type": "LP_CLOSE",
-      "message": "Closed GATO: STOP LOSS: Harga turun >35.0%",
-      "closed_at": "2026-11-16T03:03:31+00:00",
-      "symbol": "GATO",
-      "chain": "solana",
-      "pair_address": "DnmL7vYnNTACb8e6a4EpbeeeNDW8hwp1EvQZ4BWKCgjK",
-      "invested_usd": 997.0,
-      "lp_value_usd": 25.2236,
-      "estimated_fees_usd": 2.1432,
-      "net_proceeds_usd": 24.2299,
-      "pnl_usd": -972.7701,
-      "reason": "STOP LOSS: Harga turun >35.0%"
-    },
-    {
-      "time": "2026-11-16T03:03:31+00:00",
-      "type": "LP_OPEN",
-      "message": "Opened LP CBUCKS on solana",
-      "invested_usd": 997.0,
-      "score": 75.58
-    },
-    {
       "time": "2026-11-18T13:23:13+00:00",
       "type": "LP_CLOSE",
       "message": "Closed GLITCH: STOP LOSS: Harga turun >35.0%",
@@ -2391,7 +2414,21 @@
       "message": "Opened LP JOB on solana",
       "invested_usd": 997.0,
       "score": 119.87
+    },
+    {
+      "time": "2026-12-17T07:16:30+00:00",
+      "type": "LP_OPEN",
+      "message": "Opened LP NANA on robinhood",
+      "invested_usd": 997.0,
+      "score": 104.47
+    },
+    {
+      "time": "2026-12-17T07:16:30+00:00",
+      "type": "LP_OPEN",
+      "message": "Opened LP MCU on solana",
+      "invested_usd": 997.0,
+      "score": 53.37
     }
   ],
-  "last_run_at": "2026-12-17T00:56:13+00:00"
+  "last_run_at": "2026-12-17T07:16:30+00:00"
 }
