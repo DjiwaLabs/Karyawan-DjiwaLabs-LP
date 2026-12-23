@@ -28,7 +28,7 @@ jobs:
           SOLANA_NETWORK: devnet
         run: |
           python - <<'PY'
-          import os, json
+          import os, json, base64
           from solders.keypair import Keypair
           from solana.rpc.api import Client
 
@@ -38,11 +38,34 @@ jobs:
           if not pk_raw:
               raise SystemExit("ERROR: SOLANA_PRIVATE_KEY secret kosong.")
 
+          kp = None
+
+          # 1) JSON array (format solana-keygen)
           try:
               arr = json.loads(pk_raw)
-              kp = Keypair.from_bytes(bytes(arr))
-          except Exception as e:
-              raise SystemExit(f"ERROR: format SOLANA_PRIVATE_KEY tidak valid: {type(e).__name__}")
+              if isinstance(arr, list) and len(arr) == 64:
+                  kp = Keypair.from_bytes(bytes(arr))
+          except Exception:
+              pass
+
+          # 2) Base58 string
+          if kp is None:
+              try:
+                  kp = Keypair.from_base58_string(pk_raw)
+              except Exception:
+                  pass
+
+          # 3) Base64 string
+          if kp is None:
+              try:
+                  raw = base64.b64decode(pk_raw)
+                  if len(raw) == 64:
+                      kp = Keypair.from_bytes(raw)
+              except Exception:
+                  pass
+
+          if kp is None:
+              raise SystemExit("ERROR: format SOLANA_PRIVATE_KEY tidak dikenali (bukan JSON array/base58/base64 64-byte).")
 
           print("Wallet public key:", kp.pubkey())
 
