@@ -1,5 +1,5 @@
 """
-DJIWA LABS - FASE 4: SWAP / TRANSFER DEVNET (REAL SPL TX, DEFAULT DRY-RUN)
+DJIWA LABS - FASE 4: TRANSFER SPL DEVNET (MANUAL INSTRUCTION, DEFAULT DRY-RUN)
 - dry-run: build tx saja, tidak kirim.
 - execute: kirim transaksi nyata SPL token di Solana Devnet.
 Tidak pernah mencetak private key.
@@ -52,10 +52,6 @@ def load_keypair():
 
 
 def get_quote(pair: dict, amount_in: float) -> dict:
-    """
-    Placeholder quote. Nanti diganti integrasi DEX devnet (Raydium/Orca)
-    setelah pool devnet dipastikan likuid.
-    """
     return {
         "pair_id": pair["id"],
         "amount_in": amount_in,
@@ -64,44 +60,72 @@ def get_quote(pair: dict, amount_in: float) -> dict:
     }
 
 
+def _get_associated_token_address(owner, mint):
+    """Hitung ATA (Associated Token Account) secara manual pakai solders."""
+    from solders.pubkey import Pubkey
+
+    ASSOCIATED_TOKEN_PROGRAM_ID = Pubkey.from_string(
+        "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+    )
+    seeds = [bytes(owner), bytes(mint)]
+    ata, _ = Pubkey.find_program_address(seeds, ASSOCIATED_TOKEN_PROGRAM_ID)
+    return ata
+
+
+def _build_transfer_checked_ix(source, mint, dest, owner, amount, decimals):
+    """
+    Bangun instruksi SPL transferChecked secara manual (tanpa spl-token package).
+    Layout data: [discriminant (1 byte)] + [amount (8 bytes LE)] + [decimals (1 byte)]
+    """
+    from solders.instruction import AccountMeta, Instruction
+    from solders.pubkey import Pubkey
+
+    TOKEN_PROGRAM_ID = Pubkey.from_string(
+        "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    )
+    TRANSFER_CHECKED_DISCRIMINANT = 12
+
+    data = (
+        bytes([TRANSFER_CHECKED_DISCRIMINANT])
+        + amount.to_bytes(8, "little")
+        + bytes([decimals])
+    )
+
+    accounts = [
+        AccountMeta(source, is_signer=False, is_writable=True),
+        AccountMeta(mint, is_signer=False, is_writable=False),
+        AccountMeta(dest, is_signer=False, is_writable=True),
+        AccountMeta(owner, is_signer=True, is_writable=False),
+    ]
+
+    return Instruction(TOKEN_PROGRAM_ID, data, accounts)
+
+
 def build_transaction(pair: dict, quote: dict, keypair) -> dict:
     """
-    Build transaksi nyata SPL Token transfer di devnet:
-    Kirim sedikit USDC devnet ke diri sendiri (self-transfer SPL)
-    untuk menguji instruksi SPL Token + signing + broadcast.
+    Build transaksi SPL Token transfer nyata di devnet:
+    self-transfer USDC devnet 0.001 (6 decimals) untuk uji instruksi SPL.
     """
     from solana.rpc.api import Client
     from solders.pubkey import Pubkey
     from solders.transaction import Transaction
     from solders.message import Message
-    from spl.token.instructions import transfer_checked, TransferCheckedParams
-    from spl.token.constants import TOKEN_PROGRAM_ID
 
     client = Client(SOLANA_RPC_URL)
     sender = keypair.pubkey()
 
-    # USDC devnet mint dari config
     usdc_mint = Pubkey.from_string(pair["token_out"])
+    ata = _get_associated_token_address(sender, usdc_mint)
 
-    # Cari token account (ATA) untuk USDC milik sender
-    # Untuk uji ini, kita asumsikan ATA sudah ada (dibuat oleh faucet Circle)
-    from solders.associated_token_account import get_associated_token_address
-    ata = get_associated_token_address(sender, usdc_mint)
-
-    # Transfer 0.001 USDC (6 decimals) ke diri sendiri sebagai uji SPL transfer
     amount = int(0.001 * 10 ** pair["decimals_out"])
 
-    ix = transfer_checked(
-        TransferCheckedParams(
-            program_id=TOKEN_PROGRAM_ID,
-            source=ata,
-            mint=usdc_mint,
-            dest=ata,
-            owner=sender,
-            amount=amount,
-            decimals=pair["decimals_out"],
-            signers=[],
-        )
+    ix = _build_transfer_checked_ix(
+        source=ata,
+        mint=usdc_mint,
+        dest=ata,
+        owner=sender,
+        amount=amount,
+        decimals=pair["decimals_out"],
     )
 
     recent = client.get_latest_blockhash()
@@ -123,10 +147,6 @@ def build_transaction(pair: dict, quote: dict, keypair) -> dict:
 
 
 def send_transaction(tx: dict) -> dict:
-    """
-    Kirim transaksi nyata ke Solana Devnet.
-    Hanya dipanggil jika SWAP_MODE == 'execute'.
-    """
     from solana.rpc.api import Client
 
     raw = base64.b64decode(tx["raw_b64"])
