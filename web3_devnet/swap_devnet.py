@@ -9,7 +9,6 @@ Tidak pernah mencetak private key.
 import os
 import json
 import base64
-from datetime import datetime, timezone
 
 from web3_devnet.devnet_config import (
     SWAP_MODE,
@@ -31,7 +30,6 @@ def load_keypair():
     if not pk_raw:
         raise RuntimeError("SOLANA_PRIVATE_KEY kosong.")
 
-    # 1) JSON array 64 byte
     try:
         arr = json.loads(pk_raw)
         if isinstance(arr, list) and len(arr) == 64:
@@ -39,13 +37,11 @@ def load_keypair():
     except Exception:
         pass
 
-    # 2) Base58
     try:
         return Keypair.from_base58_string(pk_raw)
     except Exception:
         pass
 
-    # 3) Base64
     try:
         raw = base64.b64decode(pk_raw)
         if len(raw) == 64:
@@ -57,9 +53,6 @@ def load_keypair():
 
 
 def get_quote(pair: dict, amount_in: float) -> dict:
-    """
-    Placeholder quote. Nanti bisa diganti integrasi DEX devnet (Raydium/Orca).
-    """
     return {
         "pair_id": pair["id"],
         "amount_in": amount_in,
@@ -70,18 +63,18 @@ def get_quote(pair: dict, amount_in: float) -> dict:
 
 def build_transaction(pair: dict, quote: dict, keypair) -> dict:
     """
-    Bangun transaksi devnet nyata (self-transfer 0 lamports + memo)
-    sebagai uji signing & broadcast di devnet.
+    Bangun transaksi devnet nyata memakai solders (tanpa solana.transaction).
+    Self-transfer 1 lamport sebagai uji signing & broadcast devnet.
     """
     from solana.rpc.api import Client
-    from solana.transaction import Transaction
     from solders.pubkey import Pubkey
     from solders.system_program import transfer, TransferParams
+    from solders.transaction import Transaction
+    from solders.message import Message
 
     client = Client(SOLANA_RPC_URL)
     sender = keypair.pubkey()
 
-    # Self-transfer 1 lamport (0.000000001 SOL) — uji signing nyata di devnet
     ix = transfer(
         TransferParams(
             from_pubkey=sender,
@@ -93,11 +86,11 @@ def build_transaction(pair: dict, quote: dict, keypair) -> dict:
     recent = client.get_latest_blockhash()
     blockhash = recent.value.blockhash
 
-    tx = Transaction(fee_payer=sender, recent_blockhash=blockhash)
-    tx.add(ix)
-    tx.sign(keypair)
+    msg = Message.new_with_blockhash([ix], sender, blockhash)
+    tx = Transaction.new_unsigned(msg)
+    tx.sign([keypair], blockhash)
 
-    raw = tx.serialize()
+    raw = bytes(tx)
     return {
         "quote": quote,
         "priority_fee_microlamports": PRIORITY_FEE_MICROLAMPORTS,
@@ -117,9 +110,8 @@ def send_transaction(tx: dict) -> dict:
     raw = base64.b64decode(tx["raw_b64"])
     client = Client(SOLANA_RPC_URL)
     resp = client.send_raw_transaction(raw)
-    sig = str(resp.value)
     return {
-        "tx_signature": sig,
+        "tx_signature": str(resp.value),
         "status": "sent_to_devnet",
     }
 
@@ -129,7 +121,6 @@ def run_swap(pair_id: str, amount_in: float, sol_balance: float, macro_status: s
     if not pair:
         raise ValueError(f"Pair {pair_id} tidak ditemukan / disabled.")
 
-    # Guardrail dulu sebelum apa pun
     validate_pre_swap(sol_balance, amount_in, macro_status)
 
     keypair = load_keypair()
@@ -139,7 +130,6 @@ def run_swap(pair_id: str, amount_in: float, sol_balance: float, macro_status: s
     log_event("QUOTE", quote)
 
     tx = build_transaction(pair, quote, keypair)
-    # Jangan log raw_b64 penuh untuk menghindari noise
     log_event("TX_BUILT", {
         "quote": tx["quote"],
         "priority_fee_microlamports": tx["priority_fee_microlamports"],
@@ -157,4 +147,8 @@ def run_swap(pair_id: str, amount_in: float, sol_balance: float, macro_status: s
 
     result = send_transaction(tx)
     log_event("SWAP_SENT", result)
-    return {"mode": "execute", "tx": {k: v for k, v in tx.items() if k != "raw_b64"}, "result": result}
+    return {
+        "mode": "execute",
+        "tx": {k: v for k, v in tx.items() if k != "raw_b64"},
+        "result": result,
+    }
