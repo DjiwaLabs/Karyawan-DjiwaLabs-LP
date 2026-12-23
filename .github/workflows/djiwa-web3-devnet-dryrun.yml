@@ -17,11 +17,47 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install Solana deps
+        run: |
+          pip install solana solders
+
+      - name: Check devnet wallet (read-only)
+        env:
+          SOLANA_RPC_URL: ${{ secrets.SOLANA_RPC_URL }}
+          SOLANA_PRIVATE_KEY: ${{ secrets.SOLANA_PRIVATE_KEY }}
+          SOLANA_NETWORK: devnet
+        run: |
+          python - <<'PY'
+          import os, json
+          from solders.keypair import Keypair
+          from solana.rpc.api import Client
+
+          rpc = os.environ.get("SOLANA_RPC_URL", "https://api.devnet.solana.com")
+          pk_raw = os.environ.get("SOLANA_PRIVATE_KEY", "").strip()
+
+          if not pk_raw:
+              raise SystemExit("ERROR: SOLANA_PRIVATE_KEY secret kosong.")
+
+          try:
+              arr = json.loads(pk_raw)
+              kp = Keypair.from_bytes(bytes(arr))
+          except Exception as e:
+              raise SystemExit(f"ERROR: format SOLANA_PRIVATE_KEY tidak valid: {type(e).__name__}")
+
+          print("Wallet public key:", kp.pubkey())
+
+          client = Client(rpc)
+          resp = client.get_balance(kp.pubkey())
+          lamports = resp.value
+          print(f"Devnet SOL balance: {lamports / 1e9:.6f} SOL")
+          PY
+
       - name: Run devnet swap dry-run
         env:
-          SWAP_MODE: dry-run
-          SOLANA_RPC_URL: https://api.devnet.solana.com
+          SOLANA_RPC_URL: ${{ secrets.SOLANA_RPC_URL }}
+          SOLANA_PRIVATE_KEY: ${{ secrets.SOLANA_PRIVATE_KEY }}
           SOLANA_NETWORK: devnet
+          SWAP_MODE: dry-run
           MAX_SWAP_AMOUNT_SOL: "0.01"
           REQUIRE_MACRO_SAFE: "true"
           ABORT_ON_RPC_MISMATCH: "true"
