@@ -1,0 +1,38 @@
+name: DJIWA Web3 Devnet Dry-Run
+
+on:
+  workflow_dispatch:
+
+jobs:
+  dry-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run devnet swap dry-run
+        env:
+          SWAP_MODE: dry-run
+          SOLANA_RPC_URL: https://api.devnet.solana.com
+          SOLANA_NETWORK: devnet
+          MAX_SWAP_AMOUNT_SOL: "0.01"
+          REQUIRE_MACRO_SAFE: "true"
+          ABORT_ON_RPC_MISMATCH: "true"
+        run: |
+          python -m web3_devnet.run_swap
+
+      - name: Show audit log (if any)
+        if: always()
+        run: |
+          if [ -f web3_devnet/logs/swap_audit.log ]; then
+            cat web3_devnet/logs/swap_audit.log
+          else
+            echo "No audit log created."
+          fi
