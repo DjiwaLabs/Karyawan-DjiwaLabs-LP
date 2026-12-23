@@ -28,7 +28,53 @@ jobs:
 
       - name: Install Solana deps
         run: |
-          pip install "solana<0.40" solders
+          pip install "solana<0.40" solders spl-token
+
+      - name: Check devnet wallet (read-only)
+        env:
+          SOLANA_RPC_URL: ${{ secrets.SOLANA_RPC_URL }}
+          SOLANA_PRIVATE_KEY: ${{ secrets.SOLANA_PRIVATE_KEY }}
+          SOLANA_NETWORK: devnet
+        run: |
+          python - <<'PY'
+          import os, json, base64
+          from solders.keypair import Keypair
+          from solana.rpc.api import Client
+
+          rpc = os.environ.get("SOLANA_RPC_URL", "https://api.devnet.solana.com")
+          pk_raw = os.environ.get("SOLANA_PRIVATE_KEY", "").strip()
+
+          if not pk_raw:
+              raise SystemExit("ERROR: SOLANA_PRIVATE_KEY secret kosong.")
+
+          kp = None
+          try:
+              arr = json.loads(pk_raw)
+              if isinstance(arr, list) and len(arr) == 64:
+                  kp = Keypair.from_bytes(bytes(arr))
+          except Exception:
+              pass
+          if kp is None:
+              try:
+                  kp = Keypair.from_base58_string(pk_raw)
+              except Exception:
+                  pass
+          if kp is None:
+              try:
+                  raw = base64.b64decode(pk_raw)
+                  if len(raw) == 64:
+                      kp = Keypair.from_bytes(raw)
+              except Exception:
+                  pass
+
+          if kp is None:
+              raise SystemExit("ERROR: format SOLANA_PRIVATE_KEY tidak dikenali.")
+
+          print("Wallet public key:", kp.pubkey())
+          client = Client(rpc)
+          resp = client.get_balance(kp.pubkey())
+          print(f"Devnet SOL balance: {resp.value / 1e9:.6f} SOL")
+          PY
 
       - name: Run devnet swap
         env:
