@@ -1,10 +1,19 @@
-name: DJIWA Web3 Devnet Dry-Run
+name: DJIWA Web3 Devnet Swap
 
 on:
   workflow_dispatch:
+    inputs:
+      swap_mode:
+        description: 'dry-run atau execute'
+        required: true
+        default: 'dry-run'
+        type: choice
+        options:
+          - dry-run
+          - execute
 
 jobs:
-  dry-run:
+  devnet-swap:
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
@@ -21,66 +30,12 @@ jobs:
         run: |
           pip install "solana<0.40" solders
 
-      - name: Check devnet wallet (read-only)
+      - name: Run devnet swap
         env:
           SOLANA_RPC_URL: ${{ secrets.SOLANA_RPC_URL }}
           SOLANA_PRIVATE_KEY: ${{ secrets.SOLANA_PRIVATE_KEY }}
           SOLANA_NETWORK: devnet
-        run: |
-          python - <<'PY'
-          import os, json, base64
-          from solders.keypair import Keypair
-          from solana.rpc.api import Client
-
-          rpc = os.environ.get("SOLANA_RPC_URL", "https://api.devnet.solana.com")
-          pk_raw = os.environ.get("SOLANA_PRIVATE_KEY", "").strip()
-
-          if not pk_raw:
-              raise SystemExit("ERROR: SOLANA_PRIVATE_KEY secret kosong.")
-
-          kp = None
-
-          # 1) JSON array (format solana-keygen)
-          try:
-              arr = json.loads(pk_raw)
-              if isinstance(arr, list) and len(arr) == 64:
-                  kp = Keypair.from_bytes(bytes(arr))
-          except Exception:
-              pass
-
-          # 2) Base58 string
-          if kp is None:
-              try:
-                  kp = Keypair.from_base58_string(pk_raw)
-              except Exception:
-                  pass
-
-          # 3) Base64 string
-          if kp is None:
-              try:
-                  raw = base64.b64decode(pk_raw)
-                  if len(raw) == 64:
-                      kp = Keypair.from_bytes(raw)
-              except Exception:
-                  pass
-
-          if kp is None:
-              raise SystemExit("ERROR: format SOLANA_PRIVATE_KEY tidak dikenali (bukan JSON array/base58/base64 64-byte).")
-
-          print("Wallet public key:", kp.pubkey())
-
-          client = Client(rpc)
-          resp = client.get_balance(kp.pubkey())
-          lamports = resp.value
-          print(f"Devnet SOL balance: {lamports / 1e9:.6f} SOL")
-          PY
-
-      - name: Run devnet swap dry-run
-        env:
-          SOLANA_RPC_URL: ${{ secrets.SOLANA_RPC_URL }}
-          SOLANA_PRIVATE_KEY: ${{ secrets.SOLANA_PRIVATE_KEY }}
-          SOLANA_NETWORK: devnet
-          SWAP_MODE: dry-run
+          SWAP_MODE: ${{ github.event.inputs.swap_mode }}
           MAX_SWAP_AMOUNT_SOL: "0.01"
           REQUIRE_MACRO_SAFE: "true"
           ABORT_ON_RPC_MISMATCH: "true"
