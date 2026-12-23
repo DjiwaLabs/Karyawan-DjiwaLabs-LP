@@ -19,7 +19,7 @@ jobs:
 
       - name: Install Solana deps
         run: |
-          pip install solana solders
+          pip install "solana<0.40" solders
 
       - name: Check devnet wallet (read-only)
         env:
