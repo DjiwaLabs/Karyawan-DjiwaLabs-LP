@@ -1,5 +1,5 @@
 """
-DJIWA LABS - FASE 4: TRANSFER SPL DEVNET (DENGAN ATA CHECK, DEFAULT DRY-RUN)
+DJIWA LABS - FASE 4: TRANSFER SPL DEVNET (ATA BENAR, DEFAULT DRY-RUN)
 - dry-run: build tx saja, tidak kirim.
 - execute: kirim transaksi nyata SPL token di Solana Devnet.
 Tidak pernah mencetak private key.
@@ -19,6 +19,11 @@ from web3_devnet.devnet_config import (
 )
 from web3_devnet.guardrail import validate_pre_swap
 from web3_devnet.logger import log_event
+
+# Konstanta program ID Solana (tidak berubah)
+TOKEN_PROGRAM_ID_STR = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+ASSOCIATED_TOKEN_PROGRAM_ID_STR = "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+SYSTEM_PROGRAM_ID_STR = "11111111111111111111111111111111"
 
 
 def load_keypair():
@@ -61,14 +66,17 @@ def get_quote(pair: dict, amount_in: float) -> dict:
 
 
 def _get_associated_token_address(owner, mint):
-    """Hitung ATA (Associated Token Account) secara manual pakai solders."""
+    """
+    Hitung ATA dengan TIGA seeds yang benar:
+    [owner, TOKEN_PROGRAM_ID, mint]
+    """
     from solders.pubkey import Pubkey
 
-    ASSOCIATED_TOKEN_PROGRAM_ID = Pubkey.from_string(
-        "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
-    )
-    seeds = [bytes(owner), bytes(mint)]
-    ata, _ = Pubkey.find_program_address(seeds, ASSOCIATED_TOKEN_PROGRAM_ID)
+    token_program_id = Pubkey.from_string(TOKEN_PROGRAM_ID_STR)
+    associated_program_id = Pubkey.from_string(ASSOCIATED_TOKEN_PROGRAM_ID_STR)
+
+    seeds = [bytes(owner), bytes(token_program_id), bytes(mint)]
+    ata, _ = Pubkey.find_program_address(seeds, associated_program_id)
     return ata
 
 
@@ -77,15 +85,11 @@ def _build_create_ata_idempotent_ix(payer, ata, owner, mint):
     from solders.instruction import AccountMeta, Instruction
     from solders.pubkey import Pubkey
 
-    ASSOCIATED_TOKEN_PROGRAM_ID = Pubkey.from_string(
-        "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
-    )
-    TOKEN_PROGRAM_ID = Pubkey.from_string(
-        "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
-    )
-    SYSTEM_PROGRAM_ID = Pubkey.from_string("11111111111111111111111111111111")
+    associated_program_id = Pubkey.from_string(ASSOCIATED_TOKEN_PROGRAM_ID_STR)
+    token_program_id = Pubkey.from_string(TOKEN_PROGRAM_ID_STR)
+    system_program_id = Pubkey.from_string(SYSTEM_PROGRAM_ID_STR)
 
-    # Discriminator untuk CreateIdempotent = 1
+    # Discriminator CreateIdempotent = 1
     data = bytes([1])
 
     accounts = [
@@ -93,24 +97,19 @@ def _build_create_ata_idempotent_ix(payer, ata, owner, mint):
         AccountMeta(ata, is_signer=False, is_writable=True),
         AccountMeta(owner, is_signer=False, is_writable=False),
         AccountMeta(mint, is_signer=False, is_writable=False),
-        AccountMeta(SYSTEM_PROGRAM_ID, is_signer=False, is_writable=False),
-        AccountMeta(TOKEN_PROGRAM_ID, is_signer=False, is_writable=False),
+        AccountMeta(system_program_id, is_signer=False, is_writable=False),
+        AccountMeta(token_program_id, is_signer=False, is_writable=False),
     ]
 
-    return Instruction(ASSOCIATED_TOKEN_PROGRAM_ID, data, accounts)
+    return Instruction(associated_program_id, data, accounts)
 
 
 def _build_transfer_checked_ix(source, mint, dest, owner, amount, decimals):
-    """
-    Bangun instruksi SPL transferChecked secara manual (tanpa spl-token package).
-    Layout data: [discriminant (1 byte)] + [amount (8 bytes LE)] + [decimals (1 byte)]
-    """
+    """Bangun instruksi SPL transferChecked manual."""
     from solders.instruction import AccountMeta, Instruction
     from solders.pubkey import Pubkey
 
-    TOKEN_PROGRAM_ID = Pubkey.from_string(
-        "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
-    )
+    token_program_id = Pubkey.from_string(TOKEN_PROGRAM_ID_STR)
     TRANSFER_CHECKED_DISCRIMINANT = 12
 
     data = (
@@ -126,16 +125,10 @@ def _build_transfer_checked_ix(source, mint, dest, owner, amount, decimals):
         AccountMeta(owner, is_signer=True, is_writable=False),
     ]
 
-    return Instruction(TOKEN_PROGRAM_ID, data, accounts)
+    return Instruction(token_program_id, data, accounts)
 
 
 def build_transaction(pair: dict, quote: dict, keypair) -> dict:
-    """
-    Build transaksi SPL Token transfer nyata di devnet:
-    - Cek apakah ATA USDC sudah ada.
-    - Jika belum, tambahkan create_idempotent_associated_token_account.
-    - Lalu transfer_checked self-transfer USDC 0.001.
-    """
     from solana.rpc.api import Client
     from solders.pubkey import Pubkey
     from solders.transaction import Transaction
@@ -153,14 +146,14 @@ def build_transaction(pair: dict, quote: dict, keypair) -> dict:
 
     instructions = []
 
-    if not ata_exists:
-        create_ix = _build_create_ata_idempotent_ix(
-            payer=sender,
-            ata=ata,
-            owner=sender,
-            mint=usdc_mint,
-        )
-        instructions.append(create_ix)
+    # Selalu sertakan create idempotent (aman jika sudah ada)
+    create_ix = _build_create_ata_idempotent_ix(
+        payer=sender,
+        ata=ata,
+        owner=sender,
+        mint=usdc_mint,
+    )
+    instructions.append(create_ix)
 
     amount = int(0.001 * 10 ** pair["decimals_out"])
 
