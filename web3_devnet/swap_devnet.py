@@ -1,8 +1,7 @@
 """
-DJIWA LABS - FASE 4: SWAP DEVNET (REAL SIGNING, DEFAULT DRY-RUN)
-Mendukung:
+DJIWA LABS - FASE 4: SWAP / TRANSFER DEVNET (REAL SPL TX, DEFAULT DRY-RUN)
 - dry-run: build tx saja, tidak kirim.
-- execute: kirim transaksi nyata ke Solana Devnet (uji signing & broadcast).
+- execute: kirim transaksi nyata SPL token di Solana Devnet.
 Tidak pernah mencetak private key.
 """
 
@@ -53,6 +52,10 @@ def load_keypair():
 
 
 def get_quote(pair: dict, amount_in: float) -> dict:
+    """
+    Placeholder quote. Nanti diganti integrasi DEX devnet (Raydium/Orca)
+    setelah pool devnet dipastikan likuid.
+    """
     return {
         "pair_id": pair["id"],
         "amount_in": amount_in,
@@ -63,23 +66,41 @@ def get_quote(pair: dict, amount_in: float) -> dict:
 
 def build_transaction(pair: dict, quote: dict, keypair) -> dict:
     """
-    Bangun transaksi devnet nyata memakai solders (tanpa solana.transaction).
-    Self-transfer 1 lamport sebagai uji signing & broadcast devnet.
+    Build transaksi nyata SPL Token transfer di devnet:
+    Kirim sedikit USDC devnet ke diri sendiri (self-transfer SPL)
+    untuk menguji instruksi SPL Token + signing + broadcast.
     """
     from solana.rpc.api import Client
     from solders.pubkey import Pubkey
-    from solders.system_program import transfer, TransferParams
     from solders.transaction import Transaction
     from solders.message import Message
+    from spl.token.instructions import transfer_checked, TransferCheckedParams
+    from spl.token.constants import TOKEN_PROGRAM_ID
 
     client = Client(SOLANA_RPC_URL)
     sender = keypair.pubkey()
 
-    ix = transfer(
-        TransferParams(
-            from_pubkey=sender,
-            to_pubkey=sender,
-            lamports=1,
+    # USDC devnet mint dari config
+    usdc_mint = Pubkey.from_string(pair["token_out"])
+
+    # Cari token account (ATA) untuk USDC milik sender
+    # Untuk uji ini, kita asumsikan ATA sudah ada (dibuat oleh faucet Circle)
+    from solders.associated_token_account import get_associated_token_address
+    ata = get_associated_token_address(sender, usdc_mint)
+
+    # Transfer 0.001 USDC (6 decimals) ke diri sendiri sebagai uji SPL transfer
+    amount = int(0.001 * 10 ** pair["decimals_out"])
+
+    ix = transfer_checked(
+        TransferCheckedParams(
+            program_id=TOKEN_PROGRAM_ID,
+            source=ata,
+            mint=usdc_mint,
+            dest=ata,
+            owner=sender,
+            amount=amount,
+            decimals=pair["decimals_out"],
+            signers=[],
         )
     )
 
@@ -97,6 +118,7 @@ def build_transaction(pair: dict, quote: dict, keypair) -> dict:
         "status": "built",
         "raw_b64": base64.b64encode(raw).decode("ascii"),
         "signature_preview": str(tx.signatures[0]) if tx.signatures else None,
+        "ata": str(ata),
     }
 
 
@@ -135,6 +157,7 @@ def run_swap(pair_id: str, amount_in: float, sol_balance: float, macro_status: s
         "priority_fee_microlamports": tx["priority_fee_microlamports"],
         "status": tx["status"],
         "signature_preview": tx.get("signature_preview"),
+        "ata": tx.get("ata"),
     })
 
     if SWAP_MODE == "dry-run":
