@@ -1,53 +1,8 @@
 {
   "version": 1,
   "starting_cash_usd": 10000.0,
-  "cash_usd": 16607.111180935302,
+  "cash_usd": 16589.518225509502,
   "positions": {
-    "bsc:0xc87f80ffd7847c0e4f4aca38c6810608fe5a2461": {
-      "symbol": "RATS",
-      "name": "RATS",
-      "chain": "bsc",
-      "dex": "pancakeswap",
-      "pair_address": "0xC87F80FfD7847c0E4F4Aca38C6810608fE5A2461",
-      "pair_url": "https://dexscreener.com/bsc/0xc87f80ffd7847c0e4f4aca38c6810608fe5a2461",
-      "invested_usd": 997.0,
-      "entry_price": 1.787e-09,
-      "entry_liquidity_usd": 133064.37,
-      "entry_score": 114.56,
-      "entry_time": "2026-12-19T17:37:51+00:00",
-      "last_updated_at": "2026-12-26T16:21:26+00:00",
-      "last_price_usd": 1.749e-09,
-      "last_liquidity_usd": 136522.88,
-      "estimated_fees_usd": 44.2800764275945,
-      "volume_history": [
-        305071.35,
-        349379.83,
-        483028.01,
-        505095.29,
-        561663.94,
-        451727.13,
-        367186.78,
-        286945.06,
-        135920.08,
-        92942.97,
-        100049.24,
-        118289.38,
-        104574.7,
-        114770.15,
-        122062.09,
-        134113.2,
-        156321.45,
-        134531.72,
-        130442.32,
-        176707.53,
-        171907.07,
-        160009.65,
-        145482.44,
-        50624.3
-      ],
-      "highest_price": 2.074e-09,
-      "data_stale": false
-    },
     "solana:cb4gfrgeitfu5qtxfrmiqzsavpwgbd3heor4cs2jfpn": {
       "symbol": "QI",
       "name": "Quantum Inu",
@@ -60,12 +15,11 @@
       "entry_liquidity_usd": 82872.98,
       "entry_score": 73.49,
       "entry_time": "2026-12-19T21:15:25+00:00",
-      "last_updated_at": "2026-12-26T16:21:26+00:00",
-      "last_price_usd": 0.0006062,
-      "last_liquidity_usd": 88641.52,
-      "estimated_fees_usd": 24.164930505446307,
+      "last_updated_at": "2026-12-26T20:51:36+00:00",
+      "last_price_usd": 0.0005372,
+      "last_liquidity_usd": 83580.47,
+      "estimated_fees_usd": 24.66861872290291,
       "volume_history": [
-        128659.65,
         120064.19,
         74443.09,
         62159.75,
@@ -88,7 +42,8 @@
         49384.34,
         64324.63,
         54573.76,
-        47645.46
+        47645.46,
+        53541.35
       ],
       "highest_price": 0.0006249,
       "data_stale": false
@@ -105,12 +60,11 @@
       "entry_liquidity_usd": 65027.47,
       "entry_score": 70.66,
       "entry_time": "2026-12-19T23:53:14+00:00",
-      "last_updated_at": "2026-12-26T16:21:26+00:00",
-      "last_price_usd": 0.0006299,
-      "last_liquidity_usd": 55606.54,
-      "estimated_fees_usd": 25.367736631935458,
+      "last_updated_at": "2026-12-26T20:51:36+00:00",
+      "last_price_usd": 0.0008029,
+      "last_liquidity_usd": 63011.05,
+      "estimated_fees_usd": 25.86910286105666,
       "volume_history": [
-        85568.65,
         93524.05,
         59323.24,
         58449.74,
@@ -133,7 +87,8 @@
         24708.48,
         24581.85,
         24814.75,
-        21789.24
+        21789.24,
+        37433.13
       ],
       "highest_price": 0.0009293,
       "data_stale": false
@@ -150,10 +105,10 @@
       "entry_liquidity_usd": 109958.2,
       "entry_score": 99.99,
       "entry_time": "2026-12-22T11:32:52+00:00",
-      "last_updated_at": "2026-12-26T16:21:26+00:00",
-      "last_price_usd": 1.286e-06,
-      "last_liquidity_usd": 121233.3,
-      "estimated_fees_usd": 12.233930761172017,
+      "last_updated_at": "2026-12-26T20:51:36+00:00",
+      "last_price_usd": 1.241e-06,
+      "last_liquidity_usd": 119314.78,
+      "estimated_fees_usd": 12.605097910238223,
       "volume_history": [
         181939.47,
         165698.81,
@@ -171,7 +126,8 @@
         46199.08,
         50369.15,
         37653.57,
-        34217.36
+        34217.36,
+        35490.2
       ],
       "highest_price": 1.398e-06,
       "data_stale": false
@@ -188,31 +144,41 @@
       "entry_liquidity_usd": 100129.35,
       "entry_score": 117.79,
       "entry_time": "2026-12-26T09:53:56+00:00",
-      "last_updated_at": "2026-12-26T16:21:26+00:00",
-      "last_price_usd": 0.001245,
-      "last_liquidity_usd": 101299.53,
-      "estimated_fees_usd": 2.7758974804156358,
+      "last_updated_at": "2026-12-26T20:51:36+00:00",
+      "last_price_usd": 0.001065,
+      "last_liquidity_usd": 93893.88,
+      "estimated_fees_usd": 4.731063762526896,
       "volume_history": [
         389202.14,
-        309519.13
+        309519.13,
+        282692.4
       ],
       "highest_price": 0.001245,
       "data_stale": false
+    },
+    "bsc:0xc87f80ffd7847c0e4f4aca38c6810608fe5a2461": {
+      "symbol": "RATS",
+      "name": "RATS",
+      "chain": "bsc",
+      "dex": "pancakeswap",
+      "pair_address": "0xC87F80FfD7847c0E4F4Aca38C6810608fE5A2461",
+      "pair_url": "https://dexscreener.com/bsc/0xc87f80ffd7847c0e4f4aca38c6810608fe5a2461",
+      "invested_usd": 997.0,
+      "entry_price": 1.606e-09,
+      "entry_liquidity_usd": 131158.31,
+      "entry_score": 64.37,
+      "entry_time": "2026-12-26T20:51:36+00:00",
+      "last_updated_at": "2026-12-26T20:51:36+00:00",
+      "last_price_usd": 1.606e-09,
+      "last_liquidity_usd": 131158.31,
+      "estimated_fees_usd": 0.0,
+      "volume_history": [
+        96044.09
+      ],
+      "highest_price": 1.606e-09
     }
   },
   "closed_trades": [
-    {
-      "closed_at": "2026-10-29T20:51:46+00:00",
-      "symbol": "jeff",
-      "chain": "solana",
-      "pair_address": "JCXWfcZGjgJC8NZa5Qb6JP3cgvqW4vGUg4Tqj87G5ZnY",
-      "invested_usd": 997.0,
-      "lp_value_usd": 719.2413,
-      "estimated_fees_usd": 20.5647,
-      "net_proceeds_usd": 733.1069,
-      "pnl_usd": -263.8931,
-      "reason": "STOP LOSS: Harga turun >35.0%"
-    },
     {
       "closed_at": "2026-10-29T22:49:56+00:00",
       "symbol": "BTC",
@@ -1400,31 +1366,21 @@
       "net_proceeds_usd": 812.5601,
       "pnl_usd": -184.4399,
       "reason": "STOP LOSS: Harga turun >35.0%"
+    },
+    {
+      "closed_at": "2026-12-26T20:51:36+00:00",
+      "symbol": "RATS",
+      "chain": "bsc",
+      "pair_address": "0xC87F80FfD7847c0E4F4Aca38C6810608fE5A2461",
+      "invested_usd": 997.0,
+      "lp_value_usd": 945.1607,
+      "estimated_fees_usd": 45.1981,
+      "net_proceeds_usd": 982.407,
+      "pnl_usd": -14.593,
+      "reason": "TIME EXIT: Ditahan >7 hari"
     }
   ],
   "events": [
-    {
-      "time": "2026-11-19T20:12:56+00:00",
-      "type": "LP_CLOSE",
-      "message": "Closed DIGS: TRAILING STOP: Turun 15.4% dari puncak",
-      "closed_at": "2026-11-19T20:12:56+00:00",
-      "symbol": "DIGS",
-      "chain": "solana",
-      "pair_address": "3mxDjdZ1gAe5HziC4dj4UnLdXJ5DBcC9jsSYq55mFyKg",
-      "invested_usd": 997.0,
-      "lp_value_usd": 1069.5919,
-      "estimated_fees_usd": 73.2833,
-      "net_proceeds_usd": 1134.1608,
-      "pnl_usd": 137.1608,
-      "reason": "TRAILING STOP: Turun 15.4% dari puncak"
-    },
-    {
-      "time": "2026-11-19T20:12:56+00:00",
-      "type": "LP_OPEN",
-      "message": "Opened LP WASTED on solana",
-      "invested_usd": 997.0,
-      "score": 119.06
-    },
     {
       "time": "2026-11-21T03:12:28+00:00",
       "type": "LP_CLOSE",
@@ -2502,7 +2458,29 @@
       "message": "Opened LP Imagine on solana",
       "invested_usd": 997.0,
       "score": 117.79
+    },
+    {
+      "time": "2026-12-26T20:51:36+00:00",
+      "type": "LP_CLOSE",
+      "message": "Closed RATS: TIME EXIT: Ditahan >7 hari",
+      "closed_at": "2026-12-26T20:51:36+00:00",
+      "symbol": "RATS",
+      "chain": "bsc",
+      "pair_address": "0xC87F80FfD7847c0E4F4Aca38C6810608fE5A2461",
+      "invested_usd": 997.0,
+      "lp_value_usd": 945.1607,
+      "estimated_fees_usd": 45.1981,
+      "net_proceeds_usd": 982.407,
+      "pnl_usd": -14.593,
+      "reason": "TIME EXIT: Ditahan >7 hari"
+    },
+    {
+      "time": "2026-12-26T20:51:36+00:00",
+      "type": "LP_OPEN",
+      "message": "Opened LP RATS on bsc",
+      "invested_usd": 997.0,
+      "score": 64.37
     }
   ],
-  "last_run_at": "2026-12-26T16:21:26+00:00"
+  "last_run_at": "2026-12-26T20:51:36+00:00"
 }
