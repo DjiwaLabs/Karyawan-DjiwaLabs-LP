@@ -1,7 +1,7 @@
 {
   "version": 1,
   "starting_cash_usd": 10000.0,
-  "cash_usd": 17607.111180935302,
+  "cash_usd": 16607.111180935302,
   "positions": {
     "bsc:0xc87f80ffd7847c0e4f4aca38c6810608fe5a2461": {
       "symbol": "RATS",
@@ -15,12 +15,11 @@
       "entry_liquidity_usd": 133064.37,
       "entry_score": 114.56,
       "entry_time": "2026-12-19T17:37:51+00:00",
-      "last_updated_at": "2026-12-26T02:58:05+00:00",
-      "last_price_usd": 1.92e-09,
-      "last_liquidity_usd": 142728.08,
-      "estimated_fees_usd": 41.51412393429167,
+      "last_updated_at": "2026-12-26T09:53:56+00:00",
+      "last_price_usd": 1.828e-09,
+      "last_liquidity_usd": 139043.21,
+      "estimated_fees_usd": 42.96366558878269,
       "volume_history": [
-        253495.49,
         291875.2,
         305071.35,
         349379.83,
@@ -43,7 +42,8 @@
         130442.32,
         176707.53,
         171907.07,
-        160009.65
+        160009.65,
+        145482.44
       ],
       "highest_price": 2.074e-09,
       "data_stale": false
@@ -60,12 +60,11 @@
       "entry_liquidity_usd": 82872.98,
       "entry_score": 73.49,
       "entry_time": "2026-12-19T21:15:25+00:00",
-      "last_updated_at": "2026-12-26T02:58:05+00:00",
-      "last_price_usd": 0.0006249,
-      "last_liquidity_usd": 90655.54,
-      "estimated_fees_usd": 22.649191943366624,
+      "last_updated_at": "2026-12-26T09:53:56+00:00",
+      "last_price_usd": 0.0005966,
+      "last_liquidity_usd": 87811.86,
+      "estimated_fees_usd": 23.455307465570144,
       "volume_history": [
-        125880.66,
         138873.58,
         128659.65,
         120064.19,
@@ -88,7 +87,8 @@
         48250.77,
         51877.57,
         49384.34,
-        64324.63
+        64324.63,
+        54573.76
       ],
       "highest_price": 0.0006249,
       "data_stale": false
@@ -105,12 +105,11 @@
       "entry_liquidity_usd": 65027.47,
       "entry_score": 70.66,
       "entry_time": "2026-12-19T23:53:14+00:00",
-      "last_updated_at": "2026-12-26T02:58:05+00:00",
-      "last_price_usd": 0.000666,
-      "last_liquidity_usd": 57764.68,
-      "estimated_fees_usd": 23.589892683556943,
+      "last_updated_at": "2026-12-26T09:53:56+00:00",
+      "last_price_usd": 0.0006421,
+      "last_liquidity_usd": 56183.82,
+      "estimated_fees_usd": 24.523827257577825,
       "volume_history": [
-        79476.74,
         80487.29,
         85568.65,
         93524.05,
@@ -133,7 +132,8 @@
         28029.44,
         29037.75,
         24708.48,
-        24581.85
+        24581.85,
+        24814.75
       ],
       "highest_price": 0.0009293,
       "data_stale": false
@@ -150,10 +150,10 @@
       "entry_liquidity_usd": 109958.2,
       "entry_score": 99.99,
       "entry_time": "2026-12-22T11:32:52+00:00",
-      "last_updated_at": "2026-12-26T02:58:05+00:00",
-      "last_price_usd": 1.208e-06,
-      "last_liquidity_usd": 117381.97,
-      "estimated_fees_usd": 11.059336222547032,
+      "last_updated_at": "2026-12-26T09:53:56+00:00",
+      "last_price_usd": 1.165e-06,
+      "last_liquidity_usd": 115078.97,
+      "estimated_fees_usd": 11.693022125440429,
       "volume_history": [
         181939.47,
         165698.81,
@@ -169,10 +169,32 @@
         46027.5,
         46619.55,
         46199.08,
-        50369.15
+        50369.15,
+        37653.57
       ],
       "highest_price": 1.398e-06,
       "data_stale": false
+    },
+    "solana:4uuzpgttnksnd8cwad3wxsxpcppxckvoywykhldfmon1": {
+      "symbol": "Imagine",
+      "name": "Imagine Game Studio",
+      "chain": "solana",
+      "dex": "pumpswap",
+      "pair_address": "4uUZpgTTnksnD8cwAD3wxsxPcPpxcKvoYwyKHLDfmon1",
+      "pair_url": "https://dexscreener.com/solana/4uuzpgttnksnd8cwad3wxsxpcppxckvoywykhldfmon1",
+      "invested_usd": 997.0,
+      "entry_price": 0.001222,
+      "entry_liquidity_usd": 100129.35,
+      "entry_score": 117.79,
+      "entry_time": "2026-12-26T09:53:56+00:00",
+      "last_updated_at": "2026-12-26T09:53:56+00:00",
+      "last_price_usd": 0.001222,
+      "last_liquidity_usd": 100129.35,
+      "estimated_fees_usd": 0.0,
+      "volume_history": [
+        389202.14
+      ],
+      "highest_price": 0.001222
     }
   },
   "closed_trades": [
@@ -1379,13 +1401,6 @@
   ],
   "events": [
     {
-      "time": "2026-11-19T15:04:22+00:00",
-      "type": "LP_OPEN",
-      "message": "Opened LP HOGE on solana",
-      "invested_usd": 997.0,
-      "score": 111.01
-    },
-    {
       "time": "2026-11-19T20:12:56+00:00",
       "type": "LP_CLOSE",
       "message": "Closed DIGS: TRAILING STOP: Turun 15.4% dari puncak",
@@ -2477,7 +2492,14 @@
       "net_proceeds_usd": 812.5601,
       "pnl_usd": -184.4399,
       "reason": "STOP LOSS: Harga turun >35.0%"
+    },
+    {
+      "time": "2026-12-26T09:53:56+00:00",
+      "type": "LP_OPEN",
+      "message": "Opened LP Imagine on solana",
+      "invested_usd": 997.0,
+      "score": 117.79
     }
   ],
-  "last_run_at": "2026-12-26T02:58:05+00:00"
+  "last_run_at": "2026-12-26T09:53:56+00:00"
 }
