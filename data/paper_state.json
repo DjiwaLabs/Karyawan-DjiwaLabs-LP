@@ -1,7 +1,7 @@
 {
   "version": 1,
   "starting_cash_usd": 10000.0,
-  "cash_usd": 18528.717437720377,
+  "cash_usd": 16528.717437720377,
   "positions": {
     "robinhood:0xbb28952f37eadec7459374413558666b5688a789": {
       "symbol": "NANA",
@@ -15,10 +15,10 @@
       "entry_liquidity_usd": 109958.2,
       "entry_score": 99.99,
       "entry_time": "2026-12-22T11:32:52+00:00",
-      "last_updated_at": "2026-12-27T07:10:46+00:00",
-      "last_price_usd": 1.135e-06,
-      "last_liquidity_usd": 114360.19,
-      "estimated_fees_usd": 13.455708253940246,
+      "last_updated_at": "2026-12-27T14:31:41+00:00",
+      "last_price_usd": 1.151e-06,
+      "last_liquidity_usd": 115583.16,
+      "estimated_fees_usd": 14.044052579721663,
       "volume_history": [
         181939.47,
         165698.81,
@@ -39,7 +39,8 @@
         34217.36,
         35490.2,
         37034.78,
-        48287.41
+        48287.41,
+        53422.0
       ],
       "highest_price": 1.398e-06,
       "data_stale": false
@@ -56,16 +57,17 @@
       "entry_liquidity_usd": 100129.35,
       "entry_score": 117.79,
       "entry_time": "2026-12-26T09:53:56+00:00",
-      "last_updated_at": "2026-12-27T07:10:46+00:00",
-      "last_price_usd": 0.001323,
-      "last_liquidity_usd": 104878.77,
-      "estimated_fees_usd": 8.397592196261712,
+      "last_updated_at": "2026-12-27T14:31:41+00:00",
+      "last_price_usd": 0.001266,
+      "last_liquidity_usd": 102825.83,
+      "estimated_fees_usd": 10.75160632003225,
       "volume_history": [
         389202.14,
         309519.13,
         282692.4,
         244349.53,
-        186443.05
+        186443.05,
+        173547.38
       ],
       "highest_price": 0.001323,
       "data_stale": false
@@ -82,17 +84,60 @@
       "entry_liquidity_usd": 131158.31,
       "entry_score": 64.37,
       "entry_time": "2026-12-26T20:51:36+00:00",
-      "last_updated_at": "2026-12-27T07:10:46+00:00",
-      "last_price_usd": 1.688e-09,
-      "last_liquidity_usd": 135059.58,
-      "estimated_fees_usd": 0.9900651506764866,
+      "last_updated_at": "2026-12-27T14:31:41+00:00",
+      "last_price_usd": 1.798e-09,
+      "last_liquidity_usd": 139418.54,
+      "estimated_fees_usd": 1.7004189334906914,
       "volume_history": [
         96044.09,
         108626.31,
-        108639.34
+        108639.34,
+        119232.37
       ],
-      "highest_price": 1.688e-09,
+      "highest_price": 1.798e-09,
       "data_stale": false
+    },
+    "solana:4d1m9qzn4pjpp7tdddklkoakqknxbruztsjszmrvvg6x": {
+      "symbol": "E",
+      "name": "Challng Accptd",
+      "chain": "solana",
+      "dex": "pumpswap",
+      "pair_address": "4D1M9qzn4PJpp7tDDdkLKoAKQknxbRUzTsJSzmRVVg6x",
+      "pair_url": "https://dexscreener.com/solana/4d1m9qzn4pjpp7tdddklkoakqknxbruztsjszmrvvg6x",
+      "invested_usd": 997.0,
+      "entry_price": 0.001046,
+      "entry_liquidity_usd": 70618.7,
+      "entry_score": 112.4,
+      "entry_time": "2026-12-27T14:31:41+00:00",
+      "last_updated_at": "2026-12-27T14:31:41+00:00",
+      "last_price_usd": 0.001046,
+      "last_liquidity_usd": 70618.7,
+      "estimated_fees_usd": 0.0,
+      "volume_history": [
+        269136.87
+      ],
+      "highest_price": 0.001046
+    },
+    "ink:0xb1fe633983660875b96b7e890674544cca05b886": {
+      "symbol": "SENTRY",
+      "name": "Sentry",
+      "chain": "ink",
+      "dex": "uniswap",
+      "pair_address": "0xb1fe633983660875b96B7E890674544CcA05B886",
+      "pair_url": "https://dexscreener.com/ink/0xb1fe633983660875b96b7e890674544cca05b886",
+      "invested_usd": 997.0,
+      "entry_price": 0.007317,
+      "entry_liquidity_usd": 50421.19,
+      "entry_score": 111.32,
+      "entry_time": "2026-12-27T14:31:41+00:00",
+      "last_updated_at": "2026-12-27T14:31:41+00:00",
+      "last_price_usd": 0.007317,
+      "last_liquidity_usd": 50421.19,
+      "estimated_fees_usd": 0.0,
+      "volume_history": [
+        152625.09
+      ],
+      "highest_price": 0.007317
     }
   },
   "closed_trades": [
@@ -1299,20 +1344,6 @@
   ],
   "events": [
     {
-      "time": "2026-11-21T03:12:28+00:00",
-      "type": "LP_OPEN",
-      "message": "Opened LP ANTS on solana",
-      "invested_usd": 997.0,
-      "score": 119.83
-    },
-    {
-      "time": "2026-11-21T03:12:28+00:00",
-      "type": "LP_OPEN",
-      "message": "Opened LP HOGE on solana",
-      "invested_usd": 997.0,
-      "score": 114.52
-    },
-    {
       "time": "2026-11-21T10:58:22+00:00",
       "type": "LP_CLOSE",
       "message": "Closed RAMBO: GUARD: Likuiditas turun >40.0%",
@@ -2397,7 +2428,21 @@
       "net_proceeds_usd": 919.5774,
       "pnl_usd": -77.4226,
       "reason": "TIME EXIT: Ditahan >7 hari"
+    },
+    {
+      "time": "2026-12-27T14:31:41+00:00",
+      "type": "LP_OPEN",
+      "message": "Opened LP E on solana",
+      "invested_usd": 997.0,
+      "score": 112.4
+    },
+    {
+      "time": "2026-12-27T14:31:41+00:00",
+      "type": "LP_OPEN",
+      "message": "Opened LP SENTRY on ink",
+      "invested_usd": 997.0,
+      "score": 111.32
     }
   ],
-  "last_run_at": "2026-12-27T07:10:46+00:00"
+  "last_run_at": "2026-12-27T14:31:41+00:00"
 }
