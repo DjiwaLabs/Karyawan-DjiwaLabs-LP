@@ -1,98 +1,8 @@
 {
   "version": 1,
   "starting_cash_usd": 10000.0,
-  "cash_usd": 16589.518225509502,
+  "cash_usd": 18528.717437720377,
   "positions": {
-    "solana:cb4gfrgeitfu5qtxfrmiqzsavpwgbd3heor4cs2jfpn": {
-      "symbol": "QI",
-      "name": "Quantum Inu",
-      "chain": "solana",
-      "dex": "pumpswap",
-      "pair_address": "cb4GFRgEitfu5qtxfRMiqzsaVPwgbD3HEor4cs2jFpn",
-      "pair_url": "https://dexscreener.com/solana/cb4gfrgeitfu5qtxfrmiqzsavpwgbd3heor4cs2jfpn",
-      "invested_usd": 997.0,
-      "entry_price": 0.0005426,
-      "entry_liquidity_usd": 82872.98,
-      "entry_score": 73.49,
-      "entry_time": "2026-12-19T21:15:25+00:00",
-      "last_updated_at": "2026-12-26T20:51:36+00:00",
-      "last_price_usd": 0.0005372,
-      "last_liquidity_usd": 83580.47,
-      "estimated_fees_usd": 24.66861872290291,
-      "volume_history": [
-        120064.19,
-        74443.09,
-        62159.75,
-        41209.83,
-        34891.5,
-        21320.26,
-        61657.95,
-        79638.44,
-        128017.27,
-        140720.4,
-        108000.89,
-        130135.26,
-        105819.68,
-        105724.15,
-        108420.01,
-        58117.45,
-        50539.54,
-        48250.77,
-        51877.57,
-        49384.34,
-        64324.63,
-        54573.76,
-        47645.46,
-        53541.35
-      ],
-      "highest_price": 0.0006249,
-      "data_stale": false
-    },
-    "solana:8mdkzjhmrtpwa5u1wfskkpfquw7gvozw4cwyecdzqenb": {
-      "symbol": "ODALL",
-      "name": "Odall markets",
-      "chain": "solana",
-      "dex": "raydium",
-      "pair_address": "8MDKZJHMRtPwA5u1WfSkKpfquw7gVoZW4CWYECdZQeNb",
-      "pair_url": "https://dexscreener.com/solana/8mdkzjhmrtpwa5u1wfskkpfquw7gvozw4cwyecdzqenb",
-      "invested_usd": 997.0,
-      "entry_price": 0.0008802,
-      "entry_liquidity_usd": 65027.47,
-      "entry_score": 70.66,
-      "entry_time": "2026-12-19T23:53:14+00:00",
-      "last_updated_at": "2026-12-26T20:51:36+00:00",
-      "last_price_usd": 0.0008029,
-      "last_liquidity_usd": 63011.05,
-      "estimated_fees_usd": 25.86910286105666,
-      "volume_history": [
-        93524.05,
-        59323.24,
-        58449.74,
-        47276.04,
-        93295.48,
-        94155.46,
-        108879.23,
-        120973.62,
-        67277.4,
-        67209.44,
-        63848.1,
-        52088.3,
-        47574.09,
-        45965.96,
-        54562.75,
-        47307.27,
-        39012.01,
-        28029.44,
-        29037.75,
-        24708.48,
-        24581.85,
-        24814.75,
-        21789.24,
-        37433.13
-      ],
-      "highest_price": 0.0009293,
-      "data_stale": false
-    },
     "robinhood:0xbb28952f37eadec7459374413558666b5688a789": {
       "symbol": "NANA",
       "name": "Banana Cat",
@@ -105,10 +15,10 @@
       "entry_liquidity_usd": 109958.2,
       "entry_score": 99.99,
       "entry_time": "2026-12-22T11:32:52+00:00",
-      "last_updated_at": "2026-12-26T20:51:36+00:00",
-      "last_price_usd": 1.241e-06,
-      "last_liquidity_usd": 119314.78,
-      "estimated_fees_usd": 12.605097910238223,
+      "last_updated_at": "2026-12-27T00:43:58+00:00",
+      "last_price_usd": 1.154e-06,
+      "last_liquidity_usd": 115108.12,
+      "estimated_fees_usd": 12.926756038181658,
       "volume_history": [
         181939.47,
         165698.81,
@@ -127,7 +37,8 @@
         50369.15,
         37653.57,
         34217.36,
-        35490.2
+        35490.2,
+        37034.78
       ],
       "highest_price": 1.398e-06,
       "data_stale": false
@@ -144,14 +55,15 @@
       "entry_liquidity_usd": 100129.35,
       "entry_score": 117.79,
       "entry_time": "2026-12-26T09:53:56+00:00",
-      "last_updated_at": "2026-12-26T20:51:36+00:00",
-      "last_price_usd": 0.001065,
-      "last_liquidity_usd": 93893.88,
-      "estimated_fees_usd": 4.731063762526896,
+      "last_updated_at": "2026-12-27T00:43:58+00:00",
+      "last_price_usd": 0.001172,
+      "last_liquidity_usd": 98412.01,
+      "estimated_fees_usd": 6.233959557447104,
       "volume_history": [
         389202.14,
         309519.13,
-        282692.4
+        282692.4,
+        244349.53
       ],
       "highest_price": 0.001245,
       "data_stale": false
@@ -168,41 +80,19 @@
       "entry_liquidity_usd": 131158.31,
       "entry_score": 64.37,
       "entry_time": "2026-12-26T20:51:36+00:00",
-      "last_updated_at": "2026-12-26T20:51:36+00:00",
-      "last_price_usd": 1.606e-09,
-      "last_liquidity_usd": 131158.31,
-      "estimated_fees_usd": 0.0,
+      "last_updated_at": "2026-12-27T00:43:58+00:00",
+      "last_price_usd": 1.672e-09,
+      "last_liquidity_usd": 133922.37,
+      "estimated_fees_usd": 0.3688096711862181,
       "volume_history": [
-        96044.09
+        96044.09,
+        108626.31
       ],
-      "highest_price": 1.606e-09
+      "highest_price": 1.672e-09,
+      "data_stale": false
     }
   },
   "closed_trades": [
-    {
-      "closed_at": "2026-10-29T22:49:56+00:00",
-      "symbol": "BTC",
-      "chain": "solana",
-      "pair_address": "2tFYCTqYJ2pyrb7CeA824o2Ybq3jq7agvr3Qpv2uVDmL",
-      "invested_usd": 997.0,
-      "lp_value_usd": 1041.2563,
-      "estimated_fees_usd": 14.7545,
-      "net_proceeds_usd": 1047.7307,
-      "pnl_usd": 50.7307,
-      "reason": "GUARD: Likuiditas turun >40.0%"
-    },
-    {
-      "closed_at": "2026-10-30T01:05:56+00:00",
-      "symbol": "EXFIL",
-      "chain": "solana",
-      "pair_address": "2zPfdGd48k7B2U9yqZ4hJSPAPtoVU9uiEbFQYXEoeXkv",
-      "invested_usd": 997.0,
-      "lp_value_usd": 799.6901,
-      "estimated_fees_usd": 29.8818,
-      "net_proceeds_usd": 822.4241,
-      "pnl_usd": -174.5759,
-      "reason": "STOP LOSS: Harga turun >35.0%"
-    },
     {
       "closed_at": "2026-10-30T03:54:22+00:00",
       "symbol": "jeff",
@@ -1378,39 +1268,33 @@
       "net_proceeds_usd": 982.407,
       "pnl_usd": -14.593,
       "reason": "TIME EXIT: Ditahan >7 hari"
+    },
+    {
+      "closed_at": "2026-12-27T00:43:58+00:00",
+      "symbol": "QI",
+      "chain": "solana",
+      "pair_address": "cb4GFRgEitfu5qtxfRMiqzsaVPwgbD3HEor4cs2jFpn",
+      "invested_usd": 997.0,
+      "lp_value_usd": 1002.6799,
+      "estimated_fees_usd": 25.0807,
+      "net_proceeds_usd": 1019.6218,
+      "pnl_usd": 22.6218,
+      "reason": "TIME EXIT: Ditahan >7 hari"
+    },
+    {
+      "closed_at": "2026-12-27T00:43:58+00:00",
+      "symbol": "ODALL",
+      "chain": "solana",
+      "pair_address": "8MDKZJHMRtPwA5u1WfSkKpfquw7gVoZW4CWYECdZQeNb",
+      "invested_usd": 997.0,
+      "lp_value_usd": 900.9036,
+      "estimated_fees_usd": 26.3099,
+      "net_proceeds_usd": 919.5774,
+      "pnl_usd": -77.4226,
+      "reason": "TIME EXIT: Ditahan >7 hari"
     }
   ],
   "events": [
-    {
-      "time": "2026-11-21T03:12:28+00:00",
-      "type": "LP_CLOSE",
-      "message": "Closed ANTS: STOP LOSS: Harga turun >35.0%",
-      "closed_at": "2026-11-21T03:12:28+00:00",
-      "symbol": "ANTS",
-      "chain": "solana",
-      "pair_address": "AF5Cn9Mu1Y8Coh68xKBYpSjxXdk1LbNxgo76dPpRRoLB",
-      "invested_usd": 997.0,
-      "lp_value_usd": 802.5286,
-      "estimated_fees_usd": 170.0766,
-      "net_proceeds_usd": 964.7421,
-      "pnl_usd": -32.2579,
-      "reason": "STOP LOSS: Harga turun >35.0%"
-    },
-    {
-      "time": "2026-11-21T03:12:28+00:00",
-      "type": "LP_CLOSE",
-      "message": "Closed HOGE: STOP LOSS: Harga turun >35.0%",
-      "closed_at": "2026-11-21T03:12:28+00:00",
-      "symbol": "HOGE",
-      "chain": "solana",
-      "pair_address": "7CNC9gGegzEfFK8fLXiYUhdtMEeFPQZoND56U1Mxhnor",
-      "invested_usd": 997.0,
-      "lp_value_usd": 786.8165,
-      "estimated_fees_usd": 35.912,
-      "net_proceeds_usd": 815.6148,
-      "pnl_usd": -181.3852,
-      "reason": "STOP LOSS: Harga turun >35.0%"
-    },
     {
       "time": "2026-11-21T03:12:28+00:00",
       "type": "LP_OPEN",
@@ -2480,7 +2364,37 @@
       "message": "Opened LP RATS on bsc",
       "invested_usd": 997.0,
       "score": 64.37
+    },
+    {
+      "time": "2026-12-27T00:43:58+00:00",
+      "type": "LP_CLOSE",
+      "message": "Closed QI: TIME EXIT: Ditahan >7 hari",
+      "closed_at": "2026-12-27T00:43:58+00:00",
+      "symbol": "QI",
+      "chain": "solana",
+      "pair_address": "cb4GFRgEitfu5qtxfRMiqzsaVPwgbD3HEor4cs2jFpn",
+      "invested_usd": 997.0,
+      "lp_value_usd": 1002.6799,
+      "estimated_fees_usd": 25.0807,
+      "net_proceeds_usd": 1019.6218,
+      "pnl_usd": 22.6218,
+      "reason": "TIME EXIT: Ditahan >7 hari"
+    },
+    {
+      "time": "2026-12-27T00:43:58+00:00",
+      "type": "LP_CLOSE",
+      "message": "Closed ODALL: TIME EXIT: Ditahan >7 hari",
+      "closed_at": "2026-12-27T00:43:58+00:00",
+      "symbol": "ODALL",
+      "chain": "solana",
+      "pair_address": "8MDKZJHMRtPwA5u1WfSkKpfquw7gVoZW4CWYECdZQeNb",
+      "invested_usd": 997.0,
+      "lp_value_usd": 900.9036,
+      "estimated_fees_usd": 26.3099,
+      "net_proceeds_usd": 919.5774,
+      "pnl_usd": -77.4226,
+      "reason": "TIME EXIT: Ditahan >7 hari"
     }
   ],
-  "last_run_at": "2026-12-26T20:51:36+00:00"
+  "last_run_at": "2026-12-27T00:43:58+00:00"
 }
