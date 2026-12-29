@@ -1,20 +1,21 @@
 // DJIWA LABS - FASE 4: SWAP ORCA DEVNET (DRY-RUN DEFAULT)
-// Pool: 3KBZiL2g8C7tiJ32hTv5v3KM7aK9htpqTw4cTXz1HvPt (SOL / tokenB)
-// Wallet dibaca dari secret SOLANA_PRIVATE_KEY.
+// Utuh, minim error. Pool: SOL / tokenB.
 
-import { Connection, PublicKey, Keypair, Transaction, sendAndConfirmTransaction } from '@solana/web3.js';
-import { WhirlpoolContext, buildWhirlpoolClient, swapQuoteByInputToken, PDAUtil, TickUtil } from '@orca-so/whirlpools-sdk';
-import { getAssociatedTokenAddressSync, createAssociatedTokenAccountIdempotentInstruction, TOKEN_PROGRAM_ID } from '@solana/spl-token';
-import anchorPkg from '@coral-xyz/anchor';
-const { BN } = anchorPkg;
-import Decimal from 'decimal.js';
+import { Connection, PublicKey, Keypair, sendAndConfirmTransaction } from '@solana/web3.js';
+import {
+  WhirlpoolContext,
+  buildWhirlpoolClient,
+  swapQuoteByInputToken,
+  ORCA_WHIRLPOOL_PROGRAM_ID,
+} from '@orca-so/whirlpools-sdk';
+import { AnchorProvider, Wallet } from '@coral-xyz/anchor';
+import { Percentage } from '@orca-so/common-sdk';
+import { BN } from '@coral-xyz/anchor';
 import bs58 from 'bs58';
 
 const RPC_URL = process.env.SOLANA_RPC_URL || 'https://api.devnet.solana.com';
-const SWAP_MODE = process.env.SWAP_MODE || 'dry-run'; // dry-run | execute
+const SWAP_MODE = process.env.SWAP_MODE || 'dry-run';
 const POOL_ID = '3KBZiL2g8C7tiJ32hTv5v3KM7aK9htpqTw4cTXz1HvPt';
-
-// Amount SOL yang mau di-swap (dalam SOL, bukan lamports)
 const AMOUNT_SOL = Number(process.env.MAX_SWAP_AMOUNT_SOL || '0.001');
 const SLIPPAGE_BPS = Number(process.env.SLIPPAGE_BPS || '100');
 
@@ -56,16 +57,13 @@ async function main() {
 
   const connection = new Connection(RPC_URL, 'confirmed');
   const keypair = loadKeypairFromEnv();
-  const wallet = keypair.publicKey;
-  console.log('Wallet public key:', wallet.toBase58());
+  const wallet = new Wallet(keypair);
+  console.log('Wallet public key:', keypair.publicKey.toBase58());
 
-  const ctx = WhirlpoolContext.from(connection, {
-    publicKey: wallet,
-    signTransaction: async (tx) => { tx.sign(keypair); return tx; },
-    signAllTransactions: async (txs) => txs.map((tx) => { tx.sign(keypair); return tx; }),
-  }, new PublicKey('whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc'));
-
+  const provider = new AnchorProvider(connection, wallet, {});
+  const ctx = WhirlpoolContext.from(connection, wallet, ORCA_WHIRLPOOL_PROGRAM_ID);
   const client = buildWhirlpoolClient(ctx);
+
   const poolPubkey = new PublicKey(POOL_ID);
   const pool = await client.getPool(poolPubkey);
 
@@ -73,18 +71,16 @@ async function main() {
   console.log('Pool tokenMintB:', pool.getTokenMintB().toBase58());
   console.log('Pool tickSpacing:', pool.getTickSpacing());
 
-  // SOL sebagai token input (wrapped SOL mint)
   const SOL_MINT = new PublicKey('So11111111111111111111111111111111111111112');
   const amountIn = new BN(Math.floor(AMOUNT_SOL * 1e9));
-
-  const slippage = new Decimal(SLIPPAGE_BPS / 10000);
+  const slippage = Percentage.fromFraction(SLIPPAGE_BPS, 10000);
 
   const quote = await swapQuoteByInputToken(
     pool,
     SOL_MINT,
     amountIn,
     slippage,
-    ctx.program.programId,
+    ORCA_WHIRLPOOL_PROGRAM_ID,
     ctx.fetcher,
     ctx.getTokenAccount
   );
@@ -96,23 +92,18 @@ async function main() {
     amountOut: quote.tokenAmountOut.amount.toString(),
     otherAmountThreshold: quote.otherAmountThreshold.toString(),
     sqrtPriceLimit: quote.sqrtPriceLimit.toString(),
-    priceImpactPct: quote.priceImpactPercentage?.toString?.() || null,
   }, null, 2));
 
-  // Build swap instructions
   const txBuilder = await pool.swap(quote);
   const txs = txBuilder.build();
-
   console.log('Swap tx built. jumlah tx:', txs.length);
 
   if (SWAP_MODE === 'dry-run') {
     console.log('DRY-RUN: tx dibangun tapi TIDAK dikirim.');
-    // Preview instruction count
     console.log('Preview instruction count:', txs[0].instructions.length);
     return;
   }
 
-  // Execute
   for (let i = 0; i < txs.length; i++) {
     const tx = txs[i];
     const sig = await sendAndConfirmTransaction(connection, tx, [keypair], { commitment: 'confirmed' });
