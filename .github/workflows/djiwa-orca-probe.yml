@@ -20,11 +20,12 @@ jobs:
       - name: Install deps
         run: |
           npm init -y
-          npm install @solana/web3.js @orca-so/whirlpools-sdk
+          npm install @solana/web3.js @orca-so/whirlpools-sdk @solana/spl-token bs58
 
       - name: Run Orca Devnet probe (read-only)
         env:
           SOLANA_RPC_URL: ${{ secrets.SOLANA_RPC_URL }}
+          SOLANA_PRIVATE_KEY: ${{ secrets.SOLANA_PRIVATE_KEY }}
           SOLANA_NETWORK: devnet
         run: |
           node web3_devnet/probe_orca_devnet.mjs
