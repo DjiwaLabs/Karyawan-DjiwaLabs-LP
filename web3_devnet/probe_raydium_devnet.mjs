@@ -1,10 +1,13 @@
-// DJIWA LABS - FASE 4: INSPECT DETAIL POOL RAYDIUM DEVNET (READ-ONLY)
-// Tujuan: lihat struktur lengkap 1 AMM pool + 2 CPMM pool.
+// DJIWA LABS - FASE 4: INSPECT SATU POOL VIA RPC (READ-ONLY)
+// Tujuan: lihat isi akun pool (mintA/mintB asli) langsung dari RPC.
 
-import { Connection } from '@solana/web3.js';
+import { Connection, PublicKey } from '@solana/web3.js';
 import { Raydium } from '@raydium-io/raydium-sdk-v2';
 
 const RPC_URL = process.env.SOLANA_RPC_URL || 'https://api.devnet.solana.com';
+
+// Pool ID dari log sebelumnya (CPMM sample index 0)
+const POOL_ID = '14ZLUQR2K7vBcc9FJsuHyBv1eTxXpfRMBrR6pwHApqm4';
 
 function safeStringify(obj) {
   try {
@@ -19,8 +22,9 @@ function safeStringify(obj) {
 }
 
 async function main() {
-  console.log('=== DJIWA RAYDIUM DEVNET POOL INSPECT (READ-ONLY) ===');
+  console.log('=== DJIWA RAYDIUM DEVNET SINGLE POOL INSPECT (READ-ONLY) ===');
   console.log('RPC:', RPC_URL);
+  console.log('POOL_ID:', POOL_ID);
 
   const connection = new Connection(RPC_URL, 'confirmed');
 
@@ -34,42 +38,34 @@ async function main() {
 
   console.log('Raydium SDK loaded. cluster=devnet');
 
-  let info = null;
+  // 1) Coba ambil detail pool via SDK (getRpcPoolInfos)
   try {
-    info = await raydium.tradeV2.fetchRoutePoolBasicInfo();
+    const poolPubkey = new PublicKey(POOL_ID);
+    const poolInfos = await raydium.cpmm.getRpcPoolInfos([poolPubkey]);
+    console.log('--- cpmm.getRpcPoolInfos ---');
+    console.log(safeStringify(poolInfos));
   } catch (err) {
-    console.log('WARNING: fetchRoutePoolBasicInfo gagal:', err?.message || err);
-    process.exit(1);
+    console.log('WARNING cpmm.getRpcPoolInfos gagal:', err?.message || err);
   }
 
-  const ammPools = info?.ammPools || [];
-  const cpmmPools = info?.cpmmPools || [];
-  const clmmPools = info?.clmmPools || [];
-
-  console.log(`ammPools: ${ammPools.length}, cpmmPools: ${cpmmPools.length}, clmmPools: ${clmmPools.length}`);
-
-  console.log('--- AMM POOL SAMPLE (index 0) ---');
-  if (ammPools.length > 0) {
-    console.log(safeStringify(ammPools[0]));
-  } else {
-    console.log('(kosong)');
+  // 2) Fetch raw account data dari RPC
+  try {
+    const poolPubkey = new PublicKey(POOL_ID);
+    const accountInfo = await connection.getAccountInfo(poolPubkey);
+    if (!accountInfo) {
+      console.log('INFO: Account pool tidak ditemukan di RPC.');
+    } else {
+      console.log('--- RAW ACCOUNT INFO ---');
+      console.log('owner:', accountInfo.owner.toBase58());
+      console.log('dataLength:', accountInfo.data.length);
+      console.log('lamports:', accountInfo.lamports);
+      console.log('dataHex (first 256 bytes):', accountInfo.data.subarray(0, 256).toString('hex'));
+    }
+  } catch (err) {
+    console.log('WARNING getAccountInfo gagal:', err?.message || err);
   }
 
-  console.log('--- CPMM POOL SAMPLE (index 0) ---');
-  if (cpmmPools.length > 0) {
-    console.log(safeStringify(cpmmPools[0]));
-  } else {
-    console.log('(kosong)');
-  }
-
-  console.log('--- CPMM POOL SAMPLE (index 1) ---');
-  if (cpmmPools.length > 1) {
-    console.log(safeStringify(cpmmPools[1]));
-  } else {
-    console.log('(kosong)');
-  }
-
-  console.log('=== INSPECT SELESAI (READ-ONLY) ===');
+  console.log('=== SINGLE POOL INSPECT SELESAI (READ-ONLY) ===');
 }
 
 main().catch((err) => {
