@@ -1,5 +1,5 @@
-// DJIWA LABS - FASE 4: PROBE RAW POOL RAYDIUM DEVNET (READ-ONLY)
-// Tujuan: dump struktur mentah hasil fetchRoutePoolBasicInfo untuk melihat field asli.
+// DJIWA LABS - FASE 4: INSPECT DETAIL POOL RAYDIUM DEVNET (READ-ONLY)
+// Tujuan: lihat struktur lengkap 1 AMM pool + 2 CPMM pool.
 
 import { Connection } from '@solana/web3.js';
 import { Raydium } from '@raydium-io/raydium-sdk-v2';
@@ -12,14 +12,14 @@ function safeStringify(obj) {
       if (typeof value === 'bigint') return value.toString();
       if (value && typeof value === 'object' && value._bn) return value.toString();
       return value;
-    });
+    }, 2);
   } catch (e) {
     return `[unserializable: ${e?.message || e}]`;
   }
 }
 
 async function main() {
-  console.log('=== DJIWA RAYDIUM DEVNET RAW PROBE (READ-ONLY) ===');
+  console.log('=== DJIWA RAYDIUM DEVNET POOL INSPECT (READ-ONLY) ===');
   console.log('RPC:', RPC_URL);
 
   const connection = new Connection(RPC_URL, 'confirmed');
@@ -34,36 +34,45 @@ async function main() {
 
   console.log('Raydium SDK loaded. cluster=devnet');
 
-  let poolInfoRaw = null;
+  let info = null;
   try {
-    poolInfoRaw = await raydium.tradeV2.fetchRoutePoolBasicInfo();
-    console.log('fetchRoutePoolBasicInfo returned type:', typeof poolInfoRaw);
-    console.log('Is Array:', Array.isArray(poolInfoRaw));
-    console.log('Keys:', poolInfoRaw && typeof poolInfoRaw === 'object' ? Object.keys(poolInfoRaw) : null);
+    info = await raydium.tradeV2.fetchRoutePoolBasicInfo();
   } catch (err) {
     console.log('WARNING: fetchRoutePoolBasicInfo gagal:', err?.message || err);
+    process.exit(1);
   }
 
-  if (poolInfoRaw) {
-    const entries = Array.isArray(poolInfoRaw)
-      ? poolInfoRaw.map((v, i) => [String(i), v])
-      : Object.entries(poolInfoRaw);
+  const ammPools = info?.ammPools || [];
+  const cpmmPools = info?.cpmmPools || [];
+  const clmmPools = info?.clmmPools || [];
 
-    console.log(`Total entries: ${entries.length}`);
+  console.log(`ammPools: ${ammPools.length}, cpmmPools: ${cpmmPools.length}, clmmPools: ${clmmPools.length}`);
 
-    entries.slice(0, 10).forEach(([k, v], idx) => {
-      console.log(`--- ENTRY ${idx + 1} key=${k} ---`);
-      console.log('type:', typeof v);
-      console.log('constructor:', v?.constructor?.name);
-      console.log('ownKeys:', v && typeof v === 'object' ? Object.keys(v) : null);
-      console.log('raw:', safeStringify(v));
-    });
+  console.log('--- AMM POOL SAMPLE (index 0) ---');
+  if (ammPools.length > 0) {
+    console.log(safeStringify(ammPools[0]));
+  } else {
+    console.log('(kosong)');
   }
 
-  console.log('=== RAW PROBE SELESAI (READ-ONLY) ===');
+  console.log('--- CPMM POOL SAMPLE (index 0) ---');
+  if (cpmmPools.length > 0) {
+    console.log(safeStringify(cpmmPools[0]));
+  } else {
+    console.log('(kosong)');
+  }
+
+  console.log('--- CPMM POOL SAMPLE (index 1) ---');
+  if (cpmmPools.length > 1) {
+    console.log(safeStringify(cpmmPools[1]));
+  } else {
+    console.log('(kosong)');
+  }
+
+  console.log('=== INSPECT SELESAI (READ-ONLY) ===');
 }
 
 main().catch((err) => {
-  console.error('ERROR PROBE:', err);
+  console.error('ERROR INSPECT:', err);
   process.exit(1);
 });
