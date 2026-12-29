@@ -1,0 +1,30 @@
+name: DJIWA Raydium Devnet Probe
+
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Raydium SDK v2
+        run: |
+          npm init -y
+          npm install @solana/web3.js @raydium-io/raydium-sdk-v2
+
+      - name: Run Raydium Devnet probe (read-only)
+        env:
+          SOLANA_RPC_URL: ${{ secrets.SOLANA_RPC_URL }}
+          SOLANA_NETWORK: devnet
+        run: |
+          node web3_devnet/probe_raydium_devnet.mjs
