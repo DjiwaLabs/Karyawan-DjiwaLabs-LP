@@ -1,17 +1,44 @@
 // DJIWA LABS - FASE 4: PROBE VAULT & DOMPET ORCA DEVNET (READ-ONLY)
-// Cek saldo vault A/B pool dan saldo dompet kita.
+// Wallet dibaca dari secret SOLANA_PRIVATE_KEY, bukan hardcode.
 
-import { Connection, PublicKey } from '@solana/web3.js';
+import { Connection, PublicKey, Keypair } from '@solana/web3.js';
 import { ParsableWhirlpool } from '@orca-so/whirlpools-sdk';
 import { getAssociatedTokenAddressSync, unpackAccount } from '@solana/spl-token';
-import { TOKEN_PROGRAM_ID } from '@solana/spl-token';
+import bs58 from 'bs58';
 
 const RPC_URL = process.env.SOLANA_RPC_URL || 'https://api.devnet.solana.com';
 const ORCA_DEVNET_POOL_ID = '3KBZiL2g8C7tiJ32hTv5v3KM7aK9htpqTw4cTXz1HvPt';
 
-// Ambil wallet pubkey dari secret private key? Tidak — kita baca alamat publik yang sudah diketahui.
-// Alamat dompet devnet kita:
-const OUR_WALLET = 'DW95DL5LQa9WrFeMtr8uCjFCLADprPAjCehQ9bSgtk3W';
+function loadKeypairFromEnv() {
+  const raw = (process.env.SOLANA_PRIVATE_KEY || '').trim();
+  if (!raw) throw new Error('SOLANA_PRIVATE_KEY kosong.');
+
+  // 1) JSON array
+  try {
+    const arr = JSON.parse(raw);
+    if (Array.isArray(arr) && arr.length === 64) {
+      return Keypair.fromSecretKey(Uint8Array.from(arr));
+    }
+  } catch {}
+
+  // 2) Base58
+  try {
+    const decoded = bs58.decode(raw);
+    if (decoded.length === 64) {
+      return Keypair.fromSecretKey(decoded);
+    }
+  } catch {}
+
+  // 3) Base64
+  try {
+    const buf = Buffer.from(raw, 'base64');
+    if (buf.length === 64) {
+      return Keypair.fromSecretKey(new Uint8Array(buf));
+    }
+  } catch {}
+
+  throw new Error('Format SOLANA_PRIVATE_KEY tidak dikenali.');
+}
 
 async function main() {
   console.log('=== DJIWA ORCA DEVNET VAULT PROBE (READ-ONLY) ===');
@@ -35,12 +62,15 @@ async function main() {
   console.log('vaultA:', vaultA);
   console.log('vaultB:', vaultB);
 
-  // Cek saldo SOL dompet kita
-  const walletPubkey = new PublicKey(OUR_WALLET);
+  // Load wallet dari secret
+  const keypair = loadKeypairFromEnv();
+  const walletPubkey = keypair.publicKey;
+  console.log('Wallet public key (from secret):', walletPubkey.toBase58());
+
   const solBalance = await connection.getBalance(walletPubkey);
   console.log(`Wallet SOL balance: ${solBalance / 1e9} SOL`);
 
-  // Cek saldo token di vault A dan B (raw token account)
+  // Cek saldo token di vault A dan B
   for (const [label, vaultAddr] of [['vaultA', vaultA], ['vaultB', vaultB]]) {
     try {
       const vPubkey = new PublicKey(vaultAddr);
