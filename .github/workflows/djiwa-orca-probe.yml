@@ -1,0 +1,30 @@
+name: DJIWA Orca Devnet Probe
+
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install deps
+        run: |
+          npm init -y
+          npm install @solana/web3.js @orca-so/whirlpools-sdk
+
+      - name: Run Orca Devnet probe (read-only)
+        env:
+          SOLANA_RPC_URL: ${{ secrets.SOLANA_RPC_URL }}
+          SOLANA_NETWORK: devnet
+        run: |
+          node web3_devnet/probe_orca_devnet.mjs
