@@ -1,0 +1,43 @@
+name: DJIWA Orca Devnet Swap
+
+on:
+  workflow_dispatch:
+    inputs:
+      swap_mode:
+        description: 'dry-run atau execute'
+        required: true
+        default: 'dry-run'
+        type: choice
+        options:
+          - dry-run
+          - execute
+
+jobs:
+  orca-swap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install deps
+        run: |
+          npm init -y
+          npm install @solana/web3.js @solana/spl-token @orca-so/whirlpools-sdk @coral-xyz/anchor decimal.js bs58
+
+      - name: Run Orca devnet swap
+        env:
+          SOLANA_RPC_URL: ${{ secrets.SOLANA_RPC_URL }}
+          SOLANA_PRIVATE_KEY: ${{ secrets.SOLANA_PRIVATE_KEY }}
+          SOLANA_NETWORK: devnet
+          SWAP_MODE: ${{ github.event.inputs.swap_mode }}
+          MAX_SWAP_AMOUNT_SOL: "0.001"
+          SLIPPAGE_BPS: "100"
+        run: |
+          node web3_devnet/swap_orca_devnet.mjs
