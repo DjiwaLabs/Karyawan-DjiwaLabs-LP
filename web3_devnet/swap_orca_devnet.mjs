@@ -5,7 +5,8 @@
 import { Connection, PublicKey, Keypair, Transaction, sendAndConfirmTransaction } from '@solana/web3.js';
 import { WhirlpoolContext, buildWhirlpoolClient, swapQuoteByInputToken, PDAUtil, TickUtil } from '@orca-so/whirlpools-sdk';
 import { getAssociatedTokenAddressSync, createAssociatedTokenAccountIdempotentInstruction, TOKEN_PROGRAM_ID } from '@solana/spl-token';
-import { BN } from '@coral-xyz/anchor';
+import anchorPkg from '@coral-xyz/anchor';
+const { BN } = anchorPkg;
 import Decimal from 'decimal.js';
 import bs58 from 'bs58';
 
