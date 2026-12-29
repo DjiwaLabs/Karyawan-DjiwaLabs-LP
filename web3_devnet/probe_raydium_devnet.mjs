@@ -1,14 +1,25 @@
-// DJIWA LABS - FASE 4: PROBE DETAIL POOL RAYDIUM DEVNET (READ-ONLY)
-// Tujuan: tampilkan detail semua pool devnet yang terdeteksi.
-// Tidak build tx, tidak swap, tidak kirim apa pun.
+// DJIWA LABS - FASE 4: PROBE RAW POOL RAYDIUM DEVNET (READ-ONLY)
+// Tujuan: dump struktur mentah hasil fetchRoutePoolBasicInfo untuk melihat field asli.
 
 import { Connection } from '@solana/web3.js';
 import { Raydium } from '@raydium-io/raydium-sdk-v2';
 
 const RPC_URL = process.env.SOLANA_RPC_URL || 'https://api.devnet.solana.com';
 
+function safeStringify(obj) {
+  try {
+    return JSON.stringify(obj, (key, value) => {
+      if (typeof value === 'bigint') return value.toString();
+      if (value && typeof value === 'object' && value._bn) return value.toString();
+      return value;
+    });
+  } catch (e) {
+    return `[unserializable: ${e?.message || e}]`;
+  }
+}
+
 async function main() {
-  console.log('=== DJIWA RAYDIUM DEVNET POOL DETAIL PROBE (READ-ONLY) ===');
+  console.log('=== DJIWA RAYDIUM DEVNET RAW PROBE (READ-ONLY) ===');
   console.log('RPC:', RPC_URL);
 
   const connection = new Connection(RPC_URL, 'confirmed');
@@ -23,40 +34,33 @@ async function main() {
 
   console.log('Raydium SDK loaded. cluster=devnet');
 
-  let pools = [];
+  let poolInfoRaw = null;
   try {
-    const poolInfo = await raydium.tradeV2.fetchRoutePoolBasicInfo();
-    pools = Object.values(poolInfo || {});
-    console.log(`Total pool terdeteksi di devnet: ${pools.length}`);
+    poolInfoRaw = await raydium.tradeV2.fetchRoutePoolBasicInfo();
+    console.log('fetchRoutePoolBasicInfo returned type:', typeof poolInfoRaw);
+    console.log('Is Array:', Array.isArray(poolInfoRaw));
+    console.log('Keys:', poolInfoRaw && typeof poolInfoRaw === 'object' ? Object.keys(poolInfoRaw) : null);
   } catch (err) {
     console.log('WARNING: fetchRoutePoolBasicInfo gagal:', err?.message || err);
   }
 
-  if (pools.length === 0) {
-    console.log('INFO: Tidak ada pool yang terdeteksi via tradeV2.');
+  if (poolInfoRaw) {
+    const entries = Array.isArray(poolInfoRaw)
+      ? poolInfoRaw.map((v, i) => [String(i), v])
+      : Object.entries(poolInfoRaw);
+
+    console.log(`Total entries: ${entries.length}`);
+
+    entries.slice(0, 10).forEach(([k, v], idx) => {
+      console.log(`--- ENTRY ${idx + 1} key=${k} ---`);
+      console.log('type:', typeof v);
+      console.log('constructor:', v?.constructor?.name);
+      console.log('ownKeys:', v && typeof v === 'object' ? Object.keys(v) : null);
+      console.log('raw:', safeStringify(v));
+    });
   }
 
-  pools.forEach((p, idx) => {
-    try {
-      const detail = {
-        index: idx + 1,
-        id: p.id || p.poolId || p.ammId || null,
-        type: p.type || p.poolType || null,
-        programId: p.programId || null,
-        mintA: p.mintA?.address || p.mintA || null,
-        mintB: p.mintB?.address || p.mintB || null,
-        symbolA: p.mintA?.symbol || p.symbolA || null,
-        symbolB: p.mintB?.symbol || p.symbolB || null,
-        decimalsA: p.mintA?.decimals ?? null,
-        decimalsB: p.mintB?.decimals ?? null,
-      };
-      console.log('POOL:', JSON.stringify(detail));
-    } catch (e) {
-      console.log('POOL parse error at index', idx, e?.message || e);
-    }
-  });
-
-  console.log('=== PROBE DETAIL SELESAI (READ-ONLY) ===');
+  console.log('=== RAW PROBE SELESAI (READ-ONLY) ===');
 }
 
 main().catch((err) => {
