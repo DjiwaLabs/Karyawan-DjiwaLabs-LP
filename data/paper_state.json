@@ -1,53 +1,8 @@
 {
   "version": 1,
   "starting_cash_usd": 10000.0,
-  "cash_usd": 16403.38090023465,
+  "cash_usd": 17358.82562778141,
   "positions": {
-    "robinhood:0xbb28952f37eadec7459374413558666b5688a789": {
-      "symbol": "NANA",
-      "name": "Banana Cat",
-      "chain": "robinhood",
-      "dex": "uniswap",
-      "pair_address": "0xbB28952f37EADeC7459374413558666B5688A789",
-      "pair_url": "https://dexscreener.com/robinhood/0xbb28952f37eadec7459374413558666b5688a789",
-      "invested_usd": 997.0,
-      "entry_price": 1.142e-06,
-      "entry_liquidity_usd": 109958.2,
-      "entry_score": 99.99,
-      "entry_time": "2026-12-22T11:32:52+00:00",
-      "last_updated_at": "2026-12-29T09:30:28+00:00",
-      "last_price_usd": 1.145e-06,
-      "last_liquidity_usd": 114376.68,
-      "estimated_fees_usd": 17.224399170700384,
-      "volume_history": [
-        117667.46,
-        70387.65,
-        68888.0,
-        85845.91,
-        92058.71,
-        92529.36,
-        79134.78,
-        50499.25,
-        46027.5,
-        46619.55,
-        46199.08,
-        50369.15,
-        37653.57,
-        34217.36,
-        35490.2,
-        37034.78,
-        48287.41,
-        53422.0,
-        65027.55,
-        60450.14,
-        51827.97,
-        67347.07,
-        77127.66,
-        50482.29
-      ],
-      "highest_price": 1.398e-06,
-      "data_stale": false
-    },
     "bsc:0xc87f80ffd7847c0e4f4aca38c6810608fe5a2461": {
       "symbol": "RATS",
       "name": "RATS",
@@ -60,10 +15,10 @@
       "entry_liquidity_usd": 131158.31,
       "entry_score": 64.37,
       "entry_time": "2026-12-26T20:51:36+00:00",
-      "last_updated_at": "2026-12-29T09:30:28+00:00",
-      "last_price_usd": 1.609e-09,
-      "last_liquidity_usd": 131151.85,
-      "estimated_fees_usd": 5.308176915098415,
+      "last_updated_at": "2026-12-29T17:58:13+00:00",
+      "last_price_usd": 1.642e-09,
+      "last_liquidity_usd": 131687.5,
+      "estimated_fees_usd": 5.967695074526473,
       "volume_history": [
         96044.09,
         108626.31,
@@ -74,7 +29,8 @@
         60344.81,
         47659.96,
         28207.46,
-        70577.22
+        70577.22,
+        101994.73
       ],
       "highest_price": 1.806e-09,
       "data_stale": false
@@ -91,10 +47,10 @@
       "entry_liquidity_usd": 70618.7,
       "entry_score": 112.4,
       "entry_time": "2026-12-27T14:31:41+00:00",
-      "last_updated_at": "2026-12-29T09:30:28+00:00",
-      "last_price_usd": 0.000794,
-      "last_liquidity_usd": 61799.16,
-      "estimated_fees_usd": 22.563432543971484,
+      "last_updated_at": "2026-12-29T17:58:13+00:00",
+      "last_price_usd": 0.0008493,
+      "last_liquidity_usd": 63637.43,
+      "estimated_fees_usd": 26.480045080085933,
       "volume_history": [
         269136.87,
         260950.43,
@@ -102,7 +58,8 @@
         269007.76,
         220313.23,
         216356.37,
-        238953.05
+        238953.05,
+        154355.29
       ],
       "highest_price": 0.001046,
       "data_stale": false
@@ -119,10 +76,10 @@
       "entry_liquidity_usd": 50421.19,
       "entry_score": 111.32,
       "entry_time": "2026-12-27T14:31:41+00:00",
-      "last_updated_at": "2026-12-29T09:30:28+00:00",
-      "last_price_usd": 0.007062,
-      "last_liquidity_usd": 46627.52,
-      "estimated_fees_usd": 16.499362524554506,
+      "last_updated_at": "2026-12-29T17:58:13+00:00",
+      "last_price_usd": 0.006718,
+      "last_liquidity_usd": 45674.48,
+      "estimated_fees_usd": 19.867652241153163,
       "volume_history": [
         152625.09,
         192906.64,
@@ -130,7 +87,8 @@
         135086.11,
         112874.92,
         134058.23,
-        132243.64
+        132243.64,
+        108838.72
       ],
       "highest_price": 0.009047,
       "data_stale": false
@@ -147,29 +105,19 @@
       "entry_liquidity_usd": 85793.23,
       "entry_score": 118.83,
       "entry_time": "2026-12-29T09:30:28+00:00",
-      "last_updated_at": "2026-12-29T09:30:28+00:00",
-      "last_price_usd": 0.0008729,
-      "last_liquidity_usd": 85793.23,
-      "estimated_fees_usd": 0.0,
+      "last_updated_at": "2026-12-29T17:58:13+00:00",
+      "last_price_usd": 0.000735,
+      "last_liquidity_usd": 78325.05,
+      "estimated_fees_usd": 2.8052537826380717,
       "volume_history": [
-        238684.31
+        238684.31,
+        177985.29
       ],
-      "highest_price": 0.0008729
+      "highest_price": 0.0008729,
+      "data_stale": false
     }
   },
   "closed_trades": [
-    {
-      "closed_at": "2026-10-30T21:45:11+00:00",
-      "symbol": "BTC",
-      "chain": "solana",
-      "pair_address": "2tFYCTqYJ2pyrb7CeA824o2Ybq3jq7agvr3Qpv2uVDmL",
-      "invested_usd": 997.0,
-      "lp_value_usd": 1317.6159,
-      "estimated_fees_usd": 10.4179,
-      "net_proceeds_usd": 1318.3936,
-      "pnl_usd": 321.3936,
-      "reason": "TAKE PROFIT: Harga naik >50.0%"
-    },
     {
       "closed_at": "2026-10-31T10:43:39+00:00",
       "symbol": "DESSA",
@@ -1357,24 +1305,21 @@
       "net_proceeds_usd": 767.8399,
       "pnl_usd": -229.1601,
       "reason": "STOP LOSS: Harga turun >35.0%"
+    },
+    {
+      "closed_at": "2026-12-29T17:58:13+00:00",
+      "symbol": "NANA",
+      "chain": "robinhood",
+      "pair_address": "0xbB28952f37EADeC7459374413558666B5688A789",
+      "invested_usd": 997.0,
+      "lp_value_usd": 945.4691,
+      "estimated_fees_usd": 17.792,
+      "net_proceeds_usd": 955.4447,
+      "pnl_usd": -41.5553,
+      "reason": "TIME EXIT: Ditahan >7 hari"
     }
   ],
   "events": [
-    {
-      "time": "2026-11-23T08:59:53+00:00",
-      "type": "LP_CLOSE",
-      "message": "Closed DESSA: TRAILING STOP: Turun 49.6% dari puncak",
-      "closed_at": "2026-11-23T08:59:53+00:00",
-      "symbol": "DESSA",
-      "chain": "solana",
-      "pair_address": "DEXTCER4k9dwbxTMU8zNVVwGevVmvHMB183pF2xxZwvH",
-      "invested_usd": 997.0,
-      "lp_value_usd": 825.856,
-      "estimated_fees_usd": 22.2303,
-      "net_proceeds_usd": 840.8459,
-      "pnl_usd": -156.1541,
-      "reason": "TRAILING STOP: Turun 49.6% dari puncak"
-    },
     {
       "time": "2026-11-23T08:59:53+00:00",
       "type": "LP_OPEN",
@@ -2459,7 +2404,22 @@
       "message": "Opened LP Imagine on solana",
       "invested_usd": 997.0,
       "score": 118.83
+    },
+    {
+      "time": "2026-12-29T17:58:13+00:00",
+      "type": "LP_CLOSE",
+      "message": "Closed NANA: TIME EXIT: Ditahan >7 hari",
+      "closed_at": "2026-12-29T17:58:13+00:00",
+      "symbol": "NANA",
+      "chain": "robinhood",
+      "pair_address": "0xbB28952f37EADeC7459374413558666B5688A789",
+      "invested_usd": 997.0,
+      "lp_value_usd": 945.4691,
+      "estimated_fees_usd": 17.792,
+      "net_proceeds_usd": 955.4447,
+      "pnl_usd": -41.5553,
+      "reason": "TIME EXIT: Ditahan >7 hari"
     }
   ],
-  "last_run_at": "2026-12-29T09:30:28+00:00"
+  "last_run_at": "2026-12-29T17:58:13+00:00"
 }
