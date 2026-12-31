@@ -1,7 +1,7 @@
 {
   "version": 1,
   "starting_cash_usd": 10000.0,
-  "cash_usd": 16821.367486515366,
+  "cash_usd": 16898.525205803482,
   "positions": {
     "bsc:0xc87f80ffd7847c0e4f4aca38c6810608fe5a2461": {
       "symbol": "RATS",
@@ -15,10 +15,10 @@
       "entry_liquidity_usd": 131158.31,
       "entry_score": 64.37,
       "entry_time": "2026-12-26T20:51:36+00:00",
-      "last_updated_at": "2026-12-30T21:20:31+00:00",
-      "last_price_usd": 1.339e-09,
-      "last_liquidity_usd": 118712.86,
-      "estimated_fees_usd": 8.319035753461169,
+      "last_updated_at": "2026-12-31T02:39:33+00:00",
+      "last_price_usd": 1.364e-09,
+      "last_liquidity_usd": 121899.38,
+      "estimated_fees_usd": 8.771542124458016,
       "volume_history": [
         96044.09,
         108626.31,
@@ -34,7 +34,8 @@
         111801.34,
         112311.99,
         76678.84,
-        62934.45
+        62934.45,
+        62223.22
       ],
       "highest_price": 1.806e-09,
       "data_stale": false
@@ -51,10 +52,10 @@
       "entry_liquidity_usd": 70618.7,
       "entry_score": 112.4,
       "entry_time": "2026-12-27T14:31:41+00:00",
-      "last_updated_at": "2026-12-30T21:20:31+00:00",
-      "last_price_usd": 0.001391,
-      "last_liquidity_usd": 81777.76,
-      "estimated_fees_usd": 35.85870785065124,
+      "last_updated_at": "2026-12-31T02:39:33+00:00",
+      "last_price_usd": 0.00136,
+      "last_liquidity_usd": 82530.43,
+      "estimated_fees_usd": 37.391249146916856,
       "volume_history": [
         269136.87,
         260950.43,
@@ -67,7 +68,8 @@
         153448.3,
         102611.85,
         110194.26,
-        113978.45
+        113978.45,
+        110346.87
       ],
       "highest_price": 0.001412,
       "data_stale": false
@@ -84,10 +86,10 @@
       "entry_liquidity_usd": 50421.19,
       "entry_score": 111.32,
       "entry_time": "2026-12-27T14:31:41+00:00",
-      "last_updated_at": "2026-12-30T21:20:31+00:00",
-      "last_price_usd": 0.006746,
-      "last_liquidity_usd": 74418.94,
-      "estimated_fees_usd": 26.324930447471537,
+      "last_updated_at": "2026-12-31T02:39:33+00:00",
+      "last_price_usd": 0.006573,
+      "last_liquidity_usd": 44835.26,
+      "estimated_fees_usd": 27.916587791945666,
       "volume_history": [
         152625.09,
         192906.64,
@@ -100,33 +102,10 @@
         50869.01,
         54799.51,
         44164.92,
-        37591.37
+        37591.37,
+        45518.71
       ],
       "highest_price": 0.009047,
-      "data_stale": false
-    },
-    "solana:4uuzpgttnksnd8cwad3wxsxpcppxckvoywykhldfmon1": {
-      "symbol": "Imagine",
-      "name": "Imagine Game Studio",
-      "chain": "solana",
-      "dex": "pumpswap",
-      "pair_address": "4uUZpgTTnksnD8cwAD3wxsxPcPpxcKvoYwyKHLDfmon1",
-      "pair_url": "https://dexscreener.com/solana/4uuzpgttnksnd8cwad3wxsxpcppxckvoywykhldfmon1",
-      "invested_usd": 997.0,
-      "entry_price": 0.001887,
-      "entry_liquidity_usd": 128768.94,
-      "entry_score": 117.53,
-      "entry_time": "2026-12-30T06:18:08+00:00",
-      "last_updated_at": "2026-12-30T21:20:31+00:00",
-      "last_price_usd": 0.002492,
-      "last_liquidity_usd": 147244.29,
-      "estimated_fees_usd": 10.141622227293139,
-      "volume_history": [
-        708745.59,
-        756839.7,
-        829756.37
-      ],
-      "highest_price": 0.002492,
       "data_stale": false
     },
     "solana:b4cp45pgifvm5faxfh6aev8qz3eunqnqgbw7kuc7mhnb": {
@@ -141,31 +120,41 @@
       "entry_liquidity_usd": 212495.49,
       "entry_score": 49.45,
       "entry_time": "2026-12-30T15:05:04+00:00",
-      "last_updated_at": "2026-12-30T21:20:31+00:00",
-      "last_price_usd": 0.004084,
-      "last_liquidity_usd": 235488.62,
-      "estimated_fees_usd": 0.23880478318070117,
+      "last_updated_at": "2026-12-31T02:39:33+00:00",
+      "last_price_usd": 0.003746,
+      "last_liquidity_usd": 225457.79,
+      "estimated_fees_usd": 0.46699219425433425,
       "volume_history": [
         57459.6,
-        86762.16
+        86762.16,
+        88677.82
       ],
       "highest_price": 0.004084,
       "data_stale": false
+    },
+    "solana:4uuzpgttnksnd8cwad3wxsxpcppxckvoywykhldfmon1": {
+      "symbol": "Imagine",
+      "name": "Imagine Game Studio",
+      "chain": "solana",
+      "dex": "pumpswap",
+      "pair_address": "4uUZpgTTnksnD8cwAD3wxsxPcPpxcKvoYwyKHLDfmon1",
+      "pair_url": "https://dexscreener.com/solana/4uuzpgttnksnd8cwad3wxsxpcppxckvoywykhldfmon1",
+      "invested_usd": 997.0,
+      "entry_price": 0.002182,
+      "entry_liquidity_usd": 140687.16,
+      "entry_score": 119.16,
+      "entry_time": "2026-12-31T02:39:33+00:00",
+      "last_updated_at": "2026-12-31T02:39:33+00:00",
+      "last_price_usd": 0.002182,
+      "last_liquidity_usd": 140687.16,
+      "estimated_fees_usd": 0.0,
+      "volume_history": [
+        541677.41
+      ],
+      "highest_price": 0.002182
     }
   },
   "closed_trades": [
-    {
-      "closed_at": "2026-10-31T19:44:16+00:00",
-      "symbol": "EXFIL",
-      "chain": "solana",
-      "pair_address": "2zPfdGd48k7B2U9yqZ4hJSPAPtoVU9uiEbFQYXEoeXkv",
-      "invested_usd": 997.0,
-      "lp_value_usd": 1225.9466,
-      "estimated_fees_usd": 10.9372,
-      "net_proceeds_usd": 1227.6994,
-      "pnl_usd": 230.6994,
-      "reason": "TAKE PROFIT: Harga naik >50.0%"
-    },
     {
       "closed_at": "2026-10-31T19:44:16+00:00",
       "symbol": "DESSA",
@@ -1353,39 +1342,21 @@
       "net_proceeds_usd": 1462.5419,
       "pnl_usd": 465.5419,
       "reason": "TRAILING STOP: Turun 12.3% dari puncak"
+    },
+    {
+      "closed_at": "2026-12-31T02:39:33+00:00",
+      "symbol": "Imagine",
+      "chain": "solana",
+      "pair_address": "4uUZpgTTnksnD8cwAD3wxsxPcPpxcKvoYwyKHLDfmon1",
+      "invested_usd": 997.0,
+      "lp_value_usd": 1072.1032,
+      "estimated_fees_usd": 13.4825,
+      "net_proceeds_usd": 1077.1577,
+      "pnl_usd": 80.1577,
+      "reason": "TRAILING STOP: Turun 12.4% dari puncak"
     }
   ],
   "events": [
-    {
-      "time": "2026-11-24T17:40:29+00:00",
-      "type": "LP_CLOSE",
-      "message": "Closed ANTS: STOP LOSS: Harga turun >35.0%",
-      "closed_at": "2026-11-24T17:40:29+00:00",
-      "symbol": "ANTS",
-      "chain": "solana",
-      "pair_address": "AF5Cn9Mu1Y8Coh68xKBYpSjxXdk1LbNxgo76dPpRRoLB",
-      "invested_usd": 997.0,
-      "lp_value_usd": 636.13,
-      "estimated_fees_usd": 17.2575,
-      "net_proceeds_usd": 647.1206,
-      "pnl_usd": -349.8794,
-      "reason": "STOP LOSS: Harga turun >35.0%"
-    },
-    {
-      "time": "2026-11-24T17:40:29+00:00",
-      "type": "LP_CLOSE",
-      "message": "Closed DESSA: STOP LOSS: Harga turun >35.0%",
-      "closed_at": "2026-11-24T17:40:29+00:00",
-      "symbol": "DESSA",
-      "chain": "solana",
-      "pair_address": "DEXTCER4k9dwbxTMU8zNVVwGevVmvHMB183pF2xxZwvH",
-      "invested_usd": 997.0,
-      "lp_value_usd": 765.6987,
-      "estimated_fees_usd": 8.7285,
-      "net_proceeds_usd": 767.5551,
-      "pnl_usd": -229.4449,
-      "reason": "STOP LOSS: Harga turun >35.0%"
-    },
     {
       "time": "2026-11-24T17:40:29+00:00",
       "type": "LP_OPEN",
@@ -2455,7 +2426,29 @@
       "message": "Opened LP CBUCKS on solana",
       "invested_usd": 997.0,
       "score": 49.45
+    },
+    {
+      "time": "2026-12-31T02:39:33+00:00",
+      "type": "LP_CLOSE",
+      "message": "Closed Imagine: TRAILING STOP: Turun 12.4% dari puncak",
+      "closed_at": "2026-12-31T02:39:33+00:00",
+      "symbol": "Imagine",
+      "chain": "solana",
+      "pair_address": "4uUZpgTTnksnD8cwAD3wxsxPcPpxcKvoYwyKHLDfmon1",
+      "invested_usd": 997.0,
+      "lp_value_usd": 1072.1032,
+      "estimated_fees_usd": 13.4825,
+      "net_proceeds_usd": 1077.1577,
+      "pnl_usd": 80.1577,
+      "reason": "TRAILING STOP: Turun 12.4% dari puncak"
+    },
+    {
+      "time": "2026-12-31T02:39:33+00:00",
+      "type": "LP_OPEN",
+      "message": "Opened LP Imagine on solana",
+      "invested_usd": 997.0,
+      "score": 119.16
     }
   ],
-  "last_run_at": "2026-12-30T21:20:31+00:00"
+  "last_run_at": "2026-12-31T02:39:33+00:00"
 }
