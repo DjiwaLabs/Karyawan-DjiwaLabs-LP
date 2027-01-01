@@ -1,5 +1,5 @@
 # panongani_reporter.py - Karyawan 4: Laporan & Discord (Panongani)
-# Versi: laporan khusus DEVNET LIVE (paper disembunyikan saat DEVNET_LIVE=true)
+# Versi: laporan khusus DEVNET LIVE + Detail Posisi Devnet
 
 import csv, json, os
 from pathlib import Path
@@ -104,6 +104,36 @@ def send_discord_notification(state, summary):
             desc += "\n"
         else:
             desc += "**⚔️ Aksi Terakhir Devnet:**\nBelum ada aksi devnet pada siklus ini.\n\n"
+
+        # --- DETAIL POSISI DEVNET ---
+        devnet_positions = state.get("positions", {})
+        if devnet_positions:
+            desc += "**📊 Detail Posisi Devnet:**\n"
+            for key, pos in devnet_positions.items():
+                symbol = pos.get("symbol", "UNKNOWN")
+                chain = pos.get("chain", "")
+                pair_addr = pos.get("pair_address", "")
+                invested = number(pos.get("invested_usd"), 0)
+                last_price = number(pos.get("last_price_usd"), 0)
+                fees = number(pos.get("estimated_fees_usd"), 0)
+                val = position_value(pos, last_price) + fees
+                pnl_pos = val - invested
+                roi = ((val / invested) - 1) * 100 if invested > 0 else 0
+                note = pos.get("devnet_note", "")
+                sig_line = ""
+                if "Signature:" in note:
+                    try:
+                        sig_line = note.split("Signature:")[-1].strip().splitlines()[0]
+                    except Exception:
+                        pass
+                desc += f"• {symbol} ({chain})\n"
+                desc += f"  Pair: `{pair_addr}`\n"
+                desc += f"  Invested: ${invested:.2f} | Val: ${val:.2f} | PnL: {pnl_pos:+.2f} ({roi:+.1f}%)\n"
+                if sig_line:
+                    desc += f"  Tx: `{sig_line}`\n"
+            desc += "\n"
+        else:
+            desc += "**📊 Detail Posisi Devnet:**\nBelum ada posisi devnet aktif.\n\n"
 
         title = "📊 Laporan Karyawan Digital — DEVNET LIVE"
         footer = "DexScreener • Devnet Live Tracker • Bukan Saran Investasi"
