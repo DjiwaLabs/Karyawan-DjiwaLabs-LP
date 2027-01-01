@@ -1,5 +1,5 @@
-// DJIWA LABS - FASE 4: SWAP ORCA DEVNET (DUA ARAH, DRY-RUN DEFAULT)
-// Mendukung SOL -> tokenB dan tokenB -> SOL.
+// DJIWA LABS - FASE 4: SWAP ORCA DEVNET (DUA ARAH, MINT DARI POOL)
+// Mint diambil langsung dari pool.getData(), bukan hardcode.
 
 import { Connection, PublicKey, Keypair } from '@solana/web3.js';
 import {
@@ -18,9 +18,6 @@ const RPC_URL = process.env.SOLANA_RPC_URL || 'https://api.devnet.solana.com';
 const SWAP_MODE = process.env.SWAP_MODE || 'dry-run';
 const POOL_ID = '3KBZiL2g8C7tiJ32hTv5v3KM7aK9htpqTw4cTXz1HvPt';
 const SWAP_DIRECTION = process.env.SWAP_DIRECTION || 'SOL_TO_TOKENB';
-
-const SOL_MINT_STR = 'So11111111111111111111111111111111111111112';
-const TOKENB_MINT_STR = 'BRjpCHtyQLNCo8ggqRUr8jtdAj5AjPYQaoqbvcZiHok1k';
 
 const AMOUNT_SOL = Number(process.env.MAX_SWAP_AMOUNT_SOL || '0.001');
 const AMOUNT_TOKENB_RAW = Number(process.env.AMOUNT_TOKENB_RAW || '1000');
@@ -68,7 +65,7 @@ function safeJson(obj) {
 }
 
 async function main() {
-  console.log('=== DJIWA ORCA DEVNET SWAP (DUA ARAH) ===');
+  console.log('=== DJIWA ORCA DEVNET SWAP (DUA ARAH, MINT DARI POOL) ===');
   console.log('Mode:', SWAP_MODE);
   console.log('Direction:', SWAP_DIRECTION);
   console.log('RPC:', RPC_URL);
@@ -87,15 +84,22 @@ async function main() {
   const pool = await client.getPool(poolPubkey);
   console.log('Pool loaded.');
 
+  // Ambil mint A/B langsung dari data pool on-chain
+  const poolData = pool.getData();
+  const mintA = poolData.tokenMintA;
+  const mintB = poolData.tokenMintB;
+  console.log('Pool mintA:', mintA.toBase58());
+  console.log('Pool mintB:', mintB.toBase58());
+
   let inputMint;
   let amountIn;
 
   if (SWAP_DIRECTION === 'TOKENB_TO_SOL') {
-    inputMint = new PublicKey(TOKENB_MINT_STR);
+    inputMint = mintB;
     amountIn = new BN(AMOUNT_TOKENB_RAW);
     console.log('Amount tokenB raw:', AMOUNT_TOKENB_RAW);
   } else {
-    inputMint = new PublicKey(SOL_MINT_STR);
+    inputMint = mintA;
     amountIn = new BN(Math.floor(AMOUNT_SOL * 1e9));
     console.log('Amount SOL:', AMOUNT_SOL);
   }
