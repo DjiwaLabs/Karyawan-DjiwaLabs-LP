@@ -1,5 +1,5 @@
 // DJIWA LABS - FASE 4: SWAP ORCA DEVNET (DRY-RUN DEFAULT)
-// Utuh, minim error. Import BN sudah benar (CommonJS default).
+// Legacy SDK: WhirlpoolContext + swapQuoteByInputToken.
 
 import { Connection, PublicKey, Keypair, sendAndConfirmTransaction } from '@solana/web3.js';
 import {
@@ -61,16 +61,13 @@ async function main() {
   const wallet = new Wallet(keypair);
   console.log('Wallet public key:', keypair.publicKey.toBase58());
 
-  const provider = new AnchorProvider(connection, wallet, {});
   const ctx = WhirlpoolContext.from(connection, wallet, ORCA_WHIRLPOOL_PROGRAM_ID);
   const client = buildWhirlpoolClient(ctx);
 
   const poolPubkey = new PublicKey(POOL_ID);
   const pool = await client.getPool(poolPubkey);
 
-  console.log('Pool tokenMintA:', pool.getTokenMintA().toBase58());
-  console.log('Pool tokenMintB:', pool.getTokenMintB().toBase58());
-  console.log('Pool tickSpacing:', pool.getTickSpacing());
+  console.log('Pool loaded.');
 
   const SOL_MINT = new PublicKey('So11111111111111111111111111111111111111112');
   const amountIn = new BN(Math.floor(AMOUNT_SOL * 1e9));
@@ -82,8 +79,7 @@ async function main() {
     amountIn,
     slippage,
     ORCA_WHIRLPOOL_PROGRAM_ID,
-    ctx.fetcher,
-    ctx.getTokenAccount
+    ctx.fetcher
   );
 
   console.log('Quote:', JSON.stringify({
