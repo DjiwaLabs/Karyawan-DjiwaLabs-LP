@@ -50,7 +50,7 @@ jobs:
           SOLANA_RPC_URL: ${{ secrets.SOLANA_RPC_URL }}
           SOLANA_PRIVATE_KEY: ${{ secrets.SOLANA_PRIVATE_KEY }}
           DEVNET_LIVE: "true"
-          DEVNET_SWAP_MODE: "dry-run"
+          DEVNET_SWAP_MODE: "execute"
           DEVNET_MAX_POSITIONS: "3"
           DEVNET_POOL_ID: "3KBZiL2g8C7tiJ32hTv5v3KM7aK9htpqTw4cTXz1HvPt"
           DEVNET_TOKENB_MINT: "BRjpCHtyQLNCo8ggqRUr8jtdAj5AjPYQaoqbvcZiHok1k"
