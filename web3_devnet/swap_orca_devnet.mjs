@@ -1,5 +1,5 @@
-// DJIWA LABS - FASE 4: SWAP ORCA DEVNET (DRY-RUN DEFAULT)
-// Eksekusi pakai buildAndExecute() resmi Orca Legacy SDK.
+// DJIWA LABS - FASE 4: SWAP ORCA DEVNET (DUA ARAH, DRY-RUN DEFAULT)
+// Mendukung SOL -> tokenB dan tokenB -> SOL.
 
 import { Connection, PublicKey, Keypair } from '@solana/web3.js';
 import {
@@ -17,7 +17,13 @@ import bs58 from 'bs58';
 const RPC_URL = process.env.SOLANA_RPC_URL || 'https://api.devnet.solana.com';
 const SWAP_MODE = process.env.SWAP_MODE || 'dry-run';
 const POOL_ID = '3KBZiL2g8C7tiJ32hTv5v3KM7aK9htpqTw4cTXz1HvPt';
+const SWAP_DIRECTION = process.env.SWAP_DIRECTION || 'SOL_TO_TOKENB';
+
+const SOL_MINT_STR = 'So11111111111111111111111111111111111111112';
+const TOKENB_MINT_STR = 'BRjpCHtyQLNCo8gqURu9jdA5AjPYQaoqbvcZiHok1k';
+
 const AMOUNT_SOL = Number(process.env.MAX_SWAP_AMOUNT_SOL || '0.001');
+const AMOUNT_TOKENB_RAW = Number(process.env.AMOUNT_TOKENB_RAW || '1000'); // 0.001 tokenB (6 decimals) = 1000 raw
 const SLIPPAGE_BPS = Number(process.env.SLIPPAGE_BPS || '100');
 
 function loadKeypairFromEnv() {
@@ -62,11 +68,11 @@ function safeJson(obj) {
 }
 
 async function main() {
-  console.log('=== DJIWA ORCA DEVNET SWAP ===');
+  console.log('=== DJIWA ORCA DEVNET SWAP (DUA ARAH) ===');
   console.log('Mode:', SWAP_MODE);
+  console.log('Direction:', SWAP_DIRECTION);
   console.log('RPC:', RPC_URL);
   console.log('Pool:', POOL_ID);
-  console.log('Amount SOL:', AMOUNT_SOL);
   console.log('Slippage bps:', SLIPPAGE_BPS);
 
   const connection = new Connection(RPC_URL, 'confirmed');
@@ -81,13 +87,24 @@ async function main() {
   const pool = await client.getPool(poolPubkey);
   console.log('Pool loaded.');
 
-  const SOL_MINT = new PublicKey('So11111111111111111111111111111111111111112');
-  const amountIn = new BN(Math.floor(AMOUNT_SOL * 1e9));
+  let inputMint;
+  let amountIn;
+
+  if (SWAP_DIRECTION === 'TOKENB_TO_SOL') {
+    inputMint = new PublicKey(TOKENB_MINT_STR);
+    amountIn = new BN(AMOUNT_TOKENB_RAW);
+    console.log('Amount tokenB raw:', AMOUNT_TOKENB_RAW);
+  } else {
+    inputMint = new PublicKey(SOL_MINT_STR);
+    amountIn = new BN(Math.floor(AMOUNT_SOL * 1e9));
+    console.log('Amount SOL:', AMOUNT_SOL);
+  }
+
   const slippage = Percentage.fromFraction(SLIPPAGE_BPS, 10000);
 
   const quote = await swapQuoteByInputToken(
     pool,
-    SOL_MINT,
+    inputMint,
     amountIn,
     slippage,
     ORCA_WHIRLPOOL_PROGRAM_ID,
