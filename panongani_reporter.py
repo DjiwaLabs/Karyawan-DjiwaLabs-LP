@@ -1,4 +1,6 @@
 # panongani_reporter.py - Karyawan 4: Laporan & Discord (Panongani)
+# Versi: migrasi lapisan Devnet (label + info devnet, aditif)
+
 import csv, json, os
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -6,6 +8,12 @@ from datetime import datetime, timezone
 from raja_executor import position_value, number, iso_now
 
 REPORT_DIR = Path("reports")
+
+# --- LAPISAN DEVNET (ADITIF) ---
+def devnet_live_enabled():
+    return os.getenv("DEVNET_LIVE", "false").lower() == "true"
+
+DEVNET_POOL_ID = os.getenv("DEVNET_POOL_ID", "3KBZiL2g8C7tiJ32hTv5v3KM7aK9htpqTw4cTXz1HvPt")
 
 def write_reports(pairs, state, discovery_errors, pair_errors, token_count):
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
@@ -31,6 +39,8 @@ def write_reports(pairs, state, discovery_errors, pair_errors, token_count):
         "generated_at": iso_now(), "tokens_checked": token_count, "pairs_seen": len(pairs),
         "open_positions": len(state["positions"]), "cash_usd": round(cash, 2),
         "equity_usd": round(equity, 2), "total_pnl_usd": round(pnl, 2),
+        "devnet_live": devnet_live_enabled(),
+        "devnet_pool_id": DEVNET_POOL_ID,
         "errors": discovery_errors + pair_errors
     }
     
@@ -52,14 +62,16 @@ def send_discord_notification(state, summary):
     pnl = summary["total_pnl_usd"]
     saldo_devnet = summary.get("saldo_devnet", 0.0)
     macro_status = summary.get("macro_status", "Status makro tidak diketahui.")
-    
-    # Tentukan warna embed: Hijau jika profit, Merah jika rugi atau pasar bahaya
+    is_devnet_live = summary.get("devnet_live", devnet_live_enabled())
+
     embed_color = 3447003
     if pnl < 0 or "BAHAYA" in macro_status:
         embed_color = 15158332
 
-    # --- BAGIAN 1: PAPER SIMULATION ---
-    desc = (
+    mode_label = "🟢 DEVNET LIVE" if is_devnet_live else "📄 PAPER (ARSIP)"
+
+    desc = f"**{mode_label}**\n"
+    desc += (
         f"**📝 SIMULASI KERTAS (PAPER)**\n"
         f"Total Ekuitas: {usd(summary['equity_usd'])}\n"
         f"P/L Total: {'+' if pnl >= 0 else ''}{usd(pnl)}\n"
@@ -67,33 +79,37 @@ def send_discord_notification(state, summary):
         f"Posisi Terbuka: {summary['open_positions']} / 5\n\n"
     )
     
-    # --- BAGIAN 2: WEB3 DEVNET ---
     desc += (
         f"**🌐 DOMPET WEB3 (DEVNET)**\n"
-        f"Saldo Web3: {saldo_devnet:.4f} SOL\n\n"
+        f"Saldo Web3: {saldo_devnet:.4f} SOL\n"
+        f"Pool Devnet: `{summary.get('devnet_pool_id', DEVNET_POOL_ID)}`\n"
+        f"Mode Eksekusi: {'LIVE (execute)' if os.getenv('DEVNET_SWAP_MODE', 'dry-run') == 'execute' else 'DRY-RUN (simulasi tx)'}\n\n"
     )
     
-    # --- BAGIAN 3: MACRO GUARD (Parhulubalang) ---
     desc += (
         f"**🛡️ STATUS PASAR (MACRO)**\n"
         f"{macro_status}\n\n"
     )
 
-    # --- BAGIAN 4: AKSI TERAKHIR ---
-    recent_events = state.get("events", [])[-3:]
+    recent_events = state.get("events", [])[-5:]
     if recent_events:
         desc += "**⚔️ Aksi Terakhir Raja:**\n"
         for ev in reversed(recent_events):
-            if ev["type"] == "LP_OPEN":
-                desc += f"🟢 {ev['message']}\n"
-            elif ev["type"] == "LP_CLOSE":
+            etype = ev.get("type", "")
+            msg = ev.get("message", "")
+            if etype == "LP_OPEN":
+                desc += f"🟢 {msg}\n"
+            elif etype == "LP_CLOSE":
                 pnl_trade = ev.get("pnl_usd", 0)
-                desc += f"🔴 {ev['message']} (PnL: {'+' if pnl_trade >= 0 else ''}{usd(pnl_trade)})\n"
-            elif ev["type"] == "MACRO_GUARD":
-                desc += f"⚠️ {ev['message']}\n"
+                desc += f"🔴 {msg} (PnL: {'+' if pnl_trade >= 0 else ''}{usd(pnl_trade)})\n"
+            elif etype == "MACRO_GUARD":
+                desc += f"⚠️ {msg}\n"
+            elif etype in ("DEVNET_OPEN_OK", "DEVNET_CLOSE_OK"):
+                desc += f"🌐✅ {msg}\n"
+            elif etype in ("DEVNET_GUARD_BLOCK", "DEVNET_ERROR"):
+                desc += f"🌐⛔ {msg}\n"
         desc += "\n"
     
-    # --- BAGIAN 5: DETAIL POSISI ---
     if state["positions"]:
         desc += "**📊 Detail Posisi (Simulasi):**\n"
         for pos in state["positions"].values():
