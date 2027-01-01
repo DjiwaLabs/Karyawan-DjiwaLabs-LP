@@ -8,7 +8,7 @@ import {
   swapQuoteByInputToken,
   ORCA_WHIRLPOOL_PROGRAM_ID,
 } from '@orca-so/whirlpools-sdk';
-import { AnchorProvider, Wallet } from '@coral-xyz/anchor';
+import { Wallet } from '@coral-xyz/anchor';
 import anchorPkg from '@coral-xyz/anchor';
 const { BN } = anchorPkg;
 import { Percentage } from '@orca-so/common-sdk';
@@ -48,6 +48,13 @@ function loadKeypairFromEnv() {
   throw new Error('Format SOLANA_PRIVATE_KEY tidak dikenali.');
 }
 
+function safeStr(v) {
+  if (v === null || v === undefined) return null;
+  if (typeof v.toBase58 === 'function') return v.toBase58();
+  if (typeof v === 'string') return v;
+  return String(v);
+}
+
 async function main() {
   console.log('=== DJIWA ORCA DEVNET SWAP ===');
   console.log('Mode:', SWAP_MODE);
@@ -83,12 +90,12 @@ async function main() {
   );
 
   console.log('Quote:', JSON.stringify({
-    tokenIn: quote.tokenIn.toBase58(),
-    tokenOut: quote.tokenOut.toBase58(),
-    amountIn: quote.tokenAmountIn.amount.toString(),
-    amountOut: quote.tokenAmountOut.amount.toString(),
-    otherAmountThreshold: quote.otherAmountThreshold.toString(),
-    sqrtPriceLimit: quote.sqrtPriceLimit.toString(),
+    tokenIn: safeStr(quote.tokenIn),
+    tokenOut: safeStr(quote.tokenOut),
+    amountIn: quote.tokenAmountIn?.amount?.toString?.() ?? null,
+    amountOut: quote.tokenAmountOut?.amount?.toString?.() ?? null,
+    otherAmountThreshold: quote.otherAmountThreshold?.toString?.() ?? null,
+    sqrtPriceLimit: quote.sqrtPriceLimit?.toString?.() ?? null,
   }, null, 2));
 
   const txBuilder = await pool.swap(quote);
