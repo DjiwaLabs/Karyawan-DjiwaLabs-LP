@@ -20,10 +20,10 @@ const POOL_ID = '3KBZiL2g8C7tiJ32hTv5v3KM7aK9htpqTw4cTXz1HvPt';
 const SWAP_DIRECTION = process.env.SWAP_DIRECTION || 'SOL_TO_TOKENB';
 
 const SOL_MINT_STR = 'So11111111111111111111111111111111111111112';
-const TOKENB_MINT_STR = 'BRjpCHtyQLNCo8gqURu9jdA5AjPYQaoqbvcZiHok1k';
+const TOKENB_MINT_STR = 'BRjpCHtyQLNCo8ggqRUr8jtdAj5AjPYQaoqbvcZiHok1k';
 
 const AMOUNT_SOL = Number(process.env.MAX_SWAP_AMOUNT_SOL || '0.001');
-const AMOUNT_TOKENB_RAW = Number(process.env.AMOUNT_TOKENB_RAW || '1000'); // 0.001 tokenB (6 decimals) = 1000 raw
+const AMOUNT_TOKENB_RAW = Number(process.env.AMOUNT_TOKENB_RAW || '1000');
 const SLIPPAGE_BPS = Number(process.env.SLIPPAGE_BPS || '100');
 
 function loadKeypairFromEnv() {
