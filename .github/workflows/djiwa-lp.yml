@@ -1,10 +1,13 @@
+# ARSIP: Paper LP dinonaktifkan sementara (1 Jan 2027)
+# Fokus aktif: Devnet Live (djiwa-orca-swap.yml / lp_devnet_executor)
+# Kode & state paper tetap utuh sebagai arsip.
+
 name: DJIWA LP - DexScreener Live Paper LP
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "17 * * * *"
-
+  
+  
 permissions:
   contents: write
 
