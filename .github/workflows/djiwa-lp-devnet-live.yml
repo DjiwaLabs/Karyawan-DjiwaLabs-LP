@@ -1,0 +1,44 @@
+name: DJIWA LP Devnet Live
+
+on:
+  workflow_dispatch:
+    inputs:
+      swap_mode:
+        description: 'dry-run atau execute'
+        required: true
+        default: 'dry-run'
+        type: choice
+        options:
+          - dry-run
+          - execute
+
+jobs:
+  lp-devnet-live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install deps (aligned versions)
+        run: |
+          npm init -y
+          npm install @solana/web3.js@1.95.5 @solana/spl-token@0.4.13 @coral-xyz/anchor@0.29.0 @orca-so/whirlpools-sdk@0.14.0 @orca-so/common-sdk@0.6.11 decimal.js bs58
+
+      - name: Run LP Devnet Executor
+        env:
+          SOLANA_RPC_URL: ${{ secrets.SOLANA_RPC_URL }}
+          SOLANA_PRIVATE_KEY: ${{ secrets.SOLANA_PRIVATE_KEY }}
+          SOLANA_NETWORK: devnet
+          SWAP_MODE: ${{ github.event.inputs.swap_mode }}
+          DEVNET_POOL_ID: "3KBZiL2g8C7tiJ32hTv5v3KM7aK9htpqTw4cTXz1HvPt"
+          LP_DEVNET_AMOUNT_SOL: "0.001"
+          LP_DEVNET_SLIPPAGE_BPS: "100"
+        run: |
+          node web3_devnet/lp_devnet_executor.mjs
