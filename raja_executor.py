@@ -1,5 +1,5 @@
 # raja_executor.py - Karyawan 3: Eksekutor Disiplin (Raja)
-# Versi: sinkron dengan lapisan Devnet (Ompu guardrail + Parhulubalang macro)
+# Versi: sinkron Devnet (Ompu guardrail + Parhulubalang macro + batas 3 posisi devnet)
 
 import math
 import os
@@ -37,6 +37,11 @@ def event(state, kind, message, extra=None):
 
 def _devnet_live_enabled():
     return os.getenv("DEVNET_LIVE", "false").lower() == "true"
+
+def _max_open_positions():
+    if _devnet_live_enabled():
+        return int(os.getenv("DEVNET_MAX_POSITIONS", "3"))
+    return MAX_OPEN_POSITIONS
 
 def _run_devnet_node(script_path, env_overrides=None):
     env = os.environ.copy()
@@ -176,8 +181,10 @@ def execute_trades(pairs, state, pasar_aman=True):
     eligible = [m for m in pairs if m.get("eligible") and f'{m["chain"].lower()}:{m["pair_address"].lower()}' not in state["positions"]]
     eligible.sort(key=lambda m: (m["score"], m["liquidity_usd"]), reverse=True)
 
+    max_pos = _max_open_positions()
+
     for m in eligible:
-        if len(state["positions"]) >= MAX_OPEN_POSITIONS: break
+        if len(state["positions"]) >= max_pos: break
         allocation = min(ALLOCATION_PER_POOL_USD, number(state.get("cash_usd"), 0))
         if allocation < 100: break
 
