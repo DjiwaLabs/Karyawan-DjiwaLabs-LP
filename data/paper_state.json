@@ -15,10 +15,10 @@
       "entry_liquidity_usd": 131158.31,
       "entry_score": 64.37,
       "entry_time": "2026-12-26T20:51:36+00:00",
-      "last_updated_at": "2027-01-01T06:20:51+00:00",
+      "last_updated_at": "2027-01-01T06:33:20+00:00",
       "last_price_usd": 1.293e-09,
-      "last_liquidity_usd": 117559.58,
-      "estimated_fees_usd": 10.967612626911187,
+      "last_liquidity_usd": 117559.5,
+      "estimated_fees_usd": 10.983734633053011,
       "volume_history": [
         96044.09,
         108626.31,
@@ -39,7 +39,8 @@
         36183.99,
         42531.61,
         41895.77,
-        42226.53
+        42226.53,
+        39786.99
       ],
       "highest_price": 1.806e-09,
       "data_stale": false
@@ -56,10 +57,10 @@
       "entry_liquidity_usd": 50421.19,
       "entry_score": 111.32,
       "entry_time": "2026-12-27T14:31:41+00:00",
-      "last_updated_at": "2027-01-01T06:21:02+00:00",
+      "last_updated_at": "2027-01-01T06:33:20+00:00",
       "last_price_usd": 0.006247,
       "last_liquidity_usd": 43575.93,
-      "estimated_fees_usd": 35.63039528882454,
+      "estimated_fees_usd": 35.68219365713966,
       "volume_history": [
         152625.09,
         192906.64,
@@ -77,6 +78,7 @@
         47444.13,
         40090.86,
         30895.44,
+        35657.49,
         35657.49
       ],
       "highest_price": 0.009047,
@@ -94,10 +96,10 @@
       "entry_liquidity_usd": 212495.49,
       "entry_score": 49.45,
       "entry_time": "2026-12-30T15:05:04+00:00",
-      "last_updated_at": "2027-01-01T06:21:02+00:00",
-      "last_price_usd": 0.003477,
-      "last_liquidity_usd": 217264.4,
-      "estimated_fees_usd": 1.660324195440392,
+      "last_updated_at": "2027-01-01T06:33:20+00:00",
+      "last_price_usd": 0.003416,
+      "last_liquidity_usd": 215318.38,
+      "estimated_fees_usd": 1.6687136354387593,
       "volume_history": [
         57459.6,
         86762.16,
@@ -105,7 +107,8 @@
         85539.49,
         71164.8,
         60079.84,
-        58021.99
+        58021.99,
+        57718.5
       ],
       "highest_price": 0.004084,
       "data_stale": false
@@ -122,16 +125,17 @@
       "entry_liquidity_usd": 140687.16,
       "entry_score": 119.16,
       "entry_time": "2026-12-31T02:39:33+00:00",
-      "last_updated_at": "2027-01-01T06:21:02+00:00",
-      "last_price_usd": 0.001901,
-      "last_liquidity_usd": 130015.37,
-      "estimated_fees_usd": 10.703986084363457,
+      "last_updated_at": "2027-01-01T06:33:20+00:00",
+      "last_price_usd": 0.001932,
+      "last_liquidity_usd": 131156.35,
+      "estimated_fees_usd": 10.758255022558536,
       "volume_history": [
         541677.41,
         455256.29,
         319868.91,
         135900.45,
-        109151.08
+        109151.08,
+        109090.83
       ],
       "highest_price": 0.002182,
       "data_stale": false
@@ -148,15 +152,17 @@
       "entry_liquidity_usd": 79229.87,
       "entry_score": 98.43,
       "entry_time": "2027-01-01T06:21:02+00:00",
-      "last_updated_at": "2027-01-01T06:21:02+00:00",
-      "last_price_usd": 0.001277,
-      "last_liquidity_usd": 79229.87,
-      "estimated_fees_usd": 0.0,
+      "last_updated_at": "2027-01-01T06:33:20+00:00",
+      "last_price_usd": 0.001278,
+      "last_liquidity_usd": 79263.29,
+      "estimated_fees_usd": 0.038485846290499726,
       "volume_history": [
-        119648.7
+        119648.7,
+        119062.78
       ],
-      "highest_price": 0.001277,
-      "devnet_note": "DEVNET_SKIP: bukan devnet_candidate (Parhata)."
+      "highest_price": 0.001278,
+      "devnet_note": "DEVNET_SKIP: bukan devnet_candidate (Parhata).",
+      "data_stale": false
     }
   },
   "closed_trades": [
@@ -2465,7 +2471,7 @@
       "score": 98.43
     }
   ],
-  "last_run_at": "2027-01-01T06:21:02+00:00",
+  "last_run_at": "2027-01-01T06:33:20+00:00",
   "devnet_kas": {
     "devnet_live": true,
     "sol_balance": 19.993214616,
