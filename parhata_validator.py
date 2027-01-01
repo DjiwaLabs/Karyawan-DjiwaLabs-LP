@@ -1,9 +1,20 @@
 # parhata_validator.py - Karyawan 2: Validasi Syarat & Anti-Scam (Parhata)
+# Versi: migrasi lapisan Devnet (aditif, default paper tetap aman)
+
+import os
 from datetime import datetime, timezone
 from config import (
     ALLOWED_QUOTE_TOKENS, MIN_LIQUIDITY_USD, MIN_VOLUME_24H_USD,
     MIN_TXNS_24H, MIN_POOL_AGE_HOURS, MAX_POOL_AGE_DAYS
 )
+
+# --- LAPISAN DEVNET (ADITIF) ---
+def devnet_live_enabled():
+    return os.getenv("DEVNET_LIVE", "false").lower() == "true"
+
+DEVNET_POOL_ID = os.getenv("DEVNET_POOL_ID", "3KBZiL2g8C7tiJ32hTv5v3KM7aK9htpqTw4cTXz1HvPt")
+DEVNET_CHAIN = os.getenv("DEVNET_CHAIN", "solana")
+DEVNET_TOKEN_SYMBOL = os.getenv("DEVNET_TOKEN_SYMBOL", "DEVNET_TOKENB")
 
 def now_utc(): return datetime.now(timezone.utc)
 def number(value, default=0.0):
@@ -33,6 +44,11 @@ def pair_metrics(pair):
         "volume_24h_usd": number(volume.get("h24"), 0), "buys_24h": buys, "sells_24h": sells,
         "txns_24h": buys + sells, "price_change_24h_pct": number(price_change.get("h24"), 0),
         "age_hours": age_hours, "pair_created_at_ms": int(created_ms) if created_ms > 0 else 0,
+        # bawa penanda devnet dari Siboru (jika ada)
+        "devnet_ready": bool(pair.get("devnet_ready", False)),
+        "devnet_pool_id": pair.get("devnet_pool_id"),
+        "devnet_chain": pair.get("devnet_chain"),
+        "devnet_symbol": pair.get("devnet_symbol"),
     }
 
 def is_eligible(m):
@@ -50,6 +66,26 @@ def score_pair(m):
     age_bonus = min((m["age_hours"] or 0) / (24 * 7), 1.0) 
     return round(40 * min(vol_liq_ratio, 2.0) + 40 * txn_balance + 20 * age_bonus, 2)
 
+def is_devnet_candidate(m):
+    """
+    Kandidat devnet: eligible di paper DAN cocok dengan venue devnet (chain/pool/symbol).
+    Penanda ini aditif; tidak mengubah eligible paper.
+    """
+    if not m.get("eligible"):
+        return False
+    if not devnet_live_enabled():
+        return False
+
+    chain = str(m.get("chain") or "").lower()
+    pair_addr = str(m.get("pair_address") or "")
+    symbol = str(m.get("symbol") or "").upper()
+    devnet_ready = bool(m.get("devnet_ready", False))
+
+    return (
+        devnet_ready
+        or (chain == DEVNET_CHAIN and (pair_addr == DEVNET_POOL_ID or symbol == DEVNET_TOKEN_SYMBOL))
+    )
+
 def process_and_validate(raw_pairs):
     valid_pairs = []
     for pair in raw_pairs:
@@ -57,5 +93,6 @@ def process_and_validate(raw_pairs):
         if m["chain"] and m["pair_address"]:
             m["eligible"] = is_eligible(m)
             m["score"] = score_pair(m)
+            m["devnet_candidate"] = is_devnet_candidate(m)
             valid_pairs.append(m)
     return valid_pairs
