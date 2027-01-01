@@ -1,10 +1,44 @@
 # siboru_scanner.py - Karyawan 1: Pencari Data (Siboru)
+# Versi: migrasi lapisan Devnet (aditif, default paper tetap aman)
+
+import os
 import time
 from urllib.request import Request, urlopen
 import json
 from config import MAX_DISCOVERY_TOKENS
 
 BASE = "https://api.dexscreener.com"
+
+# --- LAPISAN DEVNET (ADITIF) ---
+def devnet_live_enabled():
+    return os.getenv("DEVNET_LIVE", "false").lower() == "true"
+
+# Venue devnet yang didukung saat ini: Orca Whirlpool SOL/tokenB
+DEVNET_POOL_ID = os.getenv("DEVNET_POOL_ID", "3KBZiL2g8C7tiJ32hTv5v3KM7aK9htpqTw4cTXz1HvPt")
+DEVNET_CHAIN = "solana"
+DEVNET_TOKEN_SYMBOL = "DEVNET_TOKENB"
+
+def mark_devnet_candidate(pair):
+    """
+    Tandai pair jika cocok dengan kandidat devnet (chain solana + pair Orca devnet).
+    Tidak mengubah data asli; hanya menambah field devnet_*.
+    """
+    if not isinstance(pair, dict):
+        return pair
+
+    chain = str(pair.get("chainId") or "").lower()
+    pair_addr = str(pair.get("pairAddress") or "")
+    base_symbol = str(((pair.get("baseToken") or {}).get("symbol")) or "").upper()
+
+    is_devnet_chain = (chain == DEVNET_CHAIN)
+    is_devnet_pool = (pair_addr == DEVNET_POOL_ID)
+    is_devnet_symbol = (base_symbol == DEVNET_TOKEN_SYMBOL)
+
+    pair["devnet_ready"] = bool(is_devnet_chain and (is_devnet_pool or is_devnet_symbol))
+    pair["devnet_pool_id"] = DEVNET_POOL_ID
+    pair["devnet_chain"] = DEVNET_CHAIN
+    pair["devnet_symbol"] = DEVNET_TOKEN_SYMBOL
+    return pair
 
 def get_json(url, timeout=20, retries=3):
     for attempt in range(retries):
@@ -51,7 +85,9 @@ def scan_market():
     for token in tokens:
         try:
             for pair in fetch_token_pairs(token["chainId"], token["tokenAddress"]):
-                all_pairs.append(pair) 
+                if devnet_live_enabled():
+                    pair = mark_devnet_candidate(pair)
+                all_pairs.append(pair)
         except Exception as exc:
             pair_errors.append(f'{token["chainId"]}/{token["tokenAddress"]}: {exc}')
         time.sleep(0.15)
