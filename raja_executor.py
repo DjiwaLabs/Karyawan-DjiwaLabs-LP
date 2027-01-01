@@ -1,5 +1,9 @@
 # raja_executor.py - Karyawan 3: Eksekutor Disiplin (Raja)
+# Versi: migrasi titik sambung Devnet Live (default DEVNET_LIVE=false)
+
 import math
+import os
+import subprocess
 from datetime import datetime, timezone
 from config import (
     STARTING_CASH_USD, ALLOCATION_PER_POOL_USD, MAX_OPEN_POSITIONS,
@@ -24,6 +28,56 @@ def event(state, kind, message, extra=None):
     if extra: item.update(extra)
     state["events"].append(item)
     state["events"] = state["events"][-100:]
+
+# --- TITIK SAMBUNG DEVNET LIVE ---
+def _devnet_live_enabled():
+    return os.getenv("DEVNET_LIVE", "false").lower() == "true"
+
+def _run_devnet_node(script_path, env_overrides=None):
+    """
+    Panggil script Node.js devnet (lp_devnet_executor.mjs / swap_orca_devnet.mjs).
+    Mengembalikan (ok, output).
+    """
+    env = os.environ.copy()
+    if env_overrides:
+        env.update(env_overrides)
+
+    try:
+        proc = subprocess.run(
+            ["node", script_path],
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=120,
+        )
+        ok = proc.returncode == 0
+        output = (proc.stdout or "") + "\n" + (proc.stderr or "")
+        return ok, output.strip()
+    except Exception as exc:
+        return False, f"DEVNET_CALL_ERROR: {exc}"
+
+def devnet_open_position(token_symbol=None):
+    """Buka posisi devnet via lp_devnet_executor.mjs (SOL -> tokenB)."""
+    ok, out = _run_devnet_node(
+        "web3_devnet/lp_devnet_executor.mjs",
+        {
+            "SWAP_MODE": os.getenv("DEVNET_SWAP_MODE", "dry-run"),
+            "LP_DEVNET_AMOUNT_SOL": os.getenv("LP_DEVNET_AMOUNT_SOL", "0.001"),
+        },
+    )
+    return ok, out
+
+def devnet_close_position(token_symbol=None):
+    """Tutup posisi devnet via swap_orca_devnet.mjs (tokenB -> SOL)."""
+    ok, out = _run_devnet_node(
+        "web3_devnet/swap_orca_devnet.mjs",
+        {
+            "SWAP_MODE": os.getenv("DEVNET_SWAP_MODE", "dry-run"),
+            "SWAP_DIRECTION": "TOKENB_TO_SOL",
+            "AMOUNT_TOKENB_RAW": os.getenv("AMOUNT_TOKENB_RAW", "1000"),
+        },
+    )
+    return ok, out
 
 # --- PARAMETER BARU: pasar_aman ---
 def execute_trades(pairs, state, pasar_aman=True):
@@ -90,6 +144,16 @@ def execute_trades(pairs, state, pasar_aman=True):
             fees = number(pos.get("estimated_fees_usd"), 0)
             raw_proceeds = lp_value + fees
             net_proceeds = (raw_proceeds * (1 - SIMULATED_SLIPPAGE)) - (SIMULATED_GAS_USD * 2)
+
+            # --- TITIK SAMBUNG DEVNET CLOSE ---
+            devnet_note = None
+            if _devnet_live_enabled():
+                ok, out = devnet_close_position(pos.get("symbol"))
+                if ok:
+                    devnet_note = f"DEVNET_CLOSE_OK: {out[-500:]}"
+                else:
+                    devnet_note = f"DEVNET_CLOSE_FAIL: {out[-500:]}"
+                    event(state, "DEVNET_ERROR", devnet_note, {"symbol": pos.get("symbol")})
             
             state["cash_usd"] = number(state.get("cash_usd"), 0) + max(0, net_proceeds)
             pnl_trade = net_proceeds - number(pos.get("invested_usd"), 0)
@@ -101,6 +165,9 @@ def execute_trades(pairs, state, pasar_aman=True):
                 "net_proceeds_usd": round(net_proceeds, 4),
                 "pnl_usd": round(pnl_trade, 4), "reason": close_reason
             }
+            if devnet_note:
+                trade["devnet_note"] = devnet_note
+
             state["closed_trades"].append(trade)
             state["closed_trades"] = state["closed_trades"][-100:]
             
@@ -124,9 +191,19 @@ def execute_trades(pairs, state, pasar_aman=True):
         
         net_allocation = allocation - (SIMULATED_GAS_USD * 2)
         state["cash_usd"] = number(state.get("cash_usd"), 0) - allocation
+
+        # --- TITIK SAMBUNG DEVNET OPEN ---
+        devnet_note = None
+        if _devnet_live_enabled():
+            ok, out = devnet_open_position(m["symbol"])
+            if ok:
+                devnet_note = f"DEVNET_OPEN_OK: {out[-500:]}"
+            else:
+                devnet_note = f"DEVNET_OPEN_FAIL: {out[-500:]}"
+                event(state, "DEVNET_ERROR", devnet_note, {"symbol": m["symbol"]})
         
         key = f'{m["chain"].lower()}:{m["pair_address"].lower()}'
-        state["positions"][key] = {
+        pos_obj = {
             "symbol": m["symbol"], "name": m["name"], "chain": m["chain"], "dex": m["dex"],
             "pair_address": m["pair_address"], "pair_url": m["pair_url"],
             "invested_usd": round(net_allocation, 4), "entry_price": m["price_usd"],
@@ -136,5 +213,9 @@ def execute_trades(pairs, state, pasar_aman=True):
             "estimated_fees_usd": 0.0, "volume_history": [m["volume_24h_usd"]],
             "highest_price": m["price_usd"]
         }
+        if devnet_note:
+            pos_obj["devnet_note"] = devnet_note
+
+        state["positions"][key] = pos_obj
         
         event(state, "LP_OPEN", f'Opened LP {m["symbol"]} on {m["chain"]}', {"invested_usd": net_allocation, "score": m["score"]})
