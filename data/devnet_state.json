@@ -1,0 +1,47 @@
+{
+  "version": 2,
+  "starting_cash_usd": 10000.0,
+  "cash_usd": 9000.0,
+  "positions": {
+    "solana:3kbzil2g8c7tij32htv5v3km7ak9htpqtw4ctxz1hvpt": {
+      "symbol": "DEVNET_TOKENB",
+      "name": "Devnet Token B (Orca Whirlpool)",
+      "chain": "solana",
+      "dex": "orca",
+      "pair_address": "3KBZiL2g8C7tiJ32hTv5v3KM7aK9htpqTw4cTXz1HvPt",
+      "pair_url": "https://explorer.solana.com/address/3KBZiL2g8C7tiJ32hTv5v3KM7aK9htpqTw4cTXz1HvPt?cluster=devnet",
+      "invested_usd": 997.0,
+      "entry_price": 1.0,
+      "entry_liquidity_usd": 100000.0,
+      "entry_score": 99.0,
+      "entry_time": "2027-01-01T07:28:08+00:00",
+      "last_updated_at": "2027-01-01T07:28:08+00:00",
+      "last_price_usd": 1.0,
+      "last_liquidity_usd": 100000.0,
+      "estimated_fees_usd": 0.0,
+      "volume_history": [
+        50000.0
+      ],
+      "highest_price": 1.0,
+      "devnet_note": "DEVNET_OPEN_OK: \"0f4240\",\n  \"amountSpecifiedIsInput\": true,\n  \"aToB\": true,\n  \"otherAmountThreshold\": \"638f\",\n  \"sqrtPriceLimit\": \"0100013b50\",\n  \"tickArray0\": \"7knZZ461yySGbSEHeBUwEpg3VtAkQy8B9tp78RGgyUHE\",\n  \"tickArray1\": \"7knZZ461yySGbSEHeBUwEpg3VtAkQy8B9tp78RGgyUHE\",\n  \"tickArray2\": \"7knZZ461yySGbSEHeBUwEpg3VtAkQy8B9tp78RGgyUHE\"\n}\nMengeksekusi swap via txBuilder.buildAndExecute()...\nLP DEVNET EXECUTE SELESAI.\nSignature: 4E3i65XLov676a15596ZYoDTtyWxmFX4akVawa3D1VzNUdTvbDdbsKrbB51giUcYuiGmheoWnDxnxsiTq5pnZ4LT"
+    }
+  },
+  "closed_trades": [],
+  "events": [
+    {
+      "time": "2027-01-01T07:28:08+00:00",
+      "type": "LP_OPEN",
+      "message": "Opened LP DEVNET_TOKENB on solana",
+      "invested_usd": 997.0,
+      "score": 99.0
+    }
+  ],
+  "last_run_at": "2027-01-01T07:28:08+00:00",
+  "devnet_kas": {
+    "devnet_live": true,
+    "sol_balance": 19.993214616,
+    "tokenb_balance_raw": null,
+    "pool_id": "3KBZiL2g8C7tiJ32hTv5v3KM7aK9htpqTw4cTXz1HvPt",
+    "tokenb_mint": "BRjpCHtyQLNCo8ggqRUr8jtdAj5AjPYQaoqbvcZiHok1k"
+  }
+}
