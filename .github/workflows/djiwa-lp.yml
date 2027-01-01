@@ -1,24 +1,23 @@
-# ARSIP: Paper LP dinonaktifkan sementara (1 Jan 2027)
-# Fokus aktif: Devnet Live (djiwa-orca-swap.yml / lp_devnet_executor)
-# Kode & state paper tetap utuh sebagai arsip.
-
-name: DJIWA LP - DexScreener Live Paper LP
+# DJIWA LP - DEVNET LIVE (aktif kembali dengan lapisan devnet)
+# Mode default: dry-run (belum kirim tx)
+name: DJIWA LP - Devnet Live
 
 on:
   workflow_dispatch:
-  
-  
+  schedule:
+    - cron: "17 * * * *"   # tiap jam (sesuai jadwal paper sebelumnya)
+
 permissions:
   contents: write
 
 concurrency:
-  group: djiwa-lp-paper-simulation
+  group: djiwa-lp-devnet-live
   cancel-in-progress: false
 
 jobs:
   live-scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
 
     steps:
       - name: Checkout repository
@@ -32,36 +31,51 @@ jobs:
         with:
           python-version: "3.12"
 
-      # INSTALASI LENGKAP: Solana, Solders, Base58, dan REQUESTS
-      - name: Install Dependencies
+      - name: Install Python deps
         run: |
-          pip install "solana>=0.36.0,<0.40" solders base58 requests
+          pip install solana solders base58 requests
 
-      - name: Run live scan and virtual LP simulation
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Node deps (Orca SDK aligned)
+        run: |
+          npm init -y
+          npm install @solana/web3.js@1.95.5 @solana/spl-token@0.4.13 @coral-xyz/anchor@0.29.0 @orca-so/whirlpools-sdk@0.14.0 @orca-so/common-sdk@0.6.11 decimal.js bs58
+
+      - name: Run DJIWA LP Devnet Live
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           SOLANA_RPC_URL: ${{ secrets.SOLANA_RPC_URL }}
           SOLANA_PRIVATE_KEY: ${{ secrets.SOLANA_PRIVATE_KEY }}
-        run: python main.py
+          DEVNET_LIVE: "true"
+          DEVNET_SWAP_MODE: "dry-run"
+          DEVNET_POOL_ID: "3KBZiL2g8C7tiJ32hTv5v3KM7aK9htpqTw4cTXz1HvPt"
+          LP_DEVNET_AMOUNT_SOL: "0.001"
+          LP_DEVNET_SLIPPAGE_BPS: "100"
+        run: |
+          python main.py
 
-      - name: Save paper state to repository
+      - name: Save state to repository
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/paper_state.json index.html
+          git add data/paper_state.json
           if ! git diff --cached --quiet; then
-            git commit -m "Update DJIWA LP state & dashboard"
+            git commit -m "Update DJIWA LP devnet live state"
             git push origin HEAD:main
           else
-            echo "No changes to commit."
+            echo "No state changes to commit."
           fi
 
-      - name: Upload scan and simulation reports
+      - name: Upload reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: djiwa-lp-live-paper-report
+          name: djiwa-lp-devnet-live-report
           path: reports/
           if-no-files-found: warn
           retention-days: 30
