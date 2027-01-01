@@ -1,11 +1,10 @@
-# DJIWA LP - DEVNET LIVE (aktif kembali dengan lapisan devnet)
-# Mode default: dry-run (belum kirim tx)
+# DJIWA LP - DEVNET LIVE
 name: DJIWA LP - Devnet Live
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: "17 * * * *"   # tiap jam (sesuai jadwal paper sebelumnya)
+    - cron: "17 * * * *"
 
 permissions:
   contents: write
@@ -33,7 +32,7 @@ jobs:
 
       - name: Install Python deps
         run: |
-          pip install solana solders base58 requests
+          pip install "solana<0.40" solders base58 requests
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
