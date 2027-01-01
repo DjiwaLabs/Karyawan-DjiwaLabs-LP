@@ -26,10 +26,10 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Install deps (pinned compatible versions)
+      - name: Install deps (Orca Legacy SDK compatible)
         run: |
           npm init -y
-          npm install @solana/web3.js@1.95.3 @solana/spl-token@0.4.13 @orca-so/whirlpools-sdk@0.14.0 @orca-so/common-sdk@0.6.11 @coral-xyz/anchor@0.29.0 decimal.js bs58
+          npm install @solana/web3.js@1.90.0 @solana/spl-token@0.4.13 @coral-xyz/anchor@0.29.0 @orca-so/whirlpools-sdk@0.14.0 @orca-so/common-sdk@0.6.11 decimal.js bs58
 
       - name: Run Orca devnet swap
         env:
