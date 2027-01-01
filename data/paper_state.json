@@ -1,7 +1,7 @@
 {
   "version": 1,
   "starting_cash_usd": 10000.0,
-  "cash_usd": 16898.525205803482,
+  "cash_usd": 17036.22561899675,
   "positions": {
     "bsc:0xc87f80ffd7847c0e4f4aca38c6810608fe5a2461": {
       "symbol": "RATS",
@@ -15,10 +15,10 @@
       "entry_liquidity_usd": 131158.31,
       "entry_score": 64.37,
       "entry_time": "2026-12-26T20:51:36+00:00",
-      "last_updated_at": "2027-01-01T00:31:21+00:00",
-      "last_price_usd": 1.355e-09,
-      "last_liquidity_usd": 120630.24,
-      "estimated_fees_usd": 10.506119694823669,
+      "last_updated_at": "2027-01-01T06:20:51+00:00",
+      "last_price_usd": 1.293e-09,
+      "last_liquidity_usd": 117559.58,
+      "estimated_fees_usd": 10.967612626911187,
       "volume_history": [
         96044.09,
         108626.31,
@@ -38,46 +38,10 @@
         62223.22,
         36183.99,
         42531.61,
-        41895.77
+        41895.77,
+        42226.53
       ],
       "highest_price": 1.806e-09,
-      "data_stale": false
-    },
-    "solana:4d1m9qzn4pjpp7tdddklkoakqknxbruztsjszmrvvg6x": {
-      "symbol": "E",
-      "name": "Challng Accptd",
-      "chain": "solana",
-      "dex": "pumpswap",
-      "pair_address": "4D1M9qzn4PJpp7tDDdkLKoAKQknxbRUzTsJSzmRVVg6x",
-      "pair_url": "https://dexscreener.com/solana/4d1m9qzn4pjpp7tdddklkoakqknxbruztsjszmrvvg6x",
-      "invested_usd": 997.0,
-      "entry_price": 0.001046,
-      "entry_liquidity_usd": 70618.7,
-      "entry_score": 112.4,
-      "entry_time": "2026-12-27T14:31:41+00:00",
-      "last_updated_at": "2027-01-01T00:31:21+00:00",
-      "last_price_usd": 0.001528,
-      "last_liquidity_usd": 86704.25,
-      "estimated_fees_usd": 43.22534821409945,
-      "volume_history": [
-        269136.87,
-        260950.43,
-        261538.14,
-        269007.76,
-        220313.23,
-        216356.37,
-        238953.05,
-        154355.29,
-        153448.3,
-        102611.85,
-        110194.26,
-        113978.45,
-        110346.87,
-        128850.77,
-        125470.66,
-        122819.3
-      ],
-      "highest_price": 0.001528,
       "data_stale": false
     },
     "ink:0xb1fe633983660875b96b7e890674544cca05b886": {
@@ -92,10 +56,10 @@
       "entry_liquidity_usd": 50421.19,
       "entry_score": 111.32,
       "entry_time": "2026-12-27T14:31:41+00:00",
-      "last_updated_at": "2027-01-01T00:31:21+00:00",
-      "last_price_usd": 0.006331,
-      "last_liquidity_usd": 43867.99,
-      "estimated_fees_usd": 34.106708459722405,
+      "last_updated_at": "2027-01-01T06:21:02+00:00",
+      "last_price_usd": 0.006247,
+      "last_liquidity_usd": 43575.93,
+      "estimated_fees_usd": 35.63039528882454,
       "volume_history": [
         152625.09,
         192906.64,
@@ -112,7 +76,8 @@
         45518.71,
         47444.13,
         40090.86,
-        30895.44
+        30895.44,
+        35657.49
       ],
       "highest_price": 0.009047,
       "data_stale": false
@@ -129,17 +94,18 @@
       "entry_liquidity_usd": 212495.49,
       "entry_score": 49.45,
       "entry_time": "2026-12-30T15:05:04+00:00",
-      "last_updated_at": "2027-01-01T00:31:21+00:00",
-      "last_price_usd": 0.003468,
-      "last_liquidity_usd": 216958.44,
-      "estimated_fees_usd": 1.4178510958669723,
+      "last_updated_at": "2027-01-01T06:21:02+00:00",
+      "last_price_usd": 0.003477,
+      "last_liquidity_usd": 217264.4,
+      "estimated_fees_usd": 1.660324195440392,
       "volume_history": [
         57459.6,
         86762.16,
         88677.82,
         85539.49,
         71164.8,
-        60079.84
+        60079.84,
+        58021.99
       ],
       "highest_price": 0.004084,
       "data_stale": false
@@ -156,33 +122,44 @@
       "entry_liquidity_usd": 140687.16,
       "entry_score": 119.16,
       "entry_time": "2026-12-31T02:39:33+00:00",
-      "last_updated_at": "2027-01-01T00:31:21+00:00",
-      "last_price_usd": 0.002168,
-      "last_liquidity_usd": 138946.59,
-      "estimated_fees_usd": 8.958911836376098,
+      "last_updated_at": "2027-01-01T06:21:02+00:00",
+      "last_price_usd": 0.001901,
+      "last_liquidity_usd": 130015.37,
+      "estimated_fees_usd": 10.703986084363457,
       "volume_history": [
         541677.41,
         455256.29,
         319868.91,
-        135900.45
+        135900.45,
+        109151.08
       ],
       "highest_price": 0.002182,
       "data_stale": false
+    },
+    "solana:4d1m9qzn4pjpp7tdddklkoakqknxbruztsjszmrvvg6x": {
+      "symbol": "E",
+      "name": "Challng Accptd",
+      "chain": "solana",
+      "dex": "pumpswap",
+      "pair_address": "4D1M9qzn4PJpp7tDDdkLKoAKQknxbRUzTsJSzmRVVg6x",
+      "pair_url": "https://dexscreener.com/solana/4d1m9qzn4pjpp7tdddklkoakqknxbruztsjszmrvvg6x",
+      "invested_usd": 997.0,
+      "entry_price": 0.001277,
+      "entry_liquidity_usd": 79229.87,
+      "entry_score": 98.43,
+      "entry_time": "2027-01-01T06:21:02+00:00",
+      "last_updated_at": "2027-01-01T06:21:02+00:00",
+      "last_price_usd": 0.001277,
+      "last_liquidity_usd": 79229.87,
+      "estimated_fees_usd": 0.0,
+      "volume_history": [
+        119648.7
+      ],
+      "highest_price": 0.001277,
+      "devnet_note": "DEVNET_SKIP: bukan devnet_candidate (Parhata)."
     }
   },
   "closed_trades": [
-    {
-      "closed_at": "2026-10-31T19:44:16+00:00",
-      "symbol": "DESSA",
-      "chain": "solana",
-      "pair_address": "DEXTCER4k9dwbxTMU8zNVVwGevVmvHMB183pF2xxZwvH",
-      "invested_usd": 997.0,
-      "lp_value_usd": 1291.1915,
-      "estimated_fees_usd": 10.2314,
-      "net_proceeds_usd": 1291.9158,
-      "pnl_usd": 294.9158,
-      "reason": "TAKE PROFIT: Harga naik >50.0%"
-    },
     {
       "closed_at": "2026-10-31T20:43:08+00:00",
       "symbol": "CBUCKS",
@@ -1370,23 +1347,22 @@
       "net_proceeds_usd": 1077.1577,
       "pnl_usd": 80.1577,
       "reason": "TRAILING STOP: Turun 12.4% dari puncak"
+    },
+    {
+      "closed_at": "2027-01-01T06:21:02+00:00",
+      "symbol": "E",
+      "chain": "solana",
+      "pair_address": "4D1M9qzn4PJpp7tDDdkLKoAKQknxbRUzTsJSzmRVVg6x",
+      "invested_usd": 997.0,
+      "lp_value_usd": 1101.6021,
+      "estimated_fees_usd": 44.8305,
+      "net_proceeds_usd": 1137.7004,
+      "pnl_usd": 140.7004,
+      "reason": "TRAILING STOP: Turun 16.4% dari puncak",
+      "devnet_note": "DEVNET_CLOSE_OK: 0,\n  \"transferFee\": {\n    \"deductingFromEstimatedAmountIn\": \"00\",\n    \"deductedFromEstimatedAmountOut\": \"00\"\n  },\n  \"amount\": \"03e8\",\n  \"amountSpecifiedIsInput\": true,\n  \"aToB\": false,\n  \"otherAmountThreshold\": \"95a2\",\n  \"sqrtPriceLimit\": \"fffec4b135bb7f32a81b33af\",\n  \"tickArray0\": \"7knZZ461yySGbSEHeBUwEpg3VtAkQy8B9tp78RGgyUHE\",\n  \"tickArray1\": \"7knZZ461yySGbSEHeBUwEpg3VtAkQy8B9tp78RGgyUHE\",\n  \"tickArray2\": \"7knZZ461yySGbSEHeBUwEpg3VtAkQy8B9tp78RGgyUHE\"\n}\nDRY-RUN: tx dibangun tapi TIDAK dikirim."
     }
   ],
   "events": [
-    {
-      "time": "2026-11-24T17:40:29+00:00",
-      "type": "LP_OPEN",
-      "message": "Opened LP FIONA on solana",
-      "invested_usd": 997.0,
-      "score": 113.35
-    },
-    {
-      "time": "2026-11-24T17:40:29+00:00",
-      "type": "LP_OPEN",
-      "message": "Opened LP FIONA on solana",
-      "invested_usd": 997.0,
-      "score": 113.2
-    },
     {
       "time": "2026-11-25T02:24:58+00:00",
       "type": "LP_CLOSE",
@@ -2464,7 +2440,37 @@
       "message": "Opened LP Imagine on solana",
       "invested_usd": 997.0,
       "score": 119.16
+    },
+    {
+      "time": "2027-01-01T06:21:02+00:00",
+      "type": "LP_CLOSE",
+      "message": "Closed E: TRAILING STOP: Turun 16.4% dari puncak",
+      "closed_at": "2027-01-01T06:21:02+00:00",
+      "symbol": "E",
+      "chain": "solana",
+      "pair_address": "4D1M9qzn4PJpp7tDDdkLKoAKQknxbRUzTsJSzmRVVg6x",
+      "invested_usd": 997.0,
+      "lp_value_usd": 1101.6021,
+      "estimated_fees_usd": 44.8305,
+      "net_proceeds_usd": 1137.7004,
+      "pnl_usd": 140.7004,
+      "reason": "TRAILING STOP: Turun 16.4% dari puncak",
+      "devnet_note": "DEVNET_CLOSE_OK: 0,\n  \"transferFee\": {\n    \"deductingFromEstimatedAmountIn\": \"00\",\n    \"deductedFromEstimatedAmountOut\": \"00\"\n  },\n  \"amount\": \"03e8\",\n  \"amountSpecifiedIsInput\": true,\n  \"aToB\": false,\n  \"otherAmountThreshold\": \"95a2\",\n  \"sqrtPriceLimit\": \"fffec4b135bb7f32a81b33af\",\n  \"tickArray0\": \"7knZZ461yySGbSEHeBUwEpg3VtAkQy8B9tp78RGgyUHE\",\n  \"tickArray1\": \"7knZZ461yySGbSEHeBUwEpg3VtAkQy8B9tp78RGgyUHE\",\n  \"tickArray2\": \"7knZZ461yySGbSEHeBUwEpg3VtAkQy8B9tp78RGgyUHE\"\n}\nDRY-RUN: tx dibangun tapi TIDAK dikirim."
+    },
+    {
+      "time": "2027-01-01T06:21:02+00:00",
+      "type": "LP_OPEN",
+      "message": "Opened LP E on solana",
+      "invested_usd": 997.0,
+      "score": 98.43
     }
   ],
-  "last_run_at": "2027-01-01T00:31:21+00:00"
+  "last_run_at": "2027-01-01T06:21:02+00:00",
+  "devnet_kas": {
+    "devnet_live": true,
+    "sol_balance": 19.993214616,
+    "tokenb_balance_raw": null,
+    "pool_id": "3KBZiL2g8C7tiJ32hTv5v3KM7aK9htpqTw4cTXz1HvPt",
+    "tokenb_mint": "BRjpCHtyQLNCo8ggqRUr8jtdAj5AjPYQaoqbvcZiHok1k"
+  }
 }
