@@ -1,5 +1,5 @@
 # main.py - Sang Manajer (Kepala Divisi)
-# Versi: orkestrator Devnet Live (aditif, default paper aman)
+# Versi: orkestrator Devnet Live (state devnet terpisah, injeksi kandidat devnet)
 
 import json
 import os
@@ -22,16 +22,15 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s | %(levelname)s | %(
 log = logging.getLogger("manajer")
 
 DATA_DIR = Path("data")
-STATE_FILE = DATA_DIR / "paper_state.json"
 
-# --- KONFIGURASI FASE 3 (paper) ---
+def devnet_live_enabled():
+    return os.getenv("DEVNET_LIVE", "false").lower() == "true"
+
+STATE_FILE = DATA_DIR / ("devnet_state.json" if devnet_live_enabled() else "paper_state.json")
+
 DRY_RUN = False
 BATAS_MAKSIMAL_SOL = 0.05
 JUMLAH_TRANSFER = 0.001
-
-# --- LAPISAN DEVNET ---
-def devnet_live_enabled():
-    return os.getenv("DEVNET_LIVE", "false").lower() == "true"
 
 def load_state():
     DATA_DIR.mkdir(parents=True, exist_ok=True)
@@ -56,6 +55,7 @@ def main():
 
     is_devnet = devnet_live_enabled()
     log.info(f"MODE: {'DEVNET LIVE' if is_devnet else 'PAPER (ARSIP)'}")
+    log.info(f"STATE_FILE: {STATE_FILE}")
 
     # 1. Cek Pasar Makro (Parhulubalang)
     if is_devnet:
@@ -90,7 +90,6 @@ def main():
                     sukses, hasil = kirim_sol(alamat_sendiri, JUMLAH_TRANSFER)
                     if sukses:
                         log.info(f"🎯 TEMBAKAN {i+1} BERHASIL! Hash: {hasil}")
-                        log.info(f"Lihat: https://explorer.solana.com/tx/{hasil}?cluster=devnet")
                     else:
                         log.warning(f"❌ TEMBAKAN {i+1} GAGAL: {sanitasi_error(hasil)}")
         elif not pasar_aman:
@@ -100,13 +99,50 @@ def main():
         else:
             log.warning(f"❌ Validasi Gagal: {pesan}")
 
-    # 4. Scanner & Eksekutor Simulasi / Devnet
+    # 4. Scanner & Eksekutor
     raw_pairs, disc_err, pair_err, token_count = scan_market()
     log.info(f"Siboru selesai: {len(raw_pairs)} data mentah ditemukan.")
 
     valid_pairs = process_and_validate(raw_pairs)
-    eligible_count = sum(1 for p in valid_pairs if p['eligible'])
-    devnet_candidates = sum(1 for p in valid_pairs if p.get("devnet_candidate"))
+
+    # --- INJEKSI KANDIDAT DEVNET (jika DEVNET_LIVE=true) ---
+    if is_devnet:
+        devnet_pool_id = os.getenv("DEVNET_POOL_ID", "3KBZiL2g8C7tiJ32hTv5v3KM7aK9htpqTw4cTXz1HvPt")
+        already = any(
+            str(p.get("pair_address", "")).lower() == devnet_pool_id.lower()
+            for p in valid_pairs
+        )
+        if not already:
+            valid_pairs.append({
+                "chain": "solana",
+                "dex": "orca",
+                "pair_address": devnet_pool_id,
+                "pair_url": f"https://explorer.solana.com/address/{devnet_pool_id}?cluster=devnet",
+                "token_address": os.getenv("DEVNET_TOKENB_MINT", "BRjpCHtyQLNCo8ggqRUr8jtdAj5AjPYQaoqbvcZiHok1k"),
+                "name": "Devnet Token B (Orca Whirlpool)",
+                "symbol": "DEVNET_TOKENB",
+                "quote_symbol": "USDC",
+                "price_usd": 1.0,
+                "liquidity_usd": 100000.0,
+                "volume_24h_usd": 50000.0,
+                "buys_24h": 50,
+                "sells_24h": 50,
+                "txns_24h": 100,
+                "price_change_24h_pct": 0.0,
+                "age_hours": 24.0,
+                "pair_created_at_ms": 0,
+                "eligible": True,
+                "score": 99.0,
+                "devnet_ready": True,
+                "devnet_candidate": True,
+                "devnet_pool_id": devnet_pool_id,
+                "devnet_chain": "solana",
+                "devnet_symbol": "DEVNET_TOKENB",
+            })
+            log.info(f"Injeksi kandidat devnet: {devnet_pool_id}")
+
+    eligible_count = sum(1 for p in valid_pairs if p.get('eligible'))
+    devnet_candidates = sum(1 for p in valid_pairs if p.get('devnet_candidate'))
     log.info(f"Parhata selesai: {eligible_count} pool lolos seleksi, {devnet_candidates} kandidat devnet.")
 
     state = load_state()
@@ -122,7 +158,6 @@ def main():
         except Exception as exc:
             log.warning(f"Gagal refresh {pos.get('symbol')}: {exc}")
 
-    # Oper status pasar_aman ke Raja (Raja sudah sinkron Ompu & macro)
     execute_trades(valid_pairs, state, pasar_aman=pasar_aman)
     log.info(f"Raja selesai: {len(state['positions'])} posisi aktif saat ini.")
 
@@ -170,7 +205,7 @@ def main():
             html_content = re.sub(r'<strong id="pnl-mengambang" class="[^"]*">.*?</strong>',
                                   f'<strong id="pnl-mengambang" class="{pnl_class}">{pnl_str}</strong>', html_content)
             html_content = re.sub(r'<strong id="posisi-terbuka">.*?</strong>',
-                                  f'<strong id="posisi-terbuka">{len(state["positions"])}/5</strong>', html_content)
+                                  f'<strong id="posisi-terbuka">{len(state["positions"])}/3</strong>', html_content)
 
             html_path.write_text(html_content, encoding="utf-8")
             log.info("Kantor Virtual berhasil diperbarui!")
