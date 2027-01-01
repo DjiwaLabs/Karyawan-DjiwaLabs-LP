@@ -1,9 +1,16 @@
 # parhulubalang_macro.py - Karyawan 7: Penjaga Pasar (Parhulubalang)
+# Versi: migrasi lapisan Devnet (aditif, default paper tetap aman)
+
+import os
 import json
 import logging
 from urllib.request import Request, urlopen
 
 log = logging.getLogger("parhulubalang")
+
+# --- LAPISAN DEVNET (ADITIF) ---
+def devnet_live_enabled():
+    return os.getenv("DEVNET_LIVE", "false").lower() == "true"
 
 def cek_kondisi_pasar():
     """
@@ -42,3 +49,17 @@ def cek_kondisi_pasar():
         pesan = f"Gagal cek pasar makro: {e}. Lanjut dengan hati-hati."
         log.warning(pesan)
         return True, pesan
+
+def cek_kondisi_pasar_devnet():
+    """
+    Pembungkus untuk mode Devnet Live.
+    Mengembalikan dict: {safe, message, devnet_macro_safe, devnet_live}
+    """
+    safe, message = cek_kondisi_pasar()
+    is_dev = devnet_live_enabled()
+    return {
+        "safe": safe,
+        "message": message,
+        "devnet_live": is_dev,
+        "devnet_macro_safe": bool(safe and is_dev),
+    }
