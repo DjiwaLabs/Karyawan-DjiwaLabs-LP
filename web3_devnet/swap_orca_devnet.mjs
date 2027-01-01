@@ -1,5 +1,5 @@
 // DJIWA LABS - FASE 4: SWAP ORCA DEVNET (DRY-RUN DEFAULT)
-// Eksekusi pakai txBuilder.execute() resmi Orca Legacy SDK.
+// Eksekusi pakai buildAndExecute() resmi Orca Legacy SDK.
 
 import { Connection, PublicKey, Keypair } from '@solana/web3.js';
 import {
@@ -99,16 +99,14 @@ async function main() {
   const txBuilder = await pool.swap(quote);
 
   if (SWAP_MODE === 'dry-run') {
-    const txs = txBuilder.build();
     console.log('DRY-RUN: tx dibangun tapi TIDAK dikirim.');
-    console.log('Jumlah tx:', Array.isArray(txs) ? txs.length : 1);
     return;
   }
 
-  console.log('Mengeksekusi swap via txBuilder.execute()...');
-  const result = await txBuilder.execute();
+  console.log('Mengeksekusi swap via txBuilder.buildAndExecute()...');
+  const signature = await txBuilder.buildAndExecute();
   console.log('SWAP EXECUTE SELESAI.');
-  console.log('Result:', safeJson(result));
+  console.log('Signature:', signature);
 }
 
 main().catch((err) => {
