@@ -1,5 +1,5 @@
 // DJIWA LABS - FASE 4: SWAP ORCA DEVNET (DRY-RUN DEFAULT)
-// Utuh, minim error. Pool: SOL / tokenB.
+// Utuh, minim error. Import BN sudah benar (CommonJS default).
 
 import { Connection, PublicKey, Keypair, sendAndConfirmTransaction } from '@solana/web3.js';
 import {
@@ -9,8 +9,9 @@ import {
   ORCA_WHIRLPOOL_PROGRAM_ID,
 } from '@orca-so/whirlpools-sdk';
 import { AnchorProvider, Wallet } from '@coral-xyz/anchor';
+import anchorPkg from '@coral-xyz/anchor';
+const { BN } = anchorPkg;
 import { Percentage } from '@orca-so/common-sdk';
-import { BN } from '@coral-xyz/anchor';
 import bs58 from 'bs58';
 
 const RPC_URL = process.env.SOLANA_RPC_URL || 'https://api.devnet.solana.com';
