@@ -1,7 +1,7 @@
 // DJIWA LABS - FASE 4: SWAP ORCA DEVNET (DRY-RUN DEFAULT)
 // Legacy SDK: WhirlpoolContext + swapQuoteByInputToken.
 
-import { Connection, PublicKey, Keypair, sendAndConfirmTransaction } from '@solana/web3.js';
+import { Connection, PublicKey, Keypair, sendAndConfirmTransaction, VersionedTransaction } from '@solana/web3.js';
 import {
   WhirlpoolContext,
   buildWhirlpoolClient,
@@ -100,18 +100,14 @@ async function main() {
   const txBuilder = await pool.swap(quote);
   const built = txBuilder.build();
 
-  // build() bisa array atau objek tunggal
   const txs = Array.isArray(built) ? built : [built];
   console.log('Swap tx built. jumlah tx:', txs.length);
 
-  // Preview instruction count tanpa asumsi .instructions ada
   txs.forEach((t, idx) => {
     const keys = t && typeof t === 'object' ? Object.keys(t) : [];
     console.log(`TX[${idx}] keys:`, keys.join(', '));
-    if (t?.instructions) {
-      console.log(`TX[${idx}] instruction count:`, t.instructions.length);
-    } else if (t?.transaction?.instructions) {
-      console.log(`TX[${idx}] transaction.instructions count:`, t.transaction.instructions.length);
+    if (t?.transaction) {
+      console.log(`TX[${idx}] has .transaction, keys:`, Object.keys(t.transaction).join(', '));
     }
   });
 
@@ -122,10 +118,36 @@ async function main() {
 
   for (let i = 0; i < txs.length; i++) {
     const t = txs[i];
-    const tx = t.transaction || t;
-    const signers = t.signers ? [keypair, ...t.signers] : [keypair];
-    const sig = await sendAndConfirmTransaction(connection, tx, signers, { commitment: 'confirmed' });
-    console.log(`TX ${i + 1} sent:`, sig);
+    console.log(`--- Mengirim TX ${i + 1} ---`);
+
+    // Kasus 1: t adalah Transaction/VersionedTransaction langsung
+    if (t && typeof t.sign === 'function') {
+      const signers = [keypair];
+      const sig = await sendAndConfirmTransaction(connection, t, signers, { commitment: 'confirmed' });
+      console.log(`TX ${i + 1} sent:`, sig);
+      continue;
+    }
+
+    // Kasus 2: t = { transaction, signers }
+    if (t && t.transaction) {
+      const tx = t.transaction;
+      const signers = t.signers ? [keypair, ...t.signers] : [keypair];
+
+      if (typeof tx.sign === 'function') {
+        const sig = await sendAndConfirmTransaction(connection, tx, signers, { commitment: 'confirmed' });
+        console.log(`TX ${i + 1} sent:`, sig);
+      } else if (tx instanceof VersionedTransaction) {
+        tx.sign(signers);
+        const sig = await connection.sendTransaction(tx);
+        console.log(`TX ${i + 1} sent (versioned):`, sig);
+      } else {
+        console.log('TX tidak bisa ditandatangani: tidak ada .sign dan bukan VersionedTransaction.');
+        console.log('Keys tx:', Object.keys(tx));
+      }
+      continue;
+    }
+
+    console.log('TX tidak dikenali strukturnya. Keys:', Object.keys(t || {}));
   }
 
   console.log('SWAP EXECUTE SELESAI.');
