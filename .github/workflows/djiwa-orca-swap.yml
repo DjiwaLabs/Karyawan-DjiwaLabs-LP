@@ -11,6 +11,14 @@ on:
         options:
           - dry-run
           - execute
+      swap_direction:
+        description: 'SOL_TO_TOKENB atau TOKENB_TO_SOL'
+        required: true
+        default: 'SOL_TO_TOKENB'
+        type: choice
+        options:
+          - SOL_TO_TOKENB
+          - TOKENB_TO_SOL
 
 jobs:
   orca-swap:
@@ -37,7 +45,9 @@ jobs:
           SOLANA_PRIVATE_KEY: ${{ secrets.SOLANA_PRIVATE_KEY }}
           SOLANA_NETWORK: devnet
           SWAP_MODE: ${{ github.event.inputs.swap_mode }}
+          SWAP_DIRECTION: ${{ github.event.inputs.swap_direction }}
           MAX_SWAP_AMOUNT_SOL: "0.001"
+          AMOUNT_TOKENB_RAW: "1000"
           SLIPPAGE_BPS: "100"
         run: |
           node web3_devnet/swap_orca_devnet.mjs
