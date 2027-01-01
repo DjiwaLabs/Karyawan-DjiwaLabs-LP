@@ -48,11 +48,17 @@ function loadKeypairFromEnv() {
   throw new Error('Format SOLANA_PRIVATE_KEY tidak dikenali.');
 }
 
-function safeStr(v) {
-  if (v === null || v === undefined) return null;
-  if (typeof v.toBase58 === 'function') return v.toBase58();
-  if (typeof v === 'string') return v;
-  return String(v);
+function safeJson(obj) {
+  try {
+    return JSON.stringify(obj, (key, value) => {
+      if (typeof value === 'bigint') return value.toString();
+      if (value && typeof value === 'object' && value._bn) return value.toString();
+      if (value && typeof value === 'object' && typeof value.toBase58 === 'function') return value.toBase58();
+      return value;
+    }, 2);
+  } catch (e) {
+    return `[unserializable: ${e?.message || e}]`;
+  }
 }
 
 async function main() {
@@ -89,28 +95,36 @@ async function main() {
     ctx.fetcher
   );
 
-  console.log('Quote:', JSON.stringify({
-    tokenIn: safeStr(quote.tokenIn),
-    tokenOut: safeStr(quote.tokenOut),
-    amountIn: quote.tokenAmountIn?.amount?.toString?.() ?? null,
-    amountOut: quote.tokenAmountOut?.amount?.toString?.() ?? null,
-    otherAmountThreshold: quote.otherAmountThreshold?.toString?.() ?? null,
-    sqrtPriceLimit: quote.sqrtPriceLimit?.toString?.() ?? null,
-  }, null, 2));
+  console.log('Quote raw:', safeJson(quote));
 
   const txBuilder = await pool.swap(quote);
-  const txs = txBuilder.build();
+  const built = txBuilder.build();
+
+  // build() bisa array atau objek tunggal
+  const txs = Array.isArray(built) ? built : [built];
   console.log('Swap tx built. jumlah tx:', txs.length);
+
+  // Preview instruction count tanpa asumsi .instructions ada
+  txs.forEach((t, idx) => {
+    const keys = t && typeof t === 'object' ? Object.keys(t) : [];
+    console.log(`TX[${idx}] keys:`, keys.join(', '));
+    if (t?.instructions) {
+      console.log(`TX[${idx}] instruction count:`, t.instructions.length);
+    } else if (t?.transaction?.instructions) {
+      console.log(`TX[${idx}] transaction.instructions count:`, t.transaction.instructions.length);
+    }
+  });
 
   if (SWAP_MODE === 'dry-run') {
     console.log('DRY-RUN: tx dibangun tapi TIDAK dikirim.');
-    console.log('Preview instruction count:', txs[0].instructions.length);
     return;
   }
 
   for (let i = 0; i < txs.length; i++) {
-    const tx = txs[i];
-    const sig = await sendAndConfirmTransaction(connection, tx, [keypair], { commitment: 'confirmed' });
+    const t = txs[i];
+    const tx = t.transaction || t;
+    const signers = t.signers ? [keypair, ...t.signers] : [keypair];
+    const sig = await sendAndConfirmTransaction(connection, tx, signers, { commitment: 'confirmed' });
     console.log(`TX ${i + 1} sent:`, sig);
   }
 
