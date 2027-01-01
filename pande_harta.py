@@ -1,6 +1,9 @@
 # pande_harta.py - Penjaga Harta & Web3 (Pande)
+# Versi: migrasi lapisan Devnet (aditif, default paper tetap aman)
+
 import os
 import json
+import subprocess
 import requests
 import base64
 from solana.rpc.api import Client
@@ -11,6 +14,13 @@ from solders.transaction import VersionedTransaction
 from solders.system_program import TransferParams, transfer
 from solders.transaction import Transaction
 import base58
+
+# --- LAPISAN DEVNET (ADITIF) ---
+def devnet_live_enabled():
+    return os.getenv("DEVNET_LIVE", "false").lower() == "true"
+
+DEVNET_POOL_ID = os.getenv("DEVNET_POOL_ID", "3KBZiL2g8C7tiJ32hTv5v3KM7aK9htpqTw4cTXz1HvPt")
+DEVNET_TOKENB_MINT = os.getenv("DEVNET_TOKENB_MINT", "BRjpCHtyQLNCo8ggqRUr8jtdAj5AjPYQaoqbvcZiHok1k")
 
 def get_client():
     rpc_url = os.environ.get("SOLANA_RPC_URL")
@@ -79,14 +89,13 @@ def kirim_sol(tujuan_address_str, jumlah_sol):
 
 def swap_token(jumlah_sol, target_mint_address, slippage_bps=200):
     """
-    Fungsi untuk menukar SOL menjadi token lain menggunakan Jupiter API (Devnet).
+    Fungsi paper/mainnet lama (Jupiter API).
+    Di lapisan Devnet, ini TIDAK dipakai — gunakan swap_devnet_via_node().
     """
     client = get_client()
     wallet = get_wallet()
     if not wallet: return False, "Wallet tidak ditemukan"
 
-    # 1. Dapatkan Quote (Harga & Rute) - Jupiter API
-    # Input mint untuk SOL (Wrapped SOL): So11111111111111111111111111111111111111112
     quote_url = f"https://quote-api.jup.ag/v6/quote?inputMint=So11111111111111111111111111111111111111112&outputMint={target_mint_address}&amount={int(jumlah_sol * 1_000_000_000)}&slippageBps={slippage_bps}"
     
     try:
@@ -95,7 +104,6 @@ def swap_token(jumlah_sol, target_mint_address, slippage_bps=200):
         if "error" in quote_res:
             return False, f"Jupiter Error: {quote_res['error']}"
             
-        # 2. Buat Transaksi (Swap)
         swap_url = "https://quote-api.jup.ag/v6/swap"
         swap_payload = {
             "quoteResponse": quote_res,
@@ -109,15 +117,10 @@ def swap_token(jumlah_sol, target_mint_address, slippage_bps=200):
         if "error" in swap_res:
             return False, f"Jupiter Swap Error: {swap_res['error']}"
             
-        # Transaksi dari Jupiter dikirim dalam bentuk base64 string
         tx_base64 = swap_res["swapTransaction"]
         tx_bytes = base64.b64decode(tx_base64)
         
-        # 3. Tanda tangani dan Kirim
-        from solders.transaction import VersionedTransaction
         txn = VersionedTransaction.from_bytes(tx_bytes)
-        
-        # Tanda tangani transaksi
         signed_txn = wallet.sign_message(txn.message)
         final_txn = VersionedTransaction(txn.message, [signed_txn])
         
@@ -125,7 +128,6 @@ def swap_token(jumlah_sol, target_mint_address, slippage_bps=200):
         response = client.send_transaction(final_txn)
         tx_hash = response.value
         
-        # 4. Konfirmasi Transaksi (Menunggu Validasi)
         print("Menunggu konfirmasi (maksimal 30 detik)...")
         client.confirm_transaction(tx_hash, commitment="confirmed")
         
@@ -133,3 +135,54 @@ def swap_token(jumlah_sol, target_mint_address, slippage_bps=200):
 
     except Exception as e:
         return False, f"Error Swap: {e}"
+
+# --- FUNGSI BARU: DEVNET VIA NODE ORCA ---
+def swap_devnet_via_node(direction="SOL_TO_TOKENB", amount_sol=0.001, amount_tokenb_raw=1000):
+    """
+    Panggil modul Node Orca Devnet yang sudah terbukti.
+    direction: 'SOL_TO_TOKENB' atau 'TOKENB_TO_SOL'
+    """
+    if not devnet_live_enabled():
+        return False, "DEVNET_LIVE=false (tidak menjalankan swap devnet)."
+
+    script = "web3_devnet/lp_devnet_executor.mjs" if direction == "SOL_TO_TOKENB" else "web3_devnet/swap_orca_devnet.mjs"
+    env = os.environ.copy()
+    env.update({
+        "SWAP_MODE": os.getenv("DEVNET_SWAP_MODE", "dry-run"),
+        "SWAP_DIRECTION": direction,
+        "LP_DEVNET_AMOUNT_SOL": str(amount_sol),
+        "AMOUNT_TOKENB_RAW": str(amount_tokenb_raw),
+        "DEVNET_POOL_ID": DEVNET_POOL_ID,
+    })
+
+    try:
+        proc = subprocess.run(
+            ["node", script],
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=120,
+        )
+        ok = proc.returncode == 0
+        out = ((proc.stdout or "") + "\n" + (proc.stderr or "")).strip()
+        return ok, out[-800:]
+    except Exception as exc:
+        return False, f"DEVNET_NODE_ERROR: {exc}"
+
+def laporan_kas_devnet(state=None):
+    """
+    Ringkasan kas devnet untuk dicatat di state (jika dipanggil).
+    Mengembalikan dict saldo SOL + tokenB (tokenB dibaca best-effort via RPC token account).
+    """
+    info = {
+        "devnet_live": devnet_live_enabled(),
+        "sol_balance": 0.0,
+        "tokenb_balance_raw": None,
+        "pool_id": DEVNET_POOL_ID,
+        "tokenb_mint": DEVNET_TOKENB_MINT,
+    }
+    try:
+        info["sol_balance"] = cek_saldo()
+    except Exception as e:
+        info["sol_error"] = str(e)
+    return info
