@@ -15,11 +15,12 @@
       "entry_liquidity_usd": 100000.0,
       "entry_score": 99.0,
       "entry_time": "2027-01-01T07:28:08+00:00",
-      "last_updated_at": "2027-01-01T21:42:43+00:00",
+      "last_updated_at": "2027-01-02T02:42:41+00:00",
       "last_price_usd": 1.0,
       "last_liquidity_usd": 100000.0,
-      "estimated_fees_usd": 0.8875457766596875,
+      "estimated_fees_usd": 1.1990879377904515,
       "volume_history": [
+        50000.0,
         50000.0,
         50000.0,
         50000.0,
@@ -40,7 +41,7 @@
       "score": 99.0
     }
   ],
-  "last_run_at": "2027-01-01T21:42:43+00:00",
+  "last_run_at": "2027-01-02T02:42:41+00:00",
   "devnet_kas": {
     "devnet_live": true,
     "sol_balance": 19.992204616,
